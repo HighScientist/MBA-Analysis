@@ -1,0 +1,69 @@
+# =============================================================================
+# Ambiente Conda principal do projeto (egfr-qsar)
+# -----------------------------------------------------------------------------
+# Criação:   conda env create -f environment.yml
+# Ativação:  conda activate egfr-qsar
+# Atualização: conda env update -f environment.yml --prune
+#
+# Observação: RDKit e Mordred são distribuídos via conda-forge; instalá-los por
+# pip costuma ser frágil. Por isso o conda é o gerenciador padrão deste projeto.
+# =============================================================================
+name: egfr-qsar
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  # --- Núcleo Python ---
+  - python=3.11
+  - pip
+
+  # --- Quimioinformática ---
+  - rdkit=2024.03.*
+  - mordred                      # descritores moleculares 2D/3D
+  - openbabel                    # conversões de formato auxiliares
+
+  # --- Ciência de dados / ML ---
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn>=1.4
+  - xgboost
+  - imbalanced-learn
+  - statsmodels
+
+  # --- Interpretabilidade ---
+  - shap
+
+  # --- Visualização ---
+  - matplotlib
+  - seaborn
+  - plotly
+
+  # --- Acesso a dados ---
+  - chembl_webresource_client    # cliente oficial da API ChEMBL
+  - requests
+
+  # --- Orquestração / reprodutibilidade ---
+  - snakemake-minimal>=8
+  - pyyaml
+  - python-dotenv
+  - joblib
+  - tqdm
+
+  # --- Notebooks ---
+  - jupyterlab
+  - ipykernel
+  - notebook
+  - nbformat
+
+  # --- Qualidade de código e testes ---
+  - pytest
+  - pytest-cov
+  - ruff
+  - black
+  - mypy
+  - pre-commit
+
+  # --- Pacotes via pip (não disponíveis/atualizados no conda-forge) ---
+  - pip:
+      - pandas-stubs

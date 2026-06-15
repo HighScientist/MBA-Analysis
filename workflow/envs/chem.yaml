@@ -1,0 +1,15 @@
+# Ambiente para etapas de quimioinformática (aquisição, curadoria, descritores).
+name: egfr-chem
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - rdkit=2024.03.*
+  - mordred
+  - pandas
+  - numpy
+  - pyarrow
+  - chembl_webresource_client
+  - pyyaml
+  - tqdm

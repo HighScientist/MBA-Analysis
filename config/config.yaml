@@ -1,0 +1,118 @@
+# =============================================================================
+# Configuração central do projeto QSAR-EGFR
+# -----------------------------------------------------------------------------
+# Todos os parâmetros do pipeline (coleta, curadoria, descritores, modelagem e
+# interpretabilidade) são lidos a partir deste arquivo. Não há valores "mágicos"
+# espalhados pelo código: a reprodutibilidade depende de centralizar tudo aqui.
+# =============================================================================
+
+project:
+  name: "egfr-qsar-tcc"
+  description: >-
+    Modelos supervisionados aplicados à descoberta de novas moléculas
+    bioativas contra EGFR: modelos QSAR e propriedades moleculares.
+  author: "Aryel José Alves Bezerra"
+  advisor: "Edilson José Rodrigues"
+  institution: "MBA em Data Science & Analytics — USP/Esalq"
+
+# ----------------------------------------------------------------------------
+# Semente global para garantir reprodutibilidade (numpy, sklearn, xgboost...)
+# ----------------------------------------------------------------------------
+seed: 42
+
+# ----------------------------------------------------------------------------
+# 1. Aquisição de dados (ChEMBL)
+# ----------------------------------------------------------------------------
+data_acquisition:
+  target_chembl_id: "CHEMBL203"      # EGFR (Homo sapiens)
+  standard_type: "IC50"
+  standard_units: "nM"
+  target_organism: "Homo sapiens"
+  # Apenas ensaios bioquímicos diretos com relação de igualdade exata
+  standard_relation: "="
+  assay_type: "B"                     # B = Binding (bioquímico)
+  pchembl_only: false                 # se true, exige pchembl_value preenchido
+  raw_output: "data/raw/egfr_chembl_raw.csv"
+
+# ----------------------------------------------------------------------------
+# 2. Curadoria e padronização molecular (RDKit)
+# ----------------------------------------------------------------------------
+curation:
+  mw_min: 100.0                       # peso molecular mínimo (Da)
+  mw_max: 900.0                       # peso molecular máximo (Da)
+  remove_salts: true
+  neutralize_charges: true
+  remove_inorganic: true
+  dedup_key: "inchikey"               # deduplicação por InChIKey canônico
+  duplicate_aggregation: "median"     # agrega IC50 de duplicatas pela mediana
+  # Limiar de classificação binária sobre pIC50
+  pic50_active_threshold: 6.0         # pIC50 >= 6.0  => ativo (IC50 <= 1 uM)
+  interim_output: "data/interim/egfr_curated.csv"
+
+# ----------------------------------------------------------------------------
+# 3. Descritores e representações moleculares
+# ----------------------------------------------------------------------------
+descriptors:
+  representations:
+    - ecfp4          # Morgan/ECFP raio 2, 2048 bits
+    - maccs          # MACCS Keys, 166 bits
+    - rdkit          # ~200 descritores físico-químicos 2D
+    - mordred        # ~1800 descritores 2D/3D
+    - admet          # proxies ADMET reprodutíveis (RDKit + regras)
+  ecfp4:
+    radius: 2
+    n_bits: 2048
+  mordred:
+    ignore_3d: true                   # 3D exige conformeros; mantém reprodutível
+  # Limpeza de descritores contínuos antes da modelagem
+  cleaning:
+    missing_threshold: 0.30           # remove colunas com >30% de NaN
+    impute_strategy: "median"
+    variance_threshold: 0.0           # remove descritores de variância zero
+    correlation_threshold: 0.95       # remove descritores |r| > 0.95
+  output_dir: "data/processed"
+
+# ----------------------------------------------------------------------------
+# 4. Modelagem (aprendizado de máquina supervisionado)
+# ----------------------------------------------------------------------------
+modeling:
+  test_size: 0.20
+  stratify: true
+  nested_cv:
+    outer_folds: 5
+    inner_folds: 5
+  scoring:
+    classification: "roc_auc"
+    regression: "r2"
+  # Algoritmos por tarefa (chaves resolvidas em src/egfr_qsar/modeling/models.py)
+  classifiers:
+    - random_forest
+    - xgboost
+    - svm
+    - knn
+    - naive_bayes
+  regressors:
+    - random_forest
+    - xgboost
+    - svm
+    - ridge
+    - lasso
+  models_dir: "models"
+
+# ----------------------------------------------------------------------------
+# 5. Comparação estatística
+# ----------------------------------------------------------------------------
+statistics:
+  test: "wilcoxon"                    # Wilcoxon pareado entre modelos
+  multiple_comparison_correction: "bonferroni"
+  alpha: 0.05
+
+# ----------------------------------------------------------------------------
+# 6. Interpretabilidade (SHAP)
+# ----------------------------------------------------------------------------
+interpretability:
+  tree_explainer_models: ["random_forest", "xgboost"]
+  kernel_explainer_models: ["svm", "knn"]
+  kernel_background_size: 100         # amostras de background para KernelExplainer
+  top_n_features: 20
+  figures_dir: "reports/figures"

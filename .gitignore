@@ -1,0 +1,83 @@
+# =============================================================================
+# .gitignore — projeto QSAR-EGFR
+# =============================================================================
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+*.egg
+.installed.cfg
+
+# --- Ambientes virtuais ---
+.venv/
+venv/
+env/
+ENV/
+.conda/
+*.conda
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+profile_default/
+ipython_config.py
+
+# --- Testes / cobertura / type-checking ---
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# --- Snakemake ---
+.snakemake/
+logs/
+
+# =============================================================================
+# DADOS E MODELOS
+# -----------------------------------------------------------------------------
+# Dados brutos/intermediários/processados e modelos treinados NÃO são
+# versionados (volume e reprodutibilidade via pipeline). A estrutura de pastas
+# é preservada pelos arquivos .gitkeep. Para compartilhar dados grandes, use
+# DVC, Zenodo ou Git LFS.
+# =============================================================================
+data/raw/*
+data/interim/*
+data/processed/*
+data/external/*
+!data/**/.gitkeep
+
+models/*
+!models/.gitkeep
+
+# --- Relatórios gerados (figuras/tabelas) ---
+reports/figures/*
+reports/tables/*
+!reports/figures/.gitkeep
+!reports/tables/.gitkeep
+
+# --- Artefatos diversos ---
+*.log
+*.tmp
+*.bak
+*.swp
+.DS_Store
+Thumbs.db
+
+# --- Segredos / credenciais ---
+.env
+*.pem
+*.key
+secrets.yaml
+
+# --- IDEs ---
+.vscode/
+.idea/
+*.sublime-*

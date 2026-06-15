@@ -1,0 +1,19 @@
+# Ambiente para modelagem, comparação estatística e interpretabilidade.
+name: egfr-ml
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - scikit-learn>=1.4
+  - xgboost
+  - imbalanced-learn
+  - shap
+  - scipy
+  - statsmodels
+  - pandas
+  - numpy
+  - pyarrow
+  - matplotlib
+  - seaborn
+  - joblib
+  - pyyaml

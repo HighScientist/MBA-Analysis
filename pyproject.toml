@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "egfr-qsar"
+version = "0.1.0"
+description = "Modelos QSAR supervisionados para predição de bioatividade de inibidores de EGFR (TCC MBA USP/Esalq)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Aryel José Alves Bezerra", email = "aryel.bezerra@onkos.com.br" }]
+keywords = ["QSAR", "EGFR", "cheminformatics", "drug-design", "machine-learning", "NSCLC"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+# --- Ruff (linter + formatador) ---
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "C4", "SIM", "D"]
+ignore = ["D203", "D213"]   # conflitos de estilo de docstring
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+# --- Black ---
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+# --- Mypy ---
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+packages = ["egfr_qsar"]
+
+# --- Pytest ---
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q --cov=egfr_qsar --cov-report=term-missing"
+markers = [
+    "slow: testes lentos (descritores Mordred, treino de modelos)",
+    "network: testes que dependem da API ChEMBL",
+]

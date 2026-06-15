@@ -1,0 +1,58 @@
+# =============================================================================
+# Snakefile — orquestração do pipeline QSAR-EGFR
+# -----------------------------------------------------------------------------
+# Etapas: aquisição (ChEMBL) -> curadoria -> descritores -> modelagem ->
+# interpretabilidade. Cada regra isolada chama a lógica do pacote egfr_qsar.
+#
+# Execução:
+#   snakemake --use-conda --cores all            # pipeline completo
+#   snakemake -n                                 # dry-run (mostra o DAG)
+#   snakemake --dag | dot -Tsvg > reports/figures/dag.svg
+# =============================================================================
+from pathlib import Path
+
+configfile: "config/config.yaml"
+
+# --- Espaços de busca derivados da configuração ---
+REPRESENTATIONS = config["descriptors"]["representations"]
+CLASSIFIERS     = config["modeling"]["classifiers"]
+REGRESSORS      = config["modeling"]["regressors"]
+
+# Combinações (representação × algoritmo) por tarefa.
+CLF_TARGETS = expand(
+    "reports/tables/classification__{rep}__{model}_cv.json",
+    rep=REPRESENTATIONS, model=CLASSIFIERS,
+)
+REG_TARGETS = expand(
+    "reports/tables/regression__{rep}__{model}_cv.json",
+    rep=REPRESENTATIONS, model=REGRESSORS,
+)
+
+include: "rules/data.smk"
+include: "rules/curation.smk"
+include: "rules/descriptors.smk"
+include: "rules/modeling.smk"
+include: "rules/interpretability.smk"
+
+
+# --- Alvo padrão: pipeline completo de ponta a ponta ---
+rule all:
+    input:
+        CLF_TARGETS,
+        REG_TARGETS,
+        "reports/tables/model_comparison.csv",
+        "reports/figures/shap_done.flag",
+
+
+# --- Atalhos nomeados (usados pelo Makefile) ---
+rule descriptors:
+    input:
+        expand("data/processed/{rep}.parquet", rep=REPRESENTATIONS)
+
+rule models:
+    input:
+        CLF_TARGETS, REG_TARGETS, "reports/tables/model_comparison.csv"
+
+rule interpret:
+    input:
+        "reports/figures/shap_done.flag"
