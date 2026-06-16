@@ -6,7 +6,6 @@ cada tarefa, usando a métrica primária (AUC-ROC para classificação, R² para
 regressão).
 """
 
-from __future__ import annotations
 
 import json
 import sys

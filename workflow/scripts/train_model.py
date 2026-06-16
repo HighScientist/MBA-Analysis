@@ -4,7 +4,6 @@ Salva o modelo final (ajustado em todo o conjunto via melhores hiperparâmetros
 do GridSearch sobre os dados completos) e os escores por fold externo (JSON).
 """
 
-from __future__ import annotations
 
 import json
 import sys

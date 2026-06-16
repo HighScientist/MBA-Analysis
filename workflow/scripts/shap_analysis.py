@@ -6,7 +6,6 @@ correspondente, calcula valores SHAP e salva summary plot + ranking de
 descritores. Produz um flag-file para sinalizar conclusão ao Snakemake.
 """
 
-from __future__ import annotations
 
 import sys
 from pathlib import Path

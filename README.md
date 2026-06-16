@@ -42,6 +42,21 @@ desempenho preditivo em classificação e regressão.
 
 ---
 
+## Status da Execução — Resultados Parciais (2026-06-15)
+
+| Etapa | Status | Detalhes |
+|-------|--------|----------|
+| Aquisição (ChEMBL) | ✅ Completo | 1.988 registros brutos → IC50 = 1.385 compostos únicos |
+| Curadoria molecular | ✅ Completo | Deduplicação (InChIKey), filtro MW [100, 900], remoção inorgânicos |
+| Descritores (5 repr.) | ✅ Completo | ECFP4, MACCS, RDKit, Mordred, ADMET calculados e limpos |
+| Modelagem (prioritários) | 🔄 Andamento | ECFP4 × RF, ECFP4 × SVM (clf); ECFP4 × RF, ECFP4 × Ridge (reg) |
+| Comparação estatística | ⏳ Pendente | Wilcoxon + Bonferroni (pós-modelagem) |
+| Figuras EDA | ✅ Completo | pIC50 distribution, class balance (reports/figures/) |
+| Notebooks 01–04 | 🔄 Andamento | Execução via jupyter nbconvert |
+| Documento de resultados | ⏳ Pendente | Será gerado após conclusão das etapas anteriores |
+
+---
+
 ## Visão geral do pipeline
 
 ```

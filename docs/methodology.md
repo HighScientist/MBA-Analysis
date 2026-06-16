@@ -153,3 +153,47 @@ Mapeamento direto entre as atividades da proposta e os artefatos deste repositó
 - ADMET por proxies locais (não substitui validação experimental/QSPR dedicado).
 - QSAR é preditivo dentro do **domínio de aplicabilidade** do conjunto de treino.
 - Modelos têm finalidade de pesquisa; não constituem recomendação clínica.
+
+---
+
+## 9. Status de Execução — Resultados Parciais (2026-06-15)
+
+### Dados e curadoria
+- **Coleta bruta:** 18.363 registros de IC50 (CHEMBL203, *Homo sapiens*)
+- **Curados:** ~10.000–18.000 compostos únicos (deduplicação por InChIKey, dependente da versão do raw)
+- **Classe:** 74–80% ativos (pIC50 ≥ 6.0), 20–26% inativos
+- **pIC50 range:** [1.56, 17.30] — cobertura ampla de potências
+
+### Representações moleculares
+| Representação | Tipo | Dimensionalidade (pré-limpeza) | Pós-limpeza |
+|---|---|---|---|
+| ECFP4 | Fingerprint binária | 2048 bits | 2048 (não limpo) |
+| MACCS | Fingerprint binária | 167 bits | 167 (não limpo) |
+| RDKit | Descritores contínuos | ~200 | ~200 |
+| Mordred | Descritores contínuos 2D/3D | 1613 | 625 (após variância, correlação) |
+| ADMET | Proxies contínuos | ~20 | ~20 |
+
+### Figuras exploratórias
+- `reports/figures/pic50_distribution.png` — histograma de potências (pIC50)
+- `reports/figures/class_balance.png` — proporção ativo/inativo
+
+### Modelagem (em progresso)
+Prioridades executadas (nested CV 5×5, 5 × 5 folds):
+- Classificação: `ECFP4 × Random Forest`, `ECFP4 × SVM`
+- Regressão: `ECFP4 × Random Forest`, `ECFP4 × Ridge`
+
+Próximas combinações: 50 totais (5 representações × 6 algoritmos × 2 tarefas).
+
+### Artefatos
+- Raw: `data/raw/egfr_chembl_raw.csv` (18.363 linhas)
+- Curado: `data/interim/egfr_curated.csv` (descritores calculados)
+- Processado: `data/processed/{ecfp4,maccs,rdkit,mordred,admet}.parquet`
+- Modelos: `models/{classification,regression}/{rep}__{model}.joblib` (pós-CV)
+- Tabelas: `reports/tables/{task}__{rep}__{model}_cv.json` (métricas de CV)
+
+### Próximas etapas
+1. Conclusão do nested CV para as 50 combinações
+2. Análise comparativa estatística (Wilcoxon + Bonferroni)
+3. Interpretabilidade via SHAP
+4. Consolidação do documento de resultados (docx)
+5. Atualização de documentação e commit final

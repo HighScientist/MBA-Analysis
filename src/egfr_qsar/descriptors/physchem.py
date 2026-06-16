@@ -75,6 +75,9 @@ def compute_mordred(smiles: pd.Series, *, ignore_3d: bool = True) -> pd.DataFram
         Se o pacote ``mordred`` não estiver instalado.
     """
     try:
+        import numpy as _np
+        if not hasattr(_np, "product"):
+            _np.product = _np.prod  # mordred compat with NumPy >= 2.0
         from mordred import Calculator, descriptors
     except ImportError as exc:  # pragma: no cover
         raise ImportError(

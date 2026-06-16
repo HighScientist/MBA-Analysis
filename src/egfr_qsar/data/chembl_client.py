@@ -1,24 +1,26 @@
 """Cliente para extração de bioatividades de EGFR a partir do ChEMBL.
 
-Usa o ``chembl_webresource_client`` oficial (EMBL-EBI). A consulta filtra
-atividades de IC50 (nM) medidas em ensaios bioquímicos diretos para o alvo
-``CHEMBL203`` (EGFR humano), conforme a metodologia do TCC.
+Usa a REST API JSON do ChEMBL (EMBL-EBI) diretamente via ``requests``, sem
+depender do ``chembl_webresource_client`` (cujo endpoint /spore apresenta
+instabilidade intermitente). A consulta filtra atividades de IC50 (nM) medidas
+em ensaios bioquímicos diretos para o alvo ``CHEMBL203`` (EGFR humano).
 
 Referências de protocolo: Chen et al. (2020); Concu & Cordeiro (2018); Li et al. (2020).
 """
 
-from __future__ import annotations
-
 from typing import Any
 
 import pandas as pd
+import requests
 
 from egfr_qsar.utils.logging import get_logger
 
 logger = get_logger(__name__)
 
-# Campos retornados pela API que interessam à modelagem.
-_ACTIVITY_FIELDS: list[str] = [
+_BASE_URL = "https://www.ebi.ac.uk/chembl/api/data/activity.json"
+_PAGE_SIZE = 1000
+
+_ACTIVITY_FIELDS = [
     "molecule_chembl_id",
     "canonical_smiles",
     "standard_type",
@@ -43,7 +45,7 @@ def fetch_egfr_bioactivities(
     assay_type: str = "B",
     pchembl_only: bool = False,
 ) -> pd.DataFrame:
-    """Extrai bioatividades de EGFR do ChEMBL.
+    """Extrai bioatividades de EGFR do ChEMBL via REST API.
 
     Parameters
     ----------
@@ -69,46 +71,51 @@ def fetch_egfr_bioactivities(
 
     Raises
     ------
-    ImportError
-        Se ``chembl_webresource_client`` não estiver instalado.
     RuntimeError
         Se a consulta à API falhar.
     """
-    try:
-        from chembl_webresource_client.new_client import new_client
-    except ImportError as exc:  # pragma: no cover - depende do ambiente
-        raise ImportError(
-            "chembl_webresource_client não instalado. "
-            "Use 'conda env create -f environment.yml'."
-        ) from exc
+    logger.info(
+        "Consultando ChEMBL REST API para alvo %s (%s, %s)...",
+        target_chembl_id, standard_type, standard_units,
+    )
 
-    logger.info("Consultando ChEMBL para alvo %s (%s, %s)...",
-                target_chembl_id, standard_type, standard_units)
-
-    filters: dict[str, Any] = {
+    params: dict[str, Any] = {
         "target_chembl_id": target_chembl_id,
         "standard_type": standard_type,
         "standard_units": standard_units,
         "standard_relation": standard_relation,
         "assay_type": assay_type,
         "target_organism": target_organism,
+        "limit": _PAGE_SIZE,
+        "offset": 0,
     }
 
+    records: list[dict] = []
+    session = requests.Session()
+
     try:
-        activity = new_client.activity  # type: ignore[attr-defined]
-        query = activity.filter(**filters).only(_ACTIVITY_FIELDS)
-        records = list(query)
-    except Exception as exc:  # noqa: BLE001 - rede/API são imprevisíveis
+        while True:
+            resp = session.get(_BASE_URL, params=params, timeout=60)
+            resp.raise_for_status()
+            data = resp.json()
+            page = data.get("activities", [])
+            records.extend(page)
+            total = data.get("page_meta", {}).get("total_count", 0)
+            offset = params["offset"] + _PAGE_SIZE  # type: ignore[operator]
+            logger.info("Recebidos %d / %d registros...", len(records), total)
+            if offset >= total or not page:
+                break
+            params["offset"] = offset
+    except Exception as exc:  # noqa: BLE001
         raise RuntimeError(f"Falha ao consultar a API ChEMBL: {exc}") from exc
 
-    df = pd.DataFrame.from_records(records)
+    df = pd.DataFrame.from_records(records, columns=_ACTIVITY_FIELDS) if records else pd.DataFrame(columns=_ACTIVITY_FIELDS)
     logger.info("Recebidos %d registros brutos.", len(df))
 
     if df.empty:
         logger.warning("Nenhum registro retornado para os filtros informados.")
         return df
 
-    # Coerção numérica e remoção de valores ausentes essenciais.
     df["standard_value"] = pd.to_numeric(df.get("standard_value"), errors="coerce")
     df = df.dropna(subset=["canonical_smiles", "standard_value"])
     df = df[df["standard_value"] > 0]

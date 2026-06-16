@@ -5,7 +5,6 @@ contínuas (rdkit, mordred, admet) passam pela limpeza de descritores; os
 fingerprints binários (ecfp4, maccs) são gravados sem limpeza.
 """
 
-from __future__ import annotations
 
 import sys
 from pathlib import Path

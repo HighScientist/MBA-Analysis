@@ -4,7 +4,6 @@ Acessa ``snakemake.output`` e ``snakemake.config``. Não é executado diretament
 é invocado pela regra ``fetch_chembl``.
 """
 
-from __future__ import annotations
 
 import sys
 from pathlib import Path
