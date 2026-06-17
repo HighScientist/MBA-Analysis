@@ -52,6 +52,7 @@ data/raw/*
 data/interim/*
 data/processed/*
 data/external/*
+data/processed.bak*/
 !data/**/.gitkeep
 
 models/*
@@ -81,3 +82,9 @@ secrets.yaml
 .vscode/
 .idea/
 *.sublime-*
+
+# --- Artefatos de sessão de agentes de IA ---
+# Diretórios criados por agentes (planos de execução, logs de sessão).
+# Esses artefatos são efêmeros e não devem ser versionados.
+docs/superpowers/
+EXECUTION_STATUS.md

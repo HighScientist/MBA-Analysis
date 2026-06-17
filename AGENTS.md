@@ -55,6 +55,9 @@ snakemake -n     # dry-run
 - **Proibido** executar `git push`, abrir pull requests ou qualquer ação em repositório
   remoto. O autor faz isso manualmente após revisar resultados.
 - Não versionar `data/**`, `models/**`, `reports/figures/**`, `reports/tables/**`.
+- **Não criar** arquivos de log operacional de sessão (ex.: `EXECUTION_STATUS.md`) nem
+  diretórios de planos de execução (ex.: `docs/superpowers/`). Esses artefatos são
+  efêmeros e indesejados no repositório.
 
 ## Segurança e escopo científico
 

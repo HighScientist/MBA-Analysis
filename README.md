@@ -42,18 +42,19 @@ desempenho preditivo em classificação e regressão.
 
 ---
 
-## Status da Execução — Resultados Parciais (2026-06-15)
+## Status da Execução
 
 | Etapa | Status | Detalhes |
 |-------|--------|----------|
-| Aquisição (ChEMBL) | ✅ Completo | 1.988 registros brutos → IC50 = 1.385 compostos únicos |
-| Curadoria molecular | ✅ Completo | Deduplicação (InChIKey), filtro MW [100, 900], remoção inorgânicos |
-| Descritores (5 repr.) | ✅ Completo | ECFP4, MACCS, RDKit, Mordred, ADMET calculados e limpos |
-| Modelagem (prioritários) | 🔄 Andamento | ECFP4 × RF, ECFP4 × SVM (clf); ECFP4 × RF, ECFP4 × Ridge (reg) |
-| Comparação estatística | ⏳ Pendente | Wilcoxon + Bonferroni (pós-modelagem) |
-| Figuras EDA | ✅ Completo | pIC50 distribution, class balance (reports/figures/) |
-| Notebooks 01–04 | 🔄 Andamento | Execução via jupyter nbconvert |
-| Documento de resultados | ⏳ Pendente | Será gerado após conclusão das etapas anteriores |
+| Aquisição (ChEMBL) | ✅ Completo | 18.363 registros brutos (IC50, CHEMBL203, Homo sapiens) |
+| Curadoria molecular | ✅ Completo | 1.985 compostos únicos — dedup InChIKey, MW [100, 900], pIC50 [1,56, 17,30] |
+| Descritores (5 repr.) | ✅ Completo | ECFP4 (2048 bits), MACCS (167 bits), RDKit (~200), Mordred (625), ADMET (~20) |
+| Modelagem (parcial) | 🔄 Andamento | ECFP4 × RF e XGBoost (clf) concluídos; restante em execução |
+| Comparação estatística | ⏳ Pendente | Wilcoxon + Bonferroni (pós-modelagem completa) |
+| Figuras EDA | ✅ Completo | pIC50 distribution, class balance — 74,6% ativos / 25,4% inativos |
+| Notebooks 01–08 | 🔄 Andamento | 01–04 executados; 05–08 em andamento |
+| Interpretabilidade SHAP | ⏳ Pendente | Aguarda modelagem completa |
+| Documento de resultados | 🔄 Andamento | Resultados preliminares em `reports/` |
 
 ---
 

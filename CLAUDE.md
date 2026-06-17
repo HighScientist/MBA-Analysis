@@ -52,6 +52,10 @@ O objetivo, a metodologia e o cronograma estão em `docs/methodology.md` e `proj
   via scraping dessas ferramentas.
 - Validação de modelos **sempre** por nested CV; nunca reportar métrica de teste obtida com
   hiperparâmetros ajustados no mesmo conjunto.
+- **NÃO criar** arquivos de log operacional de sessão (`EXECUTION_STATUS.md`, etc.) nem
+  diretórios de planos de execução (`docs/superpowers/`, etc.). Esses artefatos são
+  efêmeros, poluem o repositório e são excluídos pelo `.gitignore`. Use comentários na
+  conversa ou `docs/` para documentação permanente.
 
 ## Onde mexer
 
