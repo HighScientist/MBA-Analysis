@@ -1,5 +1,62 @@
 # Changelog
 
+## [Documentação alinhada ao estado real] — 2026-09-17
+
+Auditoria de todos os markdown contra o que o repositório faz hoje. Quatro arquivos
+estavam desatualizados, um deles de forma perigosa.
+
+### `AGENTS.md` — reescrito
+- Mandava criar o ambiente com `conda env create -f environment.yml`. O ambiente é um venv
+  gerenciado por `uv`, criado por `make env`: um agente que seguisse o arquivo montaria um
+  stack diferente do que gerou os resultados.
+- **Não dizia nada sobre `utils/`.** Um agente que rodasse `git add -A` re-adicionaria os
+  PDF institucionais que trazem o CPF do estudante em todas as páginas. Agora a proibição
+  está escrita, com o motivo e com o alerta sobre a varredura que pula nomes acentuados.
+- Acrescentados: a variável `EGFR_SCREENING_CSV`, os pré-requisitos externos (WSL2, Word,
+  PowerPoint, TeX), a tabela dos sete portões com o que cada um pega, a distinção entre
+  `viz.figures` e `viz.explore`, e a regra de nunca digitar número de figura.
+
+### `notebooks/README.md` — reescrito
+- Dizia "os dez notebooks" (são doze) e tinha uma seção inteira explicando por que eles
+  eram gravados **sem** saídas, somando 56 KB. São gravados **com** as saídas e somam 8 MB,
+  desde a rodada anterior.
+- A tabela listava dez notebooks com nomes e ordem antigos.
+- Documentado o modo de falha que a troca cria — célula que constrói figura e não a exibe
+  não falha, só fica muda — e a armadilha do renderizador `notebook_connected`, que grava
+  HTML dependente de CDN.
+
+### `docs/data_dictionary.md` — reescrito
+- Documentava três tabelas que **não existem**: `model_comparison.csv`,
+  `wilcoxon_classification.csv` e `wilcoxon_regression.csv`.
+- As colunas do conjunto curado estavam erradas: listava `standard_value`, que não existe,
+  e faltavam oito colunas reais, incluindo `murcko_scaffold` — o grupo da partição.
+- Afirmava que as matrizes de representação carregam `smiles`, `pIC50` e `active`; elas
+  têm **só** `inchikey`. Os prefixos de coluna também estavam errados.
+- Listava cinco representações; são quinze, agora tabeladas com dimensão, contagem e tipo.
+- Acrescentado o inventário completo de `reports/tables/`, incluindo os artefatos de
+  controle, ancoragem, interpretabilidade e triagem que não existiam quando o dicionário
+  foi escrito.
+
+### Demais arquivos
+- `config/README.md`: acrescentada a variável de ambiente, a nota sobre os templates não
+  versionados e a restrição de orçamento de busca.
+- `data/README.md`: `make data` não existe; os confôrmeros estão em
+  `data/interim/conformers.sdf` e não numa pasta de `processed/`. Registrados os dois
+  resíduos de execuções antigas (`_legacy_10372`, 50 MB, e `docking/_smoke`).
+- `README.md`: pré-requisitos externos, variável de ambiente, nota sobre `utils/`, e a
+  contagem de notebooks.
+- `reports/README.md`: declarado explicitamente que **nada** em `reports/` é versionado
+  além do próprio README, e como publicar as entregas se o autor quiser.
+- `CLAUDE.md`: comandos novos, as 18 etapas, a separação `figures`/`explore`, a regra de
+  `utils/` e a etapa 13 entre as longas retomáveis.
+- `environment.yml`: resíduo da fase conda, rastreado e referenciado por nada. Recebeu
+  aviso de obsolescência no topo em vez de ser apagado — é arquivo do autor.
+
+### Correção de um número meu
+Escrevi "51 testes automatizados" no README e na metodologia; a contagem verificada é
+**48** de formatação e documento, de um total de 121. Corrigido antes de fechar — o tipo de
+defeito sobre o qual o parecer final reclama.
+
 ## [Parecer final: o portão que olhava para um lado só] — 2026-09-17
 
 Rodada de encerramento, com o quarto e último parecer — o primeiro a cobrir o conjunto:

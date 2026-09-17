@@ -579,7 +579,7 @@ genético lamarckiano por ligante.
   atas de conferência, JMLR — são conferidas na fonte oficial e declaradas como tais. O
   portão estabelece que a obra citada existe e é a que se supunha; **não** estabelece que
   ela sustente a afirmação onde está, o que permanece responsabilidade do autor.
-- As normas de formatação do TCC são verificadas por 30 testes automatizados.
+- As normas de formatação do TCC são verificadas por 48 testes automatizados.
 - A integridade de citação é checada nas duas direções antes de o documento ser gravado.
 - Notebooks são regerados a partir de um único gerador e **executados** como prova de
   paridade com a API do pacote.

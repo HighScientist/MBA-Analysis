@@ -73,7 +73,7 @@ src/egfr_qsar/              a lógica vive aqui, e só aqui
         │
         ├──► scripts/pipeline/    18 etapas executáveis e retomáveis
         ├──► workflow/Snakefile   invólucros finos sobre essas etapas
-        └──► notebooks/           orquestram o pacote; não duplicam lógica
+        └──► notebooks/           12 notebooks gerados, com as saídas gravadas
                     │
                     ▼
 reports/                    tudo aqui é derivado; nada é editado à mão
@@ -109,6 +109,28 @@ sem fixar a versão arrasta o runtime para outra série de CUDA; e os cabeçalho
 make pipeline                       # tudo, de ponta a ponta
 snakemake -s workflow/Snakefile -n  # mostra o DAG sem executar
 ```
+
+### Pré-requisitos além do Python
+
+- **AutoDock-GPU** no WSL2 (`make dock-toolchain`), para as etapas 5, 7 e 13.
+- **Word, PowerPoint e uma distribuição TeX**, para `make pdf` e `make pagination`. Sem
+  eles esses alvos falham com mensagem explícita, em vez de passar em silêncio.
+- A biblioteca externa de triagem, apontada por variável de ambiente:
+
+```bash
+export EGFR_SCREENING_CSV=/caminho/para/a/biblioteca.csv
+```
+
+  O caminho não está no arquivo versionado: o valor absoluto publicava o nome de usuário da
+  máquina e a localização de uma coleção de terceiros que o trabalho declara não
+  redistribuir.
+
+### Entradas normativas, fora do repositório
+
+`utils/` guarda o Manual, as Metodologias e os templates oficiais do MBA. **Não são
+versionados**: os dois PDF trazem o CPF do estudante marcado em todas as páginas, e são
+material institucional. Os geradores que dependem deles falham com mensagem explícita
+quando o arquivo não está presente — sem o template oficial não há entrega conforme.
 
 Ou por etapa:
 
@@ -172,7 +194,8 @@ não perde trabalho.
   de página do Manual abrindo o documento num renderizador real.
 - A limpeza de descritores roda **dentro** do pipeline de validação cruzada; medianas de
   imputação e matrizes de correlação nunca veem o fold de teste.
-- As normas de formatação do TCC são verificadas por **30 testes automatizados**, e a
+- As normas de formatação do TCC são verificadas por **48 testes automatizados** — de um
+  total de 121 —, e a
   integridade de citação é checada nas duas direções antes de o documento ser gravado.
 
 ## Documentação

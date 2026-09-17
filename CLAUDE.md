@@ -25,6 +25,10 @@ execução, em `docs/plano_consolidacao.md`.
 - **Paridade notebook ↔ pipeline.** A lógica vive no pacote `src/egfr_qsar/`. Notebooks e
   regras Snakemake apenas orquestram chamadas a esse pacote. Não duplicar lógica. Os
   notebooks são **gerados** por `scripts/build_notebooks.py`; editá-los à mão é inútil.
+  São 12, com 128 células, gravados **com as saídas executadas** — o autor os lê como
+  documento. Toda célula que produz figura termina em `plt.show()`, e
+  `check_notebooks.py` reprova quem não o fizer: uma célula que constrói figura e não a
+  exibe **não falha**, só fica muda.
 - **Nada é aceito sem gate.** Nenhum ΔG entra como variável-alvo antes de a reancoragem
   passar; nenhuma referência é citada sem o identificador resolver; nenhum número dos
   documentos é digitado à mão.
@@ -58,7 +62,20 @@ execução, em `docs/plano_consolidacao.md`.
 | Pipeline completo | `make pipeline` |
 | Uma etapa | `make curate` / `descriptors` / `model` / `dock` / `deep` / `analysis` … |
 | Documentos finais | `make docs` |
-| Regerar e validar notebooks | `make notebooks` |
+| Documentos com todos os portões | `make docs-strict` |
+| Apresentação da defesa | `make deck` |
+| PDF de entrega (exige TeX, Word e PowerPoint) | `make pdf` |
+| Limites de página do Manual | `make pagination` |
+| Regerar, executar e auditar notebooks | `make notebooks` |
+
+Uma variável de ambiente é obrigatória para a etapa 12:
+
+```bash
+export EGFR_SCREENING_CSV=/caminho/para/o/csv/da/biblioteca/externa.csv
+```
+
+O caminho saiu do `config.yaml` porque publicava o nome de usuário da máquina e a
+localização de uma coleção de terceiros que o trabalho declara não redistribuir.
 
 ## Onde mexer
 
@@ -69,7 +86,16 @@ execução, em `docs/plano_consolidacao.md`.
 - Nova arquitetura profunda → `src/egfr_qsar/deep/architectures.py` e o despacho em
   `scripts/pipeline/08_deep_learning.py`.
 - Nova etapa → um script numerado em `scripts/pipeline/` e uma regra fina no
-  `workflow/Snakefile`.
+  `workflow/Snakefile`. São 18 hoje; a 13 ancora os candidatos priorizados sob o mesmo
+  protocolo validado da 7.
+- Nova vista de notebook → `src/egfr_qsar/viz/explore.py`. Nova figura **publicada** →
+  `src/egfr_qsar/viz/figures.py`. A separação é por **destino, não por estilo**: `figures`
+  produz o que entra nos documentos (matplotlib, largura de coluna, proveniência ao lado);
+  `explore` produz o que se lê na tela (seaborn e Plotly, interativo). Um gráfico do Plotly
+  não existe dentro de um `.docx`, e forçá-lo renderizaria imagem pior do que a que
+  `figures` já entrega.
+- Novo portão de documento → `scripts/reporting/check_*.py`, e o alvo correspondente no
+  `Makefile` **sem** flag de tolerância no `docs-strict`.
 - Texto do TCC → `scripts/reporting/build_tcc.py`; do artigo →
   `scripts/reporting/build_article.py`. **Não edite os `.docx` à mão**: eles são
   regerados e a edição se perde.
@@ -83,6 +109,14 @@ execução, em `docs/plano_consolidacao.md`.
 - **NÃO executar ações git remotas** (push, pull request, etc.). O autor revisa e versiona
   manualmente. Commits locais só se solicitado explicitamente.
 - **NÃO** comitar dados de `data/` nem modelos de `models/` (ver `.gitignore`).
+- **`utils/` NUNCA é versionado.** Os dois PDF institucionais dessa pasta — o Manual e as
+  Metodologias — trazem o **CPF do estudante marcado em todas as páginas**, ao lado do nome
+  completo. Versioná-los publica um documento de identificação. O `.gitignore` já os
+  exclui; desconfie de qualquer `git add -A` que os traga de volta.
+- Antes de preparar publicação, varra o que entraria no commit com
+  `git status --porcelain -uall -z`. A saída padrão escapa nomes acentuados em octal, e uma
+  varredura ingênua **pula em silêncio** todo arquivo de nome não-ASCII — que é exatamente
+  onde estavam os PDF com o CPF.
 - **Tudo em `reports/` é derivado**, com uma exceção: `reports/templates/` guarda os
   modelos oficiais recebidos do MBA e é **entrada normativa**, nunca saída. Não regerar
   nem sobrescrever esses arquivos. A convenção da árvore está em `reports/README.md`.
@@ -101,7 +135,7 @@ execução, em `docs/plano_consolidacao.md`.
 
 ## Etapas longas
 
-`06_modeling.py`, `07_dock_ligands.py` e `08_deep_learning.py` levam horas e são
-**retomáveis**: pulam o que já está gravado. Interromper e recomeçar não perde trabalho.
+`06_modeling.py`, `07_dock_ligands.py`, `08_deep_learning.py` e
+`13_dock_candidates.py` levam horas e são **retomáveis**: pulam o que já está gravado. Interromper e recomeçar não perde trabalho.
 A fila da etapa 6 é ordenada por custo de algoritmo, de modo que cada algoritmo concluído
 já forma um bloco completo — o que os testes de comparação múltipla exigem.

@@ -23,6 +23,16 @@ reports/
     └── _cv_busca_exaustiva_descartada/  resultados de um orçamento de busca anterior
 ```
 
+## O que é versionado aqui
+
+**Nada além deste README.** Todo o conteúdo de `reports/` é derivado — o pipeline regenera
+figuras, tabelas e documentos —, e `templates/` é entrada normativa recebida do MBA, que
+não cabe a este repositório redistribuir. As entregas em `tcc/`, `manuscript/` e `defesa/`
+também ficam fora: contêm nome, e-mail e filiação do autor, o que é normal num trabalho
+acadêmico, mas a publicação delas é escolha do autor e não do gerador.
+
+Para publicá-las, comente as linhas correspondentes no `.gitignore`.
+
 ## `templates/`
 
 | Arquivo | Uso |

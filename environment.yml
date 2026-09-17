@@ -1,4 +1,20 @@
 # =============================================================================
+# OBSOLETO — NÃO USE
+# -----------------------------------------------------------------------------
+# O ambiente deste projeto é um venv gerenciado por `uv`, criado por `make env`.
+# Este arquivo é resíduo da fase conda e está mantido apenas como registro: nada
+# no repositório o referencia, e criar o ambiente por ele produz um stack
+# diferente do que gerou os resultados — em particular, o PyTorch com CUDA 12.8
+# necessário para a placa Blackwell não resolve de forma confiável por
+# conda-forge, que foi o motivo da troca.
+#
+# Para criar o ambiente:
+#     make env
+#
+# Pode ser removido com `git rm environment.yml`.
+# =============================================================================
+
+# =============================================================================
 # Ambiente Conda principal do projeto (egfr-qsar)
 # -----------------------------------------------------------------------------
 # Criação:   conda env create -f environment.yml
