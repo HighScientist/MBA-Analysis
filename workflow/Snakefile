@@ -1,58 +1,295 @@
 # =============================================================================
-# Snakefile — orquestração do pipeline QSAR-EGFR
+# Snakefile — orquestração do pipeline QSAR/CADD para EGFR
 # -----------------------------------------------------------------------------
-# Etapas: aquisição (ChEMBL) -> curadoria -> descritores -> modelagem ->
-# interpretabilidade. Cada regra isolada chama a lógica do pacote egfr_qsar.
+# Cada regra é um invólucro fino sobre um script de `scripts/pipeline/`. Não há
+# lógica científica aqui, e isso é deliberado: a versão anterior deste arquivo
+# reimplementava parte do pipeline em `workflow/scripts/`, o que criou duas
+# fontes de verdade que divergiram silenciosamente assim que a API do pacote
+# mudou.
+#
+# As três etapas caras — modelagem, ancoragem e aprendizado profundo — são
+# retomáveis por conta própria: elas pulam o que já está gravado em disco. Por
+# isso os seus alvos são arquivos-sentinela de consolidação, e não um artefato
+# por combinação: declarar centenas de saídas individuais faria o Snakemake
+# reconstruir o DAG inteiro a cada execução sem ganho nenhum.
 #
 # Execução:
-#   snakemake --use-conda --cores all            # pipeline completo
-#   snakemake -n                                 # dry-run (mostra o DAG)
+#   snakemake --cores all              # pipeline completo
+#   snakemake -n                       # dry-run (mostra o DAG)
 #   snakemake --dag | dot -Tsvg > reports/figures/dag.svg
 # =============================================================================
 from pathlib import Path
 
 configfile: "config/config.yaml"
 
-# --- Espaços de busca derivados da configuração ---
+PYTHON = Path(".venv/Scripts/python.exe")
+if not PYTHON.is_file():                      # ambientes POSIX
+    PYTHON = Path(".venv/bin/python")
+
+CURATED     = config["curation"]["interim_output"]
+FUNNEL      = config["curation"]["funnel_report"]
+CONFORMERS  = config["descriptors"]["conformers"]["output"]
+PROCESSED   = Path(config["descriptors"]["output_dir"])
+TABLES      = Path(config["reporting"]["tables_dir"])
+FIGURES     = Path(config["reporting"]["figures_dir"])
+DOCKING     = Path(config["docking"]["output_dir"])
+SCREENING   = Path(config["screening"]["output_dir"])
+
 REPRESENTATIONS = config["descriptors"]["representations"]
-CLASSIFIERS     = config["modeling"]["classifiers"]
-REGRESSORS      = config["modeling"]["regressors"]
-
-# Combinações (representação × algoritmo) por tarefa.
-CLF_TARGETS = expand(
-    "reports/tables/classification__{rep}__{model}_cv.json",
-    rep=REPRESENTATIONS, model=CLASSIFIERS,
-)
-REG_TARGETS = expand(
-    "reports/tables/regression__{rep}__{model}_cv.json",
-    rep=REPRESENTATIONS, model=REGRESSORS,
-)
-
-include: "rules/data.smk"
-include: "rules/curation.smk"
-include: "rules/descriptors.smk"
-include: "rules/modeling.smk"
-include: "rules/interpretability.smk"
+RECEPTORS       = [r["id"] for r in config["docking"]["receptors"]]
 
 
-# --- Alvo padrão: pipeline completo de ponta a ponta ---
 rule all:
     input:
-        CLF_TARGETS,
-        REG_TARGETS,
-        "reports/tables/model_comparison.csv",
-        "reports/figures/shap_done.flag",
+        config["reporting"]["tcc"]["output"],
+        str(Path(config["reporting"]["tcc"]["output"]).with_suffix(".tex")),
+        config["reporting"]["article"]["output"],
 
 
-# --- Atalhos nomeados (usados pelo Makefile) ---
+rule environment:
+    """Registro de versões de biblioteca e da release do ChEMBL."""
+    output:
+        record=TABLES / "ambiente.json",
+    shell:
+        "{PYTHON} scripts/pipeline/00_environment.py"
+
+
+rule curate:
+    """Curadoria auditável das bioatividades."""
+    input:
+        raw=config["data_acquisition"]["raw_output"],
+    output:
+        curated=CURATED,
+        funnel=FUNNEL,
+    shell:
+        "{PYTHON} scripts/pipeline/01_curate.py"
+
+
+rule annotate_variants:
+    """Anota a variante de EGFR interrogada por cada ensaio de origem."""
+    input:
+        curated=CURATED,
+    output:
+        composition=TABLES / "egfr_variant_composition.csv",
+    shell:
+        "{PYTHON} scripts/pipeline/01b_annotate_variants.py"
+
+
+rule conformers:
+    """Gera um confôrmero de menor energia por composto."""
+    input:
+        curated=CURATED,
+    output:
+        sdf=CONFORMERS,
+        status=str(Path(CONFORMERS).with_suffix(".status.csv")),
+    shell:
+        "{PYTHON} scripts/pipeline/02_conformers.py"
+
+
 rule descriptors:
+    """Calcula as representações moleculares declaradas na configuração."""
     input:
-        expand("data/processed/{rep}.parquet", rep=REPRESENTATIONS)
+        curated=CURATED,
+        sdf=CONFORMERS,
+    output:
+        matrices=expand(str(PROCESSED / "{rep}.parquet"), rep=REPRESENTATIONS),
+        manifest=TABLES / "representations_manifest.json",
+    shell:
+        "{PYTHON} scripts/pipeline/03_descriptors.py"
 
-rule models:
-    input:
-        CLF_TARGETS, REG_TARGETS, "reports/tables/model_comparison.csv"
 
-rule interpret:
+rule receptors:
+    """Prepara os receptores e calcula os mapas de grade do AutoGrid."""
+    output:
+        maps=expand(str(DOCKING / "receptors" / "{pdb}.maps.fld"), pdb=RECEPTORS),
+        table=TABLES / "receptors.csv",
+    shell:
+        "{PYTHON} scripts/pipeline/04_prepare_receptors.py"
+
+
+rule validate_docking:
+    """Gate de reancoragem: nenhum ΔG é usado antes de o protocolo passar aqui."""
     input:
-        "reports/figures/shap_done.flag"
+        maps=expand(str(DOCKING / "receptors" / "{pdb}.maps.fld"), pdb=RECEPTORS),
+    output:
+        report=TABLES / "docking_validation.json",
+    shell:
+        "{PYTHON} scripts/pipeline/05_validate_docking.py"
+
+
+rule modeling:
+    """Nested CV de todas as combinações. Retomável; alvo de consolidação."""
+    input:
+        matrices=expand(str(PROCESSED / "{rep}.parquet"), rep=REPRESENTATIONS),
+    output:
+        timings=TABLES / "cv" / "_timings.csv",
+    shell:
+        "{PYTHON} scripts/pipeline/06_modeling.py"
+
+
+rule docking:
+    """Campanha de ancoragem. Retomável; alvo de consolidação."""
+    input:
+        validation=TABLES / "docking_validation.json",
+        curated=CURATED,
+    output:
+        scores=config["docking"]["results_table"],
+    shell:
+        "{PYTHON} scripts/pipeline/07_dock_ligands.py"
+
+
+rule deep_learning:
+    """Arquiteturas profundas avaliadas nos mesmos folds da etapa de modelagem."""
+    input:
+        curated=CURATED,
+        sdf=CONFORMERS,
+        matrices=expand(str(PROCESSED / "{rep}.parquet"), rep=REPRESENTATIONS),
+    output:
+        marker=TABLES / "dl" / ".done",
+    shell:
+        "{PYTHON} scripts/pipeline/08_deep_learning.py && "
+        "python -c \"from pathlib import Path; Path('{output.marker}').touch()\""
+
+
+rule docking_increment:
+    """A energia de ancoragem acrescenta informação aos descritores do ligante?"""
+    input:
+        scores=config["docking"]["results_table"],
+    output:
+        resumo=TABLES / "incremento_docking_resumo.csv",
+    shell:
+        "{PYTHON} scripts/pipeline/06c_docking_increment.py"
+
+
+rule yscrambling:
+    """Controle negativo: rótulos embaralhados sobre a melhor combinação de cada braço."""
+    input:
+        summary=TABLES / "cv_resultados_resumo.csv",
+    output:
+        table=TABLES / "controle_yscrambling.csv",
+    shell:
+        "{PYTHON} scripts/pipeline/06b_yscrambling.py"
+
+
+rule figures_eda:
+    """Figuras descritivas do conjunto curado."""
+    input:
+        curated=CURATED,
+        funnel=str(Path(FUNNEL).with_suffix(".csv")),
+        ecfp=PROCESSED / "ecfp4.parquet",
+    output:
+        figures=expand(
+            str(FIGURES / "{name}.png"),
+            name=[
+                "fig01_funil_curadoria",
+                "fig02_distribuicao_atividade",
+                "fig03_espaco_quimico",
+                "fig04_series_analogas",
+            ],
+        ),
+    shell:
+        "{PYTHON} scripts/pipeline/09_figures_eda.py"
+
+
+rule analysis:
+    """Consolidação dos resultados e testes de múltiplas comparações."""
+    input:
+        timings=TABLES / "cv" / "_timings.csv",
+    output:
+        summary=TABLES / "cv_resultados_resumo.csv",
+        report=TABLES / "analise_estatistica.json",
+    shell:
+        "{PYTHON} scripts/pipeline/10_analysis.py"
+
+
+rule interpretability:
+    """Atribuição por valores de Shapley sobre os melhores modelos."""
+    input:
+        summary=TABLES / "cv_resultados_resumo.csv",
+    output:
+        report=TABLES / "interpretabilidade.json",
+    shell:
+        "{PYTHON} scripts/pipeline/11_interpretability.py"
+
+
+rule screening:
+    """Triagem virtual prospectiva sobre a biblioteca externa."""
+    input:
+        summary=TABLES / "cv_resultados_resumo.csv",
+    output:
+        report=SCREENING / "relatorio_triagem.json",
+    shell:
+        "{PYTHON} scripts/pipeline/12_screening.py"
+
+
+rule dock_candidates:
+    """Ancoragem dos candidatos priorizados, fechando a última etapa do funil."""
+    input:
+        candidates=SCREENING / "candidatos_priorizados.csv",
+    output:
+        docked=SCREENING / "candidatos_ancorados.csv",
+    shell:
+        "{PYTHON} scripts/pipeline/13_dock_candidates.py"
+
+
+rule bibliography:
+    """Gate de bibliografia: reprova se algum identificador não resolver."""
+    input:
+        research=expand("docs/research/{name}.md", name=[
+            "01_representacao_vs_algoritmo",
+            "02_egfr_alvo_e_sar",
+            "03_docking_validacao_e_escore",
+            "04_metodologia_e_validacao",
+        ]),
+    output:
+        csl=config["reporting"]["bibliography"]["csl_json"],
+        bibtex=config["reporting"]["bibliography"]["bibtex"],
+        report=config["reporting"]["bibliography"]["verification_report"],
+    shell:
+        "{PYTHON} scripts/bibliography/build_bibliography.py"
+
+
+rule figures_controls:
+    """Figuras dos controles: embaralhamento, ganho incremental, predizibilidade."""
+    input:
+        summary=TABLES / "cv_resultados_resumo.csv",
+    output:
+        figura=FIGURES / "predizibilidade_alvos.png",
+    shell:
+        "{PYTHON} scripts/pipeline/10b_figures_controls.py"
+
+
+rule tcc_latex:
+    """TCC em LaTeX, com o mesmo conteúdo do .docx."""
+    input:
+        summary=TABLES / "cv_resultados_resumo.csv",
+        csl=config["reporting"]["bibliography"]["csl_json"],
+    output:
+        documento=str(Path(config["reporting"]["tcc"]["output"]).with_suffix(".tex")),
+    shell:
+        "{PYTHON} scripts/reporting/build_tcc_latex.py --strict && "
+        "{PYTHON} scripts/reporting/check_latex.py"
+
+
+rule tcc:
+    """Documento do TCC, conforme as normas da USP/Esalq."""
+    input:
+        summary=TABLES / "cv_resultados_resumo.csv",
+        csl=config["reporting"]["bibliography"]["csl_json"],
+        figures=FIGURES / "fig01_funil_curadoria.png",
+    output:
+        document=config["reporting"]["tcc"]["output"],
+    shell:
+        "{PYTHON} scripts/reporting/build_tcc.py --strict"
+
+
+rule article:
+    """Manuscrito em IMRaD, em inglês."""
+    input:
+        summary=TABLES / "cv_resultados_resumo.csv",
+        csl=config["reporting"]["bibliography"]["csl_json"],
+    output:
+        document=config["reporting"]["article"]["output"],
+    shell:
+        "{PYTHON} scripts/reporting/build_article.py --strict && "
+        "{PYTHON} scripts/reporting/check_article_language.py"

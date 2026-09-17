@@ -61,9 +61,9 @@ def read_table(path: str | Path, **kwargs: Any) -> pd.DataFrame:
         raise FileNotFoundError(f"Arquivo não encontrado: {p}")
     suffix = p.suffix.lower()
     if suffix == ".csv":
-        return pd.read_csv(p, **kwargs)
+        return pd.read_csv(p, **kwargs)  # type: ignore[no-any-return]
     if suffix == ".tsv":
-        return pd.read_csv(p, sep="\t", **kwargs)
+        return pd.read_csv(p, sep="\t", **kwargs)  # type: ignore[no-any-return]
     if suffix == ".parquet":
         return pd.read_parquet(p, **kwargs)
     raise ValueError(f"Extensão não suportada para leitura: {suffix}")

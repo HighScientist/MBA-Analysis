@@ -26,7 +26,20 @@ src = ["src", "tests"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "N", "UP", "B", "C4", "SIM", "D"]
-ignore = ["D203", "D213"]   # conflitos de estilo de docstring
+ignore = [
+    "D203",   # conflito com D211 (blank-line-before-class)
+    "D213",   # conflito com D212 (multi-line-summary-first-line)
+    "D401",   # imperativo inglês — docstrings em pt-BR são válidas
+    "D105",   # magic methods utilitários (Config.__getattr__, __repr__)
+    "N803",   # argumento X: convenção universal ML (feature matrix)
+    "N806",   # variável X_tr, X_te, X_values: convenção ML
+]
+
+[tool.ruff.lint.per-file-ignores]
+# `build_notebooks.py` carrega o código-fonte das células dos notebooks em literais de
+# string. Quebrá-los para caber em 100 colunas quebraria também a legibilidade das
+# células geradas, que é o que o arquivo existe para produzir.
+"scripts/build_notebooks.py" = ["E501"]
 
 [tool.ruff.lint.pydocstyle]
 convention = "numpy"
@@ -43,6 +56,12 @@ warn_return_any = true
 warn_unused_configs = true
 ignore_missing_imports = true
 packages = ["egfr_qsar"]
+# Os stubs que o RDKit distribui (`rdkit-stubs`) contêm sintaxe inválida gerada
+# automaticamente a partir do Boost.Python (ex.: `rdkit.rdBase._vectunsigned int`),
+# o que aborta a verificação inteira antes de olhar o nosso código. Ignorar os
+# pacotes instalados e confiar em `ignore_missing_imports` é o que mantém o
+# type-check utilizável.
+no_site_packages = true
 
 # --- Pytest ---
 [tool.pytest.ini_options]

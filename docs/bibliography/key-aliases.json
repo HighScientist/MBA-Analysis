@@ -1,0 +1,17 @@
+{
+ "yang2019analyzing": "yang2019dmpnn",
+ "heid2024chemprop": "heid2023chemprop",
+ "sieg_2019_bias_control": "sieg2019need",
+ "landrum2024combining": "landrum2024noise",
+ "axen2017simple": "axen2017e3fp",
+ "rogers2010extended": "rogers2010ecfp",
+ "acosta2026enhancing": "acosta2026",
+ "zdrazil2024chembl": "zdrazil2024",
+ "morris_2009_autodock4": "morris2009autodock4",
+ "santos_martins_2021_autodock_gpu": "santosmartins2021gpu",
+ "eberhardt_2021_vina12": "eberhardt2021vina",
+ "holcomb2022macrocycle": "holcomb_2022_meeko",
+ "buttenschoen_2024_posebusters": "buttenschoen2024posebusters",
+ "warren_2006_critical": "warren2006critical",
+ "wang_2016_ten_programs": "wang2016dockingpower"
+}

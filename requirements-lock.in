@@ -1,0 +1,85 @@
+# =============================================================================
+# Stack completo do pipeline QSAR/CADD-EGFR (TCC MBA USP/Esalq)
+# Python 3.11 · gerenciado por uv · GPU: RTX 5070 (Blackwell sm_120, CUDA cu128)
+# =============================================================================
+
+# --- Quimioinformatica ---
+rdkit>=2024.9
+mordredcommunity>=2.0.6
+chembl_structure_pipeline>=1.2
+chembl-webresource-client>=0.10.9
+dimorphite-dl>=2.0
+useful-rdkit-utils>=0.8
+e3fp>=1.2.7
+
+# --- Docking / estrutura ---
+meeko>=0.6
+biopython>=1.83
+MDAnalysis>=2.7
+prolif>=2.0
+posebusters>=0.3
+
+# --- Ciencia de dados / ML classico ---
+numpy>=1.26,<3
+pandas>=2.2
+scipy>=1.13
+scikit-learn>=1.5
+xgboost>=2.1
+lightgbm>=4.5
+catboost>=1.2
+imbalanced-learn>=0.13
+statsmodels>=0.14
+optuna>=4.0
+scikit-posthocs>=0.9
+
+# --- Deep learning (torch instalado a parte, indice cu128) ---
+torch-geometric>=2.6
+transformers>=4.44
+tokenizers>=0.19
+chemprop>=2.1
+
+# --- Interpretabilidade ---
+shap>=0.46
+
+# --- Visualizacao ---
+matplotlib>=3.9
+seaborn>=0.13
+plotly>=5.24
+kaleido>=0.2
+
+# --- Orquestracao / IO ---
+snakemake>=8.0
+pyyaml>=6.0
+python-dotenv>=1.0
+joblib>=1.4
+tqdm>=4.66
+pyarrow>=17
+requests>=2.32
+polars>=1.9
+
+# --- Documentos ---
+python-docx>=1.1
+docxtpl>=0.17
+# Apresentação da defesa, construída sobre o template oficial do MBA.
+python-pptx>=1.0
+# Leitura do Manual e contagem de páginas dos PDF gerados.
+pypdf>=5.0
+pypandoc>=1.13
+bibtexparser>=1.4
+
+# --- Notebooks ---
+jupyterlab>=4.2
+ipykernel>=6.29
+nbformat>=5.10
+nbconvert>=7.16
+papermill>=2.6
+
+# --- Qualidade ---
+pytest>=8.3
+pytest-cov>=5.0
+ruff>=0.6
+black>=24.8
+mypy>=1.11
+pandas-stubs
+types-PyYAML
+types-requests

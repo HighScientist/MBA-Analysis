@@ -36,7 +36,7 @@ def compute_admet_descriptors(smiles: pd.Series) -> pd.DataFrame:
         ~20 colunas com prefixo ``ADMET_``.
     """
     from rdkit import Chem
-    from rdkit.Chem import Crippen, Descriptors, Lipinski, QED, rdMolDescriptors
+    from rdkit.Chem import QED, Crippen, Descriptors, Lipinski, rdMolDescriptors
 
     records: list[dict[str, float]] = []
     n_failed = 0
@@ -47,39 +47,42 @@ def compute_admet_descriptors(smiles: pd.Series) -> pd.DataFrame:
             n_failed += 1
             continue
         try:
-            mw = Descriptors.MolWt(mol)
-            logp = Crippen.MolLogP(mol)
+            mw = Descriptors.MolWt(mol)  # type: ignore[attr-defined]
+            logp = Crippen.MolLogP(mol)  # type: ignore[attr-defined]
             tpsa = rdMolDescriptors.CalcTPSA(mol)
-            hbd = Lipinski.NumHDonors(mol)
-            hba = Lipinski.NumHAcceptors(mol)
-            rotb = Descriptors.NumRotatableBonds(mol)
-            mr = Crippen.MolMR(mol)
+            hbd = Lipinski.NumHDonors(mol)  # type: ignore[attr-defined]
+            hba = Lipinski.NumHAcceptors(mol)  # type: ignore[attr-defined]
+            rotb = Descriptors.NumRotatableBonds(mol)  # type: ignore[attr-defined]
+            mr = Crippen.MolMR(mol)  # type: ignore[attr-defined]
             n_atoms = mol.GetNumHeavyAtoms()
 
             # Regras de druglikeness (1 = passa).
             lipinski = int(mw <= 500 and logp <= 5 and hbd <= 5 and hba <= 10)
             veber = int(rotb <= 10 and tpsa <= 140)
-            ghose = int(160 <= mw <= 480 and -0.4 <= logp <= 5.6
-                        and 40 <= mr <= 130 and 20 <= n_atoms <= 70)
+            ghose = int(
+                160 <= mw <= 480 and -0.4 <= logp <= 5.6 and 40 <= mr <= 130 and 20 <= n_atoms <= 70
+            )
             egan = int(tpsa <= 131.6 and -1.0 <= logp <= 5.88)
 
-            records.append({
-                "MW": mw,
-                "LogP": logp,
-                "TPSA": tpsa,
-                "HBD": hbd,
-                "HBA": hba,
-                "RotatableBonds": rotb,
-                "MolMR": mr,
-                "HeavyAtoms": n_atoms,
-                "AromaticRings": rdMolDescriptors.CalcNumAromaticRings(mol),
-                "FractionCSP3": rdMolDescriptors.CalcFractionCSP3(mol),
-                "QED": QED.qed(mol),
-                "Lipinski_pass": lipinski,
-                "Veber_pass": veber,
-                "Ghose_pass": ghose,
-                "Egan_pass": egan,
-            })
+            records.append(
+                {
+                    "MW": mw,
+                    "LogP": logp,
+                    "TPSA": tpsa,
+                    "HBD": hbd,
+                    "HBA": hba,
+                    "RotatableBonds": rotb,
+                    "MolMR": mr,
+                    "HeavyAtoms": n_atoms,
+                    "AromaticRings": rdMolDescriptors.CalcNumAromaticRings(mol),
+                    "FractionCSP3": rdMolDescriptors.CalcFractionCSP3(mol),
+                    "QED": QED.qed(mol),
+                    "Lipinski_pass": lipinski,
+                    "Veber_pass": veber,
+                    "Ghose_pass": ghose,
+                    "Egan_pass": egan,
+                }
+            )
         except Exception:  # noqa: BLE001
             records.append({})
             n_failed += 1

@@ -76,7 +76,9 @@ def fetch_egfr_bioactivities(
     """
     logger.info(
         "Consultando ChEMBL REST API para alvo %s (%s, %s)...",
-        target_chembl_id, standard_type, standard_units,
+        target_chembl_id,
+        standard_type,
+        standard_units,
     )
 
     params: dict[str, Any] = {
@@ -109,14 +111,18 @@ def fetch_egfr_bioactivities(
     except Exception as exc:  # noqa: BLE001
         raise RuntimeError(f"Falha ao consultar a API ChEMBL: {exc}") from exc
 
-    df = pd.DataFrame.from_records(records, columns=_ACTIVITY_FIELDS) if records else pd.DataFrame(columns=_ACTIVITY_FIELDS)
+    df = (
+        pd.DataFrame.from_records(records, columns=_ACTIVITY_FIELDS)
+        if records
+        else pd.DataFrame(columns=_ACTIVITY_FIELDS)
+    )
     logger.info("Recebidos %d registros brutos.", len(df))
 
     if df.empty:
         logger.warning("Nenhum registro retornado para os filtros informados.")
         return df
 
-    df["standard_value"] = pd.to_numeric(df.get("standard_value"), errors="coerce")
+    df["standard_value"] = pd.to_numeric(df.get("standard_value"), errors="coerce")  # type: ignore[call-overload]
     df = df.dropna(subset=["canonical_smiles", "standard_value"])
     df = df[df["standard_value"] > 0]
 

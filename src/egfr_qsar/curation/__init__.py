@@ -1,10 +1,17 @@
-"""Curadoria e padronização molecular."""
+"""Curadoria e padronização molecular das bioatividades de EGFR."""
 
-from egfr_qsar.curation.standardize import (
-    add_pic50,
-    curate_dataset,
-    label_active,
-    standardize_smiles,
+from egfr_qsar.curation.funnel import (
+    CurationReport,
+    CurationStep,
+    curate_bioactivities,
+    murcko_scaffold,
+    standardize_structure,
 )
 
-__all__ = ["add_pic50", "curate_dataset", "label_active", "standardize_smiles"]
+__all__ = [
+    "CurationReport",
+    "CurationStep",
+    "curate_bioactivities",
+    "murcko_scaffold",
+    "standardize_structure",
+]

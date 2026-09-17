@@ -1,0 +1,7599 @@
+{
+ "yang2019analyzing": {
+  "doi": "10.1021/acs.jcim.9b00237",
+  "status": "verified",
+  "verified_title": "Analyzing Learned Molecular Representations for Property Prediction",
+  "verified_first_author": "Yang",
+  "verified_authors": [
+   [
+    "Yang",
+    "Kevin"
+   ],
+   [
+    "Swanson",
+    "Kyle"
+   ],
+   [
+    "Jin",
+    "Wengong"
+   ],
+   [
+    "Coley",
+    "Connor"
+   ],
+   [
+    "Eiden",
+    "Philipp"
+   ],
+   [
+    "Gao",
+    "Hua"
+   ],
+   [
+    "Guzman-Perez",
+    "Angel"
+   ],
+   [
+    "Hopper",
+    "Timothy"
+   ],
+   [
+    "Kelley",
+    "Brian"
+   ],
+   [
+    "Mathea",
+    "Miriam"
+   ],
+   [
+    "Palmer",
+    "Andrew"
+   ],
+   [
+    "Settels",
+    "Volker"
+   ],
+   [
+    "Jaakkola",
+    "Tommi"
+   ],
+   [
+    "Jensen",
+    "Klavs"
+   ],
+   [
+    "Barzilay",
+    "Regina"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "jiang2021could": {
+  "doi": "10.1186/s13321-020-00479-8",
+  "status": "verified",
+  "verified_title": "Could graph neural networks learn better molecular representation for drug discovery? A comparison study of descriptor-based and graph-based models",
+  "verified_first_author": "Jiang",
+  "verified_authors": [
+   [
+    "Jiang",
+    "Dejun"
+   ],
+   [
+    "Wu",
+    "Zhenxing"
+   ],
+   [
+    "Hsieh",
+    "Chang-Yu"
+   ],
+   [
+    "Chen",
+    "Guangyong"
+   ],
+   [
+    "Liao",
+    "Ben"
+   ],
+   [
+    "Wang",
+    "Zhe"
+   ],
+   [
+    "Shen",
+    "Chao"
+   ],
+   [
+    "Cao",
+    "Dongsheng"
+   ],
+   [
+    "Wu",
+    "Jian"
+   ],
+   [
+    "Hou",
+    "Tingjun"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "mayr2018large": {
+  "doi": "10.1039/c8sc00148k",
+  "status": "verified",
+  "verified_title": "Large-scale comparison of machine learning methods for drug target prediction on ChEMBL",
+  "verified_first_author": "Mayr",
+  "verified_authors": [
+   [
+    "Mayr",
+    "Andreas"
+   ],
+   [
+    "Klambauer",
+    "Günter"
+   ],
+   [
+    "Unterthiner",
+    "Thomas"
+   ],
+   [
+    "Steijaert",
+    "Marvin"
+   ],
+   [
+    "Wegner",
+    "Jörg K."
+   ],
+   [
+    "Ceulemans",
+    "Hugo"
+   ],
+   [
+    "Clevert",
+    "Djork-Arné"
+   ],
+   [
+    "Hochreiter",
+    "Sepp"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "robinson2020validating": {
+  "doi": "10.1007/s10822-019-00274-0",
+  "status": "verified",
+  "verified_title": "Validating the validation: reanalyzing a large-scale comparison of deep learning and machine learning models for bioactivity prediction",
+  "verified_first_author": "Robinson",
+  "verified_authors": [
+   [
+    "Robinson",
+    "Matthew C."
+   ],
+   [
+    "Glen",
+    "Robert C."
+   ],
+   [
+    "Lee",
+    "Alpha A."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "deng2023systematic": {
+  "doi": "10.1038/s41467-023-41948-6",
+  "status": "verified",
+  "verified_title": "A systematic study of key elements underlying molecular property prediction",
+  "verified_first_author": "Deng",
+  "verified_authors": [
+   [
+    "Deng",
+    "Jianyuan"
+   ],
+   [
+    "Yang",
+    "Zhibo"
+   ],
+   [
+    "Wang",
+    "Hehe"
+   ],
+   [
+    "Ojima",
+    "Iwao"
+   ],
+   [
+    "Samaras",
+    "Dimitris"
+   ],
+   [
+    "Wang",
+    "Fusheng"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "dias2023limitations": {
+  "doi": "10.1038/s41467-023-41967-3",
+  "status": "verified",
+  "verified_title": "Limitations of representation learning in small molecule property prediction",
+  "verified_first_author": "Dias",
+  "verified_authors": [
+   [
+    "Dias",
+    "Ana Laura"
+   ],
+   [
+    "Bustillo",
+    "Latimah"
+   ],
+   [
+    "Rodrigues",
+    "Tiago"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "vantilborg2022exposing": {
+  "doi": "10.1021/acs.jcim.2c01073",
+  "status": "verified",
+  "verified_title": "Exposing the Limitations of Molecular Machine Learning with Activity Cliffs",
+  "verified_first_author": "van Tilborg",
+  "verified_authors": [
+   [
+    "van Tilborg",
+    "Derek"
+   ],
+   [
+    "Alenicheva",
+    "Alisa"
+   ],
+   [
+    "Grisoni",
+    "Francesca"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "janela2022simple": {
+  "doi": "10.1038/s42256-022-00581-6",
+  "status": "verified",
+  "verified_title": "Simple nearest-neighbour analysis meets the accuracy of compound potency predictions using complex machine learning models",
+  "verified_first_author": "Janela",
+  "verified_authors": [
+   [
+    "Janela",
+    "Tiago"
+   ],
+   [
+    "Bajorath",
+    "Jürgen"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "cai2022fpgnn": {
+  "doi": "10.1093/bib/bbac408",
+  "status": "verified",
+  "verified_title": "FP-GNN: a versatile deep learning architecture for enhanced molecular property prediction",
+  "verified_first_author": "Cai",
+  "verified_authors": [
+   [
+    "Cai",
+    "Hanxuan"
+   ],
+   [
+    "Zhang",
+    "Huimin"
+   ],
+   [
+    "Zhao",
+    "Duancheng"
+   ],
+   [
+    "Wu",
+    "Jingxing"
+   ],
+   [
+    "Wang",
+    "Ling"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "swanson2024admetai": {
+  "doi": "10.1093/bioinformatics/btae416",
+  "status": "verified",
+  "verified_title": "ADMET-AI: a machine learning ADMET platform for evaluation of large-scale chemical libraries",
+  "verified_first_author": "Swanson",
+  "verified_authors": [
+   [
+    "Swanson",
+    "Kyle"
+   ],
+   [
+    "Walther",
+    "Parker"
+   ],
+   [
+    "Leitz",
+    "Jeremy"
+   ],
+   [
+    "Mukherjee",
+    "Souhrid"
+   ],
+   [
+    "Wu",
+    "Joseph C"
+   ],
+   [
+    "Shivnaraine",
+    "Rabindra V"
+   ],
+   [
+    "Zou",
+    "James"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "heid2023chemprop": {
+  "doi": "10.1021/acs.jcim.3c01250",
+  "status": "verified",
+  "verified_title": "Chemprop: A Machine Learning Package for Chemical Property Prediction",
+  "verified_first_author": "Heid",
+  "verified_authors": [
+   [
+    "Heid",
+    "Esther"
+   ],
+   [
+    "Greenman",
+    "Kevin P."
+   ],
+   [
+    "Chung",
+    "Yunsie"
+   ],
+   [
+    "Li",
+    "Shih-Cheng"
+   ],
+   [
+    "Graff",
+    "David E."
+   ],
+   [
+    "Vermeire",
+    "Florence H."
+   ],
+   [
+    "Wu",
+    "Haoyang"
+   ],
+   [
+    "Green",
+    "William H."
+   ],
+   [
+    "McGill",
+    "Charles J."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "huang2022artificial": {
+  "doi": "10.1038/s41589-022-01131-2",
+  "status": "verified",
+  "verified_title": "Artificial intelligence foundation for therapeutic science",
+  "verified_first_author": "Huang",
+  "verified_authors": [
+   [
+    "Huang",
+    "Kexin"
+   ],
+   [
+    "Fu",
+    "Tianfan"
+   ],
+   [
+    "Gao",
+    "Wenhao"
+   ],
+   [
+    "Zhao",
+    "Yue"
+   ],
+   [
+    "Roohani",
+    "Yusuf"
+   ],
+   [
+    "Leskovec",
+    "Jure"
+   ],
+   [
+    "Coley",
+    "Connor W."
+   ],
+   [
+    "Xiao",
+    "Cao"
+   ],
+   [
+    "Sun",
+    "Jimeng"
+   ],
+   [
+    "Zitnik",
+    "Marinka"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "huang2021therapeutics": {
+  "doi": "10.48550/arXiv.2102.09548",
+  "status": "verified",
+  "verified_title": "Therapeutics Data Commons: Machine Learning Datasets and Tasks for Drug Discovery and Development",
+  "verified_first_author": "Huang",
+  "verified_authors": [
+   [
+    "Huang",
+    "Kexin"
+   ],
+   [
+    "Fu",
+    "Tianfan"
+   ],
+   [
+    "Gao",
+    "Wenhao"
+   ],
+   [
+    "Zhao",
+    "Yue"
+   ],
+   [
+    "Roohani",
+    "Yusuf"
+   ],
+   [
+    "Leskovec",
+    "Jure"
+   ],
+   [
+    "Coley",
+    "Connor W."
+   ],
+   [
+    "Xiao",
+    "Cao"
+   ],
+   [
+    "Sun",
+    "Jimeng"
+   ],
+   [
+    "Zitnik",
+    "Marinka"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em datacite"
+ },
+ "wu2018moleculenet": {
+  "doi": "10.1039/c7sc02664a",
+  "status": "verified",
+  "verified_title": "MoleculeNet: a benchmark for molecular machine learning",
+  "verified_first_author": "Wu",
+  "verified_authors": [
+   [
+    "Wu",
+    "Zhenqin"
+   ],
+   [
+    "Ramsundar",
+    "Bharath"
+   ],
+   [
+    "Feinberg",
+    "Evan N."
+   ],
+   [
+    "Gomes",
+    "Joseph"
+   ],
+   [
+    "Geniesse",
+    "Caleb"
+   ],
+   [
+    "Pappu",
+    "Aneesh S."
+   ],
+   [
+    "Leswing",
+    "Karl"
+   ],
+   [
+    "Pande",
+    "Vijay"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "sheridan2013time": {
+  "doi": "10.1021/ci400084k",
+  "status": "verified",
+  "verified_title": "Time-Split Cross-Validation as a Method for Estimating the Goodness of Prospective Prediction.",
+  "verified_first_author": "Sheridan",
+  "verified_authors": [
+   [
+    "Sheridan",
+    "Robert P."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "guo2024scaffold": {
+  "doi": "10.1007/978-3-031-72359-9_5",
+  "status": "verified",
+  "verified_title": "Scaffold Splits Overestimate Virtual Screening Performance",
+  "verified_first_author": "Guo",
+  "verified_authors": [
+   [
+    "Guo",
+    "Qianrong"
+   ],
+   [
+    "Hernandez-Hernandez",
+    "Saiveth"
+   ],
+   [
+    "Ballester",
+    "Pedro J."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "sieg2019need": {
+  "doi": "10.1021/acs.jcim.8b00712",
+  "status": "verified",
+  "verified_title": "In Need of Bias Control: Evaluating Chemical Data for Machine Learning in Structure-Based Virtual Screening",
+  "verified_first_author": "Sieg",
+  "verified_authors": [
+   [
+    "Sieg",
+    "Jochen"
+   ],
+   [
+    "Flachsenberg",
+    "Florian"
+   ],
+   [
+    "Rarey",
+    "Matthias"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "kretschmer2025coverage": {
+  "doi": "10.1038/s41467-024-55462-w",
+  "status": "verified",
+  "verified_title": "Coverage bias in small molecule machine learning",
+  "verified_first_author": "Kretschmer",
+  "verified_authors": [
+   [
+    "Kretschmer",
+    "Fleming"
+   ],
+   [
+    "Seipp",
+    "Jan"
+   ],
+   [
+    "Ludwig",
+    "Marcus"
+   ],
+   [
+    "Klau",
+    "Gunnar W."
+   ],
+   [
+    "Böcker",
+    "Sebastian"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "landrum2024combining": {
+  "doi": "10.1021/acs.jcim.4c00049",
+  "status": "verified",
+  "verified_title": "Combining IC\n                    <sub>50</sub>\n                    or\n                    <i>K</i>\n                    <sub>\n                      <i>i</i>\n                    </sub>\n                    Values from Different Sources Is a Source of Significant Noise",
+  "verified_first_author": "Landrum",
+  "verified_authors": [
+   [
+    "Landrum",
+    "Gregory A."
+   ],
+   [
+    "Riniker",
+    "Sereina"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "bahia2023comparison": {
+  "doi": "10.1002/minf.202200186",
+  "status": "verified",
+  "verified_title": "A comparison between 2D and 3D descriptors in QSAR modeling based on bio‐active conformations",
+  "verified_first_author": "Bahia",
+  "verified_authors": [
+   [
+    "Bahia",
+    "Malkeet Singh"
+   ],
+   [
+    "Kaspi",
+    "Omer"
+   ],
+   [
+    "Touitou",
+    "Meir"
+   ],
+   [
+    "Binayev",
+    "Idan"
+   ],
+   [
+    "Dhail",
+    "Seema"
+   ],
+   [
+    "Spiegel",
+    "Jacob"
+   ],
+   [
+    "Khazanov",
+    "Netaly"
+   ],
+   [
+    "Yosipof",
+    "Abraham"
+   ],
+   [
+    "Senderowitz",
+    "Hanoch"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "axen2017simple": {
+  "doi": "10.1021/acs.jmedchem.7b00696",
+  "status": "verified",
+  "verified_title": "A Simple Representation of Three-Dimensional Molecular Structure",
+  "verified_first_author": "Axen",
+  "verified_authors": [
+   [
+    "Axen",
+    "Seth D."
+   ],
+   [
+    "Huang",
+    "Xi-Ping"
+   ],
+   [
+    "Cáceres",
+    "Elena L."
+   ],
+   [
+    "Gendelev",
+    "Leo"
+   ],
+   [
+    "Roth",
+    "Bryan L."
+   ],
+   [
+    "Keiser",
+    "Michael J."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "schreyer2012usrcat": {
+  "doi": "10.1186/1758-2946-4-27",
+  "status": "verified",
+  "verified_title": "USRCAT: real-time ultrafast shape recognition with pharmacophoric constraints",
+  "verified_first_author": "Schreyer",
+  "verified_authors": [
+   [
+    "Schreyer",
+    "Adrian M"
+   ],
+   [
+    "Blundell",
+    "Tom"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "zankov2021qsar": {
+  "doi": "10.1021/acs.jcim.1c00692",
+  "status": "verified",
+  "verified_title": "QSAR Modeling Based on Conformation Ensembles Using a Multi-Instance Learning Approach",
+  "verified_first_author": "Zankov",
+  "verified_authors": [
+   [
+    "Zankov",
+    "Dmitry V."
+   ],
+   [
+    "Matveieva",
+    "Mariia"
+   ],
+   [
+    "Nikonenko",
+    "Aleksandra V."
+   ],
+   [
+    "Nugmanov",
+    "Ramil I."
+   ],
+   [
+    "Baskin",
+    "Igor I."
+   ],
+   [
+    "Varnek",
+    "Alexandre"
+   ],
+   [
+    "Polishchuk",
+    "Pavel"
+   ],
+   [
+    "Madzhidov",
+    "Timur I."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "moriwaki2018mordred": {
+  "doi": "10.1186/s13321-018-0258-y",
+  "status": "verified",
+  "verified_title": "Mordred: a molecular descriptor calculator",
+  "verified_first_author": "Moriwaki",
+  "verified_authors": [
+   [
+    "Moriwaki",
+    "Hirotomo"
+   ],
+   [
+    "Tian",
+    "Yu-Shi"
+   ],
+   [
+    "Kawashita",
+    "Norihito"
+   ],
+   [
+    "Takagi",
+    "Tatsuya"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "rogers2010extended": {
+  "doi": "10.1021/ci100050t",
+  "status": "verified",
+  "verified_title": "Extended-Connectivity Fingerprints",
+  "verified_first_author": "Rogers",
+  "verified_authors": [
+   [
+    "Rogers",
+    "David"
+   ],
+   [
+    "Hahn",
+    "Mathew"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "acosta2026enhancing": {
+  "doi": "10.1371/journal.pone.0343654",
+  "status": "verified",
+  "verified_title": "Enhancing cancer drug discovery: QSAR modeling with machine learning and chemical representations",
+  "verified_first_author": "Acosta-Murillo",
+  "verified_authors": [
+   [
+    "Acosta-Murillo",
+    "Raúl"
+   ],
+   [
+    "Ortiz-Bayliss",
+    "José Carlos"
+   ],
+   [
+    "Zapata-Morin",
+    "Patricio Adrian"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "ross2022large": {
+  "doi": "10.1038/s42256-022-00580-7",
+  "status": "verified",
+  "verified_title": "Large-scale chemical language representations capture molecular structure and properties",
+  "verified_first_author": "Ross",
+  "verified_authors": [
+   [
+    "Ross",
+    "Jerret"
+   ],
+   [
+    "Belgodere",
+    "Brian"
+   ],
+   [
+    "Chenthamarakshan",
+    "Vijil"
+   ],
+   [
+    "Padhi",
+    "Inkit"
+   ],
+   [
+    "Mroueh",
+    "Youssef"
+   ],
+   [
+    "Das",
+    "Payel"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "chithrananda2020chemberta": {
+  "doi": "10.48550/arXiv.2010.09885",
+  "status": "verified",
+  "verified_title": "ChemBERTa: Large-Scale Self-Supervised Pretraining for Molecular Property Prediction",
+  "verified_first_author": "Chithrananda",
+  "verified_authors": [
+   [
+    "Chithrananda",
+    "Seyone"
+   ],
+   [
+    "Grand",
+    "Gabriel"
+   ],
+   [
+    "Ramsundar",
+    "Bharath"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em datacite"
+ },
+ "sultan2024transformers": {
+  "doi": "10.1021/acs.jcim.4c00747",
+  "status": "verified",
+  "verified_title": "Transformers for Molecular Property Prediction: Lessons Learned from the Past Five Years",
+  "verified_first_author": "Sultan",
+  "verified_authors": [
+   [
+    "Sultan",
+    "Afnan"
+   ],
+   [
+    "Sieg",
+    "Jochen"
+   ],
+   [
+    "Mathea",
+    "Miriam"
+   ],
+   [
+    "Volkamer",
+    "Andrea"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "lynch2004": {
+  "doi": "10.1056/NEJMoa040938",
+  "status": "verified",
+  "verified_title": "Activating Mutations in the Epidermal Growth Factor Receptor Underlying Responsiveness of Non–Small-Cell Lung Cancer to Gefitinib",
+  "verified_first_author": "Lynch",
+  "verified_authors": [
+   [
+    "Lynch",
+    "Thomas J."
+   ],
+   [
+    "Bell",
+    "Daphne W."
+   ],
+   [
+    "Sordella",
+    "Raffaella"
+   ],
+   [
+    "Gurubhagavatula",
+    "Sarada"
+   ],
+   [
+    "Okimoto",
+    "Ross A."
+   ],
+   [
+    "Brannigan",
+    "Brian W."
+   ],
+   [
+    "Harris",
+    "Patricia L."
+   ],
+   [
+    "Haserlat",
+    "Sara M."
+   ],
+   [
+    "Supko",
+    "Jeffrey G."
+   ],
+   [
+    "Haluska",
+    "Frank G."
+   ],
+   [
+    "Louis",
+    "David N."
+   ],
+   [
+    "Christiani",
+    "David C."
+   ],
+   [
+    "Settleman",
+    "Jeff"
+   ],
+   [
+    "Haber",
+    "Daniel A."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "paez2004": {
+  "doi": "10.1126/science.1099314",
+  "status": "verified",
+  "verified_title": "<i>EGFR</i>\n                    Mutations in Lung Cancer: Correlation with Clinical Response to Gefitinib Therapy",
+  "verified_first_author": "Paez",
+  "verified_authors": [
+   [
+    "Paez",
+    "J. Guillermo"
+   ],
+   [
+    "Jänne",
+    "Pasi A."
+   ],
+   [
+    "Lee",
+    "Jeffrey C."
+   ],
+   [
+    "Tracy",
+    "Sean"
+   ],
+   [
+    "Greulich",
+    "Heidi"
+   ],
+   [
+    "Gabriel",
+    "Stacey"
+   ],
+   [
+    "Herman",
+    "Paula"
+   ],
+   [
+    "Kaye",
+    "Frederic J."
+   ],
+   [
+    "Lindeman",
+    "Neal"
+   ],
+   [
+    "Boggon",
+    "Titus J."
+   ],
+   [
+    "Naoki",
+    "Katsuhiko"
+   ],
+   [
+    "Sasaki",
+    "Hidefumi"
+   ],
+   [
+    "Fujii",
+    "Yoshitaka"
+   ],
+   [
+    "Eck",
+    "Michael J."
+   ],
+   [
+    "Sellers",
+    "William R."
+   ],
+   [
+    "Johnson",
+    "Bruce E."
+   ],
+   [
+    "Meyerson",
+    "Matthew"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "midha2015": {
+  "doi": "—",
+  "status": "no_doi",
+  "verified_title": "",
+  "verified_first_author": "",
+  "verified_authors": [],
+  "verified_at": "",
+  "note": "obra sem DOI registrado; conferida na fonte oficial"
+ },
+ "mok2009": {
+  "doi": "10.1056/NEJMoa0810699",
+  "status": "verified",
+  "verified_title": "Gefitinib or Carboplatin–Paclitaxel in Pulmonary Adenocarcinoma",
+  "verified_first_author": "Mok",
+  "verified_authors": [
+   [
+    "Mok",
+    "Tony S."
+   ],
+   [
+    "Wu",
+    "Yi-Long"
+   ],
+   [
+    "Thongprasert",
+    "Sumitra"
+   ],
+   [
+    "Yang",
+    "Chih-Hsin"
+   ],
+   [
+    "Chu",
+    "Da-Tong"
+   ],
+   [
+    "Saijo",
+    "Nagahiro"
+   ],
+   [
+    "Sunpaweravong",
+    "Patrapim"
+   ],
+   [
+    "Han",
+    "Baohui"
+   ],
+   [
+    "Margono",
+    "Benjamin"
+   ],
+   [
+    "Ichinose",
+    "Yukito"
+   ],
+   [
+    "Nishiwaki",
+    "Yutaka"
+   ],
+   [
+    "Ohe",
+    "Yuichiro"
+   ],
+   [
+    "Yang",
+    "Jin-Ji"
+   ],
+   [
+    "Chewaskulyong",
+    "Busyamas"
+   ],
+   [
+    "Jiang",
+    "Haiyi"
+   ],
+   [
+    "Duffield",
+    "Emma L."
+   ],
+   [
+    "Watkins",
+    "Claire L."
+   ],
+   [
+    "Armour",
+    "Alison A."
+   ],
+   [
+    "Fukuoka",
+    "Masahiro"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "wu2017": {
+  "doi": "10.1016/S1470-2045(17)30608-3",
+  "status": "verified",
+  "verified_title": "Dacomitinib versus gefitinib as first-line treatment for patients with EGFR-mutation-positive non-small-cell lung cancer (ARCHER 1050): a randomised, open-label, phase 3 trial",
+  "verified_first_author": "Wu",
+  "verified_authors": [
+   [
+    "Wu",
+    "Yi-Long"
+   ],
+   [
+    "Cheng",
+    "Ying"
+   ],
+   [
+    "Zhou",
+    "Xiangdong"
+   ],
+   [
+    "Lee",
+    "Ki Hyeong"
+   ],
+   [
+    "Nakagawa",
+    "Kazuhiko"
+   ],
+   [
+    "Niho",
+    "Seiji"
+   ],
+   [
+    "Tsuji",
+    "Fumito"
+   ],
+   [
+    "Linke",
+    "Rolf"
+   ],
+   [
+    "Rosell",
+    "Rafael"
+   ],
+   [
+    "Corral",
+    "Jesus"
+   ],
+   [
+    "Migliorino",
+    "Maria Rita"
+   ],
+   [
+    "Pluzanski",
+    "Adam"
+   ],
+   [
+    "Sbar",
+    "Eric I"
+   ],
+   [
+    "Wang",
+    "Tao"
+   ],
+   [
+    "White",
+    "Jane Liang"
+   ],
+   [
+    "Nadanaciva",
+    "Sashi"
+   ],
+   [
+    "Sandin",
+    "Rickard"
+   ],
+   [
+    "Mok",
+    "Tony S"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "soria2018": {
+  "doi": "10.1056/NEJMoa1713137",
+  "status": "verified",
+  "verified_title": "Osimertinib in Untreated\n                    <i>EGFR</i>\n                    -Mutated Advanced Non–Small-Cell Lung Cancer",
+  "verified_first_author": "Soria",
+  "verified_authors": [
+   [
+    "Soria",
+    "Jean-Charles"
+   ],
+   [
+    "Ohe",
+    "Yuichiro"
+   ],
+   [
+    "Vansteenkiste",
+    "Johan"
+   ],
+   [
+    "Reungwetwattana",
+    "Thanyanan"
+   ],
+   [
+    "Chewaskulyong",
+    "Busyamas"
+   ],
+   [
+    "Lee",
+    "Ki Hyeong"
+   ],
+   [
+    "Dechaphunkul",
+    "Arunee"
+   ],
+   [
+    "Imamura",
+    "Fumio"
+   ],
+   [
+    "Nogami",
+    "Naoyuki"
+   ],
+   [
+    "Kurata",
+    "Takayasu"
+   ],
+   [
+    "Okamoto",
+    "Isamu"
+   ],
+   [
+    "Zhou",
+    "Caicun"
+   ],
+   [
+    "Cho",
+    "Byoung Chul"
+   ],
+   [
+    "Cheng",
+    "Ying"
+   ],
+   [
+    "Cho",
+    "Eun Kyung"
+   ],
+   [
+    "Voon",
+    "Pei Jye"
+   ],
+   [
+    "Planchard",
+    "David"
+   ],
+   [
+    "Su",
+    "Wu-Chou"
+   ],
+   [
+    "Gray",
+    "Jhanelle E."
+   ],
+   [
+    "Lee",
+    "Siow-Ming"
+   ],
+   [
+    "Hodge",
+    "Rachel"
+   ],
+   [
+    "Marotti",
+    "Marcelo"
+   ],
+   [
+    "Rukazenkov",
+    "Yuri"
+   ],
+   [
+    "Ramalingam",
+    "Suresh S."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "ramalingam2020": {
+  "doi": "10.1056/NEJMoa1913662",
+  "status": "verified",
+  "verified_title": "Overall Survival with Osimertinib in Untreated,\n                    <i>EGFR</i>\n                    -Mutated Advanced NSCLC",
+  "verified_first_author": "Ramalingam",
+  "verified_authors": [
+   [
+    "Ramalingam",
+    "Suresh S."
+   ],
+   [
+    "Vansteenkiste",
+    "Johan"
+   ],
+   [
+    "Planchard",
+    "David"
+   ],
+   [
+    "Cho",
+    "Byoung Chul"
+   ],
+   [
+    "Gray",
+    "Jhanelle E."
+   ],
+   [
+    "Ohe",
+    "Yuichiro"
+   ],
+   [
+    "Zhou",
+    "Caicun"
+   ],
+   [
+    "Reungwetwattana",
+    "Thanyanan"
+   ],
+   [
+    "Cheng",
+    "Ying"
+   ],
+   [
+    "Chewaskulyong",
+    "Busyamas"
+   ],
+   [
+    "Shah",
+    "Riyaz"
+   ],
+   [
+    "Cobo",
+    "Manuel"
+   ],
+   [
+    "Lee",
+    "Ki Hyeong"
+   ],
+   [
+    "Cheema",
+    "Parneet"
+   ],
+   [
+    "Tiseo",
+    "Marcello"
+   ],
+   [
+    "John",
+    "Thomas"
+   ],
+   [
+    "Lin",
+    "Meng-Chih"
+   ],
+   [
+    "Imamura",
+    "Fumio"
+   ],
+   [
+    "Kurata",
+    "Takayasu"
+   ],
+   [
+    "Todd",
+    "Alexander"
+   ],
+   [
+    "Hodge",
+    "Rachel"
+   ],
+   [
+    "Saggese",
+    "Matilde"
+   ],
+   [
+    "Rukazenkov",
+    "Yuri"
+   ],
+   [
+    "Soria",
+    "Jean-Charles"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "janne2015": {
+  "doi": "10.1056/NEJMoa1411817",
+  "status": "verified",
+  "verified_title": "AZD9291 in EGFR Inhibitor–Resistant Non–Small-Cell Lung Cancer",
+  "verified_first_author": "Jänne",
+  "verified_authors": [
+   [
+    "Jänne",
+    "Pasi A."
+   ],
+   [
+    "Yang",
+    "James Chih-Hsin"
+   ],
+   [
+    "Kim",
+    "Dong-Wan"
+   ],
+   [
+    "Planchard",
+    "David"
+   ],
+   [
+    "Ohe",
+    "Yuichiro"
+   ],
+   [
+    "Ramalingam",
+    "Suresh S."
+   ],
+   [
+    "Ahn",
+    "Myung-Ju"
+   ],
+   [
+    "Kim",
+    "Sang-We"
+   ],
+   [
+    "Su",
+    "Wu-Chou"
+   ],
+   [
+    "Horn",
+    "Leora"
+   ],
+   [
+    "Haggstrom",
+    "Daniel"
+   ],
+   [
+    "Felip",
+    "Enriqueta"
+   ],
+   [
+    "Kim",
+    "Joo-Hang"
+   ],
+   [
+    "Frewer",
+    "Paul"
+   ],
+   [
+    "Cantarini",
+    "Mireille"
+   ],
+   [
+    "Brown",
+    "Kathryn H."
+   ],
+   [
+    "Dickinson",
+    "Paul A."
+   ],
+   [
+    "Ghiorghiu",
+    "Serban"
+   ],
+   [
+    "Ranson",
+    "Malcolm"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "yun2008": {
+  "doi": "10.1073/pnas.0709662105",
+  "status": "verified",
+  "verified_title": "The T790M mutation in EGFR kinase causes drug resistance by increasing the affinity for ATP",
+  "verified_first_author": "Yun",
+  "verified_authors": [
+   [
+    "Yun",
+    "Cai-Hong"
+   ],
+   [
+    "Mengwasser",
+    "Kristen E."
+   ],
+   [
+    "Toms",
+    "Angela V."
+   ],
+   [
+    "Woo",
+    "Michele S."
+   ],
+   [
+    "Greulich",
+    "Heidi"
+   ],
+   [
+    "Wong",
+    "Kwok-Kin"
+   ],
+   [
+    "Meyerson",
+    "Matthew"
+   ],
+   [
+    "Eck",
+    "Michael J."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "thress2015": {
+  "doi": "10.1038/nm.3854",
+  "status": "verified",
+  "verified_title": "Acquired EGFR C797S mutation mediates resistance to AZD9291 in non–small cell lung cancer harboring EGFR T790M",
+  "verified_first_author": "Thress",
+  "verified_authors": [
+   [
+    "Thress",
+    "Kenneth S"
+   ],
+   [
+    "Paweletz",
+    "Cloud P"
+   ],
+   [
+    "Felip",
+    "Enriqueta"
+   ],
+   [
+    "Cho",
+    "Byoung Chul"
+   ],
+   [
+    "Stetson",
+    "Daniel"
+   ],
+   [
+    "Dougherty",
+    "Brian"
+   ],
+   [
+    "Lai",
+    "Zhongwu"
+   ],
+   [
+    "Markovets",
+    "Aleksandra"
+   ],
+   [
+    "Vivancos",
+    "Ana"
+   ],
+   [
+    "Kuang",
+    "Yanan"
+   ],
+   [
+    "Ercan",
+    "Dalia"
+   ],
+   [
+    "Matthews",
+    "Sarah E"
+   ],
+   [
+    "Cantarini",
+    "Mireille"
+   ],
+   [
+    "Barrett",
+    "J Carl"
+   ],
+   [
+    "Jänne",
+    "Pasi A"
+   ],
+   [
+    "Oxnard",
+    "Geoffrey R"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "engelman2007": {
+  "doi": "10.1126/science.1141478",
+  "status": "verified",
+  "verified_title": "<i>MET</i>\n                    Amplification Leads to Gefitinib Resistance in Lung Cancer by Activating ERBB3 Signaling",
+  "verified_first_author": "Engelman",
+  "verified_authors": [
+   [
+    "Engelman",
+    "Jeffrey A."
+   ],
+   [
+    "Zejnullahu",
+    "Kreshnik"
+   ],
+   [
+    "Mitsudomi",
+    "Tetsuya"
+   ],
+   [
+    "Song",
+    "Youngchul"
+   ],
+   [
+    "Hyland",
+    "Courtney"
+   ],
+   [
+    "Park",
+    "Joon Oh"
+   ],
+   [
+    "Lindeman",
+    "Neal"
+   ],
+   [
+    "Gale",
+    "Christopher-Michael"
+   ],
+   [
+    "Zhao",
+    "Xiaojun"
+   ],
+   [
+    "Christensen",
+    "James"
+   ],
+   [
+    "Kosaka",
+    "Takayuki"
+   ],
+   [
+    "Holmes",
+    "Alison J."
+   ],
+   [
+    "Rogers",
+    "Andrew M."
+   ],
+   [
+    "Cappuzzo",
+    "Federico"
+   ],
+   [
+    "Mok",
+    "Tony"
+   ],
+   [
+    "Lee",
+    "Charles"
+   ],
+   [
+    "Johnson",
+    "Bruce E."
+   ],
+   [
+    "Cantley",
+    "Lewis C."
+   ],
+   [
+    "Jänne",
+    "Pasi A."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "leonetti2019": {
+  "doi": "10.1038/s41416-019-0573-8",
+  "status": "verified",
+  "verified_title": "Resistance mechanisms to osimertinib in EGFR-mutated non-small cell lung cancer",
+  "verified_first_author": "Leonetti",
+  "verified_authors": [
+   [
+    "Leonetti",
+    "Alessandro"
+   ],
+   [
+    "Sharma",
+    "Sugandhi"
+   ],
+   [
+    "Minari",
+    "Roberta"
+   ],
+   [
+    "Perego",
+    "Paola"
+   ],
+   [
+    "Giovannetti",
+    "Elisa"
+   ],
+   [
+    "Tiseo",
+    "Marcello"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "wang2016": {
+  "doi": "10.1007/s11684-016-0488-1",
+  "status": "verified",
+  "verified_title": "Mechanisms of resistance to third-generation EGFR tyrosine kinase inhibitors",
+  "verified_first_author": "Wang",
+  "verified_authors": [
+   [
+    "Wang",
+    "Shuhang"
+   ],
+   [
+    "Song",
+    "Yongping"
+   ],
+   [
+    "Yan",
+    "Feifei"
+   ],
+   [
+    "Liu",
+    "Delong"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "stamos2002": {
+  "doi": "10.1074/jbc.M207135200",
+  "status": "verified",
+  "verified_title": "Structure of the Epidermal Growth Factor Receptor Kinase Domain Alone and in Complex with a 4-Anilinoquinazoline Inhibitor",
+  "verified_first_author": "Stamos",
+  "verified_authors": [
+   [
+    "Stamos",
+    "Jennifer"
+   ],
+   [
+    "Sliwkowski",
+    "Mark X."
+   ],
+   [
+    "Eigenbrot",
+    "Charles"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "wood2004": {
+  "doi": "10.1158/0008-5472.CAN-04-1168",
+  "status": "verified",
+  "verified_title": "A Unique Structure for Epidermal Growth Factor Receptor Bound to GW572016 (Lapatinib)",
+  "verified_first_author": "Wood",
+  "verified_authors": [
+   [
+    "Wood",
+    "Edgar R."
+   ],
+   [
+    "Truesdale",
+    "Anne T."
+   ],
+   [
+    "McDonald",
+    "Octerloney B."
+   ],
+   [
+    "Yuan",
+    "Derek"
+   ],
+   [
+    "Hassell",
+    "Anne"
+   ],
+   [
+    "Dickerson",
+    "Scott H."
+   ],
+   [
+    "Ellis",
+    "Byron"
+   ],
+   [
+    "Pennisi",
+    "Christopher"
+   ],
+   [
+    "Horne",
+    "Earnest"
+   ],
+   [
+    "Lackey",
+    "Karen"
+   ],
+   [
+    "Alligood",
+    "Krystal J."
+   ],
+   [
+    "Rusnak",
+    "David W."
+   ],
+   [
+    "Gilmer",
+    "Tona M."
+   ],
+   [
+    "Shewchuk",
+    "Lisa"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "sogabe2013": {
+  "doi": "10.1021/ml300327z",
+  "status": "verified",
+  "verified_title": "Structure-Based Approach for the Discovery of Pyrrolo[3,2-<i>d</i>]pyrimidine-Based EGFR T790M/L858R Mutant Inhibitors",
+  "verified_first_author": "Sogabe",
+  "verified_authors": [
+   [
+    "Sogabe",
+    "Satoshi"
+   ],
+   [
+    "Kawakita",
+    "Youichi"
+   ],
+   [
+    "Igaki",
+    "Shigeru"
+   ],
+   [
+    "Iwata",
+    "Hidehisa"
+   ],
+   [
+    "Miki",
+    "Hiroshi"
+   ],
+   [
+    "Cary",
+    "Douglas R."
+   ],
+   [
+    "Takagi",
+    "Terufumi"
+   ],
+   [
+    "Takagi",
+    "Shinji"
+   ],
+   [
+    "Ohta",
+    "Yoshikazu"
+   ],
+   [
+    "Ishikawa",
+    "Tomoyasu"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "yun2007": {
+  "doi": "10.1016/j.ccr.2006.12.017",
+  "status": "verified",
+  "verified_title": "Structures of Lung Cancer-Derived EGFR Mutants and Inhibitor Complexes: Mechanism of Activation and Insights into Differential Inhibitor Sensitivity",
+  "verified_first_author": "Yun",
+  "verified_authors": [
+   [
+    "Yun",
+    "Cai-Hong"
+   ],
+   [
+    "Boggon",
+    "Titus J."
+   ],
+   [
+    "Li",
+    "Yiqun"
+   ],
+   [
+    "Woo",
+    "Michele S."
+   ],
+   [
+    "Greulich",
+    "Heidi"
+   ],
+   [
+    "Meyerson",
+    "Matthew"
+   ],
+   [
+    "Eck",
+    "Michael J."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "zhang2006": {
+  "doi": "10.1016/j.cell.2006.05.013",
+  "status": "verified",
+  "verified_title": "An Allosteric Mechanism for Activation of the Kinase Domain of Epidermal Growth Factor Receptor",
+  "verified_first_author": "Zhang",
+  "verified_authors": [
+   [
+    "Zhang",
+    "Xuewu"
+   ],
+   [
+    "Gureasko",
+    "Jodi"
+   ],
+   [
+    "Shen",
+    "Kui"
+   ],
+   [
+    "Cole",
+    "Philip A."
+   ],
+   [
+    "Kuriyan",
+    "John"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "roskoski2019": {
+  "doi": "10.1016/j.phrs.2018.11.014",
+  "status": "verified",
+  "verified_title": "Small molecule inhibitors targeting the EGFR/ErbB family of protein-tyrosine kinases in human cancers",
+  "verified_first_author": "Roskoski",
+  "verified_authors": [
+   [
+    "Roskoski",
+    "Robert"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "roskoski2021": {
+  "doi": "10.1016/j.phrs.2021.105660",
+  "status": "verified",
+  "verified_title": "Hydrophobic and polar interactions of FDA-approved small molecule protein kinase inhibitors with their target enzymes",
+  "verified_first_author": "Roskoski",
+  "verified_authors": [
+   [
+    "Roskoski",
+    "Robert"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "jia2016": {
+  "doi": "10.1038/nature17960",
+  "status": "verified",
+  "verified_title": "Overcoming EGFR(T790M) and EGFR(C797S) resistance with mutant-selective allosteric inhibitors",
+  "verified_first_author": "Jia",
+  "verified_authors": [
+   [
+    "Jia",
+    "Yong"
+   ],
+   [
+    "Yun",
+    "Cai-Hong"
+   ],
+   [
+    "Park",
+    "Eunyoung"
+   ],
+   [
+    "Ercan",
+    "Dalia"
+   ],
+   [
+    "Manuia",
+    "Mari"
+   ],
+   [
+    "Juarez",
+    "Jose"
+   ],
+   [
+    "Xu",
+    "Chunxiao"
+   ],
+   [
+    "Rhee",
+    "Kevin"
+   ],
+   [
+    "Chen",
+    "Ting"
+   ],
+   [
+    "Zhang",
+    "Haikuo"
+   ],
+   [
+    "Palakurthi",
+    "Sangeetha"
+   ],
+   [
+    "Jang",
+    "Jaebong"
+   ],
+   [
+    "Lelais",
+    "Gerald"
+   ],
+   [
+    "DiDonato",
+    "Michael"
+   ],
+   [
+    "Bursulaya",
+    "Badry"
+   ],
+   [
+    "Michellys",
+    "Pierre-Yves"
+   ],
+   [
+    "Epple",
+    "Robert"
+   ],
+   [
+    "Marsilje",
+    "Thomas H."
+   ],
+   [
+    "McNeill",
+    "Matthew"
+   ],
+   [
+    "Lu",
+    "Wenshuo"
+   ],
+   [
+    "Harris",
+    "Jennifer"
+   ],
+   [
+    "Bender",
+    "Steven"
+   ],
+   [
+    "Wong",
+    "Kwok-Kin"
+   ],
+   [
+    "Jänne",
+    "Pasi A."
+   ],
+   [
+    "Eck",
+    "Michael J."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "patel2020": {
+  "doi": "10.1080/07391102.2020.1734092",
+  "status": "verified",
+  "verified_title": "<i>In silico</i> search of triple mutant T790M/C797S allosteric inhibitors to conquer acquired resistance problem in non-small cell lung cancer (NSCLC): a combined approach of structure-based virtual screening and molecular dynamics simulation",
+  "verified_first_author": "Patel",
+  "verified_authors": [
+   [
+    "Patel",
+    "Harun M."
+   ],
+   [
+    "Ahmad",
+    "Iqrar"
+   ],
+   [
+    "Pawara",
+    "Rahul"
+   ],
+   [
+    "Shaikh",
+    "Matin"
+   ],
+   [
+    "Surana",
+    "Sanjay"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "singh2015": {
+  "doi": "10.1186/s13062-015-0046-9",
+  "status": "verified",
+  "verified_title": "QSAR based model for discriminating EGFR inhibitors and non-inhibitors using Random forest",
+  "verified_first_author": "Singh",
+  "verified_authors": [
+   [
+    "Singh",
+    "Harinder"
+   ],
+   [
+    "Singh",
+    "Sandeep"
+   ],
+   [
+    "Singla",
+    "Deepak"
+   ],
+   [
+    "Agarwal",
+    "Subhash M"
+   ],
+   [
+    "Raghava",
+    "Gajendra P S"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "chang2024": {
+  "doi": "10.1021/acsomega.3c06225",
+  "status": "verified",
+  "verified_title": "Machine Learning-Based Virtual Screening and Identification of the Fourth-Generation EGFR Inhibitors",
+  "verified_first_author": "Chang",
+  "verified_authors": [
+   [
+    "Chang",
+    "Hao"
+   ],
+   [
+    "Zhang",
+    "Zeyu"
+   ],
+   [
+    "Tian",
+    "Jiaxin"
+   ],
+   [
+    "Bai",
+    "Tian"
+   ],
+   [
+    "Xiao",
+    "Zijie"
+   ],
+   [
+    "Wang",
+    "Dianpeng"
+   ],
+   [
+    "Qiao",
+    "Renzhong"
+   ],
+   [
+    "Li",
+    "Chao"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "malik2025": {
+  "doi": "10.1038/s41598-025-22126-8",
+  "status": "verified",
+  "verified_title": "DeepEGFR a graph neural network for bioactivity classification of EGFR inhibitors",
+  "verified_first_author": "Malik",
+  "verified_authors": [
+   [
+    "Malik",
+    "Aijaz Ahmad"
+   ],
+   [
+    "Khyriem",
+    "Costerwell"
+   ],
+   [
+    "Hauns",
+    "Sven"
+   ],
+   [
+    "Khan",
+    "Imran"
+   ],
+   [
+    "Pinto",
+    "Frederico G."
+   ],
+   [
+    "Al-Sadi",
+    "Azzat"
+   ],
+   [
+    "Mohammad",
+    "Rasheed"
+   ],
+   [
+    "Tran",
+    "Van Dinh"
+   ],
+   [
+    "Backofen",
+    "Rolf"
+   ],
+   [
+    "Soares",
+    "Nelson"
+   ],
+   [
+    "Uddin",
+    "Mohammed"
+   ],
+   [
+    "Alkhnbashi",
+    "Omer S."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "gupta2025": {
+  "doi": "10.1039/d5md00361j",
+  "status": "verified",
+  "verified_title": "EGFR\n                    <sup>AP</sup>\n                    : a predictive machine learning model for assessing small molecule activity against the epidermal growth factor receptor",
+  "verified_first_author": "Gupta",
+  "verified_authors": [
+   [
+    "Gupta",
+    "Ashish"
+   ],
+   [
+    "Thind",
+    "Amarinder S."
+   ],
+   [
+    "Purohit",
+    "Rituraj"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "alshehade2026": {
+  "doi": "10.1021/acs.jcim.6c01237",
+  "status": "verified",
+  "verified_title": "Systematic Multi-Target QSAR Benchmarking: Machine\nLearning Algorithms, Molecular Descriptors, and Validation",
+  "verified_first_author": "Alshehade",
+  "verified_authors": [
+   [
+    "Alshehade",
+    "Salah A."
+   ],
+   [
+    "Al Jabal",
+    "Ghazi"
+   ],
+   [
+    "Jebril",
+    "Iqbal H."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "torabi2025": {
+  "doi": "10.1080/17568919.2025.2545166",
+  "status": "verified",
+  "verified_title": "The role of descriptors extracted from ligand-target interaction to improve conventional QSAR model performance in the realm of angiogenesis receptor modulation to fight cancer",
+  "verified_first_author": "Torabi",
+  "verified_authors": [
+   [
+    "Torabi",
+    "Mohammadreza"
+   ],
+   [
+    "Sardari",
+    "Soroush"
+   ],
+   [
+    "Pérez-Sánchez",
+    "Horacio"
+   ],
+   [
+    "Ghasemi",
+    "Fahimeh"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "acosta2026": {
+  "doi": "10.1371/journal.pone.0343654",
+  "status": "verified",
+  "verified_title": "Enhancing cancer drug discovery: QSAR modeling with machine learning and chemical representations",
+  "verified_first_author": "Acosta-Murillo",
+  "verified_authors": [
+   [
+    "Acosta-Murillo",
+    "Raúl"
+   ],
+   [
+    "Ortiz-Bayliss",
+    "José Carlos"
+   ],
+   [
+    "Zapata-Morin",
+    "Patricio Adrian"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "zdrazil2024": {
+  "doi": "10.1093/nar/gkad1004",
+  "status": "verified",
+  "verified_title": "The ChEMBL Database in 2023: a drug discovery platform spanning multiple bioactivity data types and time periods",
+  "verified_first_author": "Zdrazil",
+  "verified_authors": [
+   [
+    "Zdrazil",
+    "Barbara"
+   ],
+   [
+    "Felix",
+    "Eloy"
+   ],
+   [
+    "Hunter",
+    "Fiona"
+   ],
+   [
+    "Manners",
+    "Emma J"
+   ],
+   [
+    "Blackshaw",
+    "James"
+   ],
+   [
+    "Corbett",
+    "Sybilla"
+   ],
+   [
+    "de Veij",
+    "Marleen"
+   ],
+   [
+    "Ioannidis",
+    "Harris"
+   ],
+   [
+    "Lopez",
+    "David Mendez"
+   ],
+   [
+    "Mosquera",
+    "Juan F"
+   ],
+   [
+    "Magarinos",
+    "Maria Paula"
+   ],
+   [
+    "Bosc",
+    "Nicolas"
+   ],
+   [
+    "Arcila",
+    "Ricardo"
+   ],
+   [
+    "Kizilören",
+    "Tevfik"
+   ],
+   [
+    "Gaulton",
+    "Anna"
+   ],
+   [
+    "Bento",
+    "A Patrícia"
+   ],
+   [
+    "Adasme",
+    "Melissa F"
+   ],
+   [
+    "Monecke",
+    "Peter"
+   ],
+   [
+    "Landrum",
+    "Gregory A"
+   ],
+   [
+    "Leach",
+    "Andrew R"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "morris_2009_autodock4": {
+  "doi": "10.1002/jcc.21256",
+  "status": "verified",
+  "verified_title": "AutoDock4 and AutoDockTools4: Automated docking with selective receptor flexibility",
+  "verified_first_author": "Morris",
+  "verified_authors": [
+   [
+    "Morris",
+    "Garrett M."
+   ],
+   [
+    "Huey",
+    "Ruth"
+   ],
+   [
+    "Lindstrom",
+    "William"
+   ],
+   [
+    "Sanner",
+    "Michel F."
+   ],
+   [
+    "Belew",
+    "Richard K."
+   ],
+   [
+    "Goodsell",
+    "David S."
+   ],
+   [
+    "Olson",
+    "Arthur J."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "santos_martins_2021_autodock_gpu": {
+  "doi": "10.1021/acs.jctc.0c01006",
+  "status": "verified",
+  "verified_title": "Accelerating A\n                    <scp>uto</scp>\n                    D\n                    <scp>ock</scp>\n                    4 with GPUs and Gradient-Based Local Search",
+  "verified_first_author": "Santos-Martins",
+  "verified_authors": [
+   [
+    "Santos-Martins",
+    "Diogo"
+   ],
+   [
+    "Solis-Vasquez",
+    "Leonardo"
+   ],
+   [
+    "Tillack",
+    "Andreas F"
+   ],
+   [
+    "Sanner",
+    "Michel F"
+   ],
+   [
+    "Koch",
+    "Andreas"
+   ],
+   [
+    "Forli",
+    "Stefano"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "trott_2010_vina": {
+  "doi": "10.1002/jcc.21334",
+  "status": "verified",
+  "verified_title": "AutoDock Vina: Improving the speed and accuracy of docking with a new scoring function, efficient optimization, and multithreading",
+  "verified_first_author": "Trott",
+  "verified_authors": [
+   [
+    "Trott",
+    "Oleg"
+   ],
+   [
+    "Olson",
+    "Arthur J."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "eberhardt_2021_vina12": {
+  "doi": "10.1021/acs.jcim.1c00203",
+  "status": "verified",
+  "verified_title": "AutoDock Vina 1.2.0: New Docking Methods, Expanded Force Field, and Python Bindings",
+  "verified_first_author": "Eberhardt",
+  "verified_authors": [
+   [
+    "Eberhardt",
+    "Jerome"
+   ],
+   [
+    "Santos-Martins",
+    "Diogo"
+   ],
+   [
+    "Tillack",
+    "Andreas F."
+   ],
+   [
+    "Forli",
+    "Stefano"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "holcomb_2022_meeko": {
+  "doi": "10.1017/qrd.2022.18",
+  "status": "verified",
+  "verified_title": "Performance evaluation of flexible macrocycle docking in AutoDock",
+  "verified_first_author": "Holcomb",
+  "verified_authors": [
+   [
+    "Holcomb",
+    "Matthew"
+   ],
+   [
+    "Santos-Martins",
+    "Diogo"
+   ],
+   [
+    "Tillack",
+    "Andreas F."
+   ],
+   [
+    "Forli",
+    "Stefano"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "buttenschoen_2024_posebusters": {
+  "doi": "10.1039/d3sc04185a",
+  "status": "verified",
+  "verified_title": "PoseBusters: AI-based docking methods fail to generate physically valid poses or generalise to novel sequences",
+  "verified_first_author": "Buttenschoen",
+  "verified_authors": [
+   [
+    "Buttenschoen",
+    "Martin"
+   ],
+   [
+    "Morris",
+    "Garrett M."
+   ],
+   [
+    "Deane",
+    "Charlotte M."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "jones_1997_gold": {
+  "doi": "10.1006/jmbi.1996.0897",
+  "status": "verified",
+  "verified_title": "Development and validation of a genetic algorithm for flexible docking 1 1Edited by F. E. Cohen",
+  "verified_first_author": "Jones",
+  "verified_authors": [
+   [
+    "Jones",
+    "Gareth"
+   ],
+   [
+    "Willett",
+    "Peter"
+   ],
+   [
+    "Glen",
+    "Robert C"
+   ],
+   [
+    "Leach",
+    "Andrew R"
+   ],
+   [
+    "Taylor",
+    "Robin"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "kramer_1999_flexx": {
+  "doi": "10.1002/(SICI)1097-0134(19991101)37:2<228::AID-PROT8>3.0.CO;2-8",
+  "status": "verified",
+  "verified_title": "Evaluation of the FLEXX incremental construction algorithm for protein-ligand docking",
+  "verified_first_author": "Kramer",
+  "verified_authors": [
+   [
+    "Kramer",
+    "Bernd"
+   ],
+   [
+    "Rarey",
+    "Matthias"
+   ],
+   [
+    "Lengauer",
+    "Thomas"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "kroemer_2004_ibac": {
+  "doi": "10.1021/ci049970m",
+  "status": "verified",
+  "verified_title": "Assessment of Docking Poses:  Interactions-Based Accuracy Classification (IBAC) versus Crystal Structure Deviations",
+  "verified_first_author": "Kroemer",
+  "verified_authors": [
+   [
+    "Kroemer",
+    "Romano T."
+   ],
+   [
+    "Vulpetti",
+    "Anna"
+   ],
+   [
+    "McDonald",
+    "Joseph J."
+   ],
+   [
+    "Rohrer",
+    "Douglas C."
+   ],
+   [
+    "Trosset",
+    "Jean-Yves"
+   ],
+   [
+    "Giordanetto",
+    "Fabrizio"
+   ],
+   [
+    "Cotesta",
+    "Simona"
+   ],
+   [
+    "McMartin",
+    "Colin"
+   ],
+   [
+    "Kihlén",
+    "Mats"
+   ],
+   [
+    "Stouten",
+    "Pieter F. W."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "cole_2005_difficult": {
+  "doi": "10.1002/prot.20497",
+  "status": "verified",
+  "verified_title": "Comparing protein–ligand docking programs is difficult",
+  "verified_first_author": "Cole",
+  "verified_authors": [
+   [
+    "Cole",
+    "Jason C."
+   ],
+   [
+    "Murray",
+    "Christopher W."
+   ],
+   [
+    "Nissink",
+    "J. Willem M."
+   ],
+   [
+    "Taylor",
+    "Richard D."
+   ],
+   [
+    "Taylor",
+    "Robin"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "warren_2006_critical": {
+  "doi": "10.1021/jm050362n",
+  "status": "verified",
+  "verified_title": "A Critical Assessment of Docking Programs and Scoring Functions",
+  "verified_first_author": "Warren",
+  "verified_authors": [
+   [
+    "Warren",
+    "Gregory L."
+   ],
+   [
+    "Andrews",
+    "C. Webster"
+   ],
+   [
+    "Capelli",
+    "Anna-Maria"
+   ],
+   [
+    "Clarke",
+    "Brian"
+   ],
+   [
+    "LaLonde",
+    "Judith"
+   ],
+   [
+    "Lambert",
+    "Millard H."
+   ],
+   [
+    "Lindvall",
+    "Mika"
+   ],
+   [
+    "Nevins",
+    "Neysa"
+   ],
+   [
+    "Semus",
+    "Simon F."
+   ],
+   [
+    "Senger",
+    "Stefan"
+   ],
+   [
+    "Tedesco",
+    "Giovanna"
+   ],
+   [
+    "Wall",
+    "Ian D."
+   ],
+   [
+    "Woolven",
+    "James M."
+   ],
+   [
+    "Peishoff",
+    "Catherine E."
+   ],
+   [
+    "Head",
+    "Martha S."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "enyedy_2008_hit_to_lead": {
+  "doi": "10.1007/s10822-007-9165-4",
+  "status": "verified",
+  "verified_title": "Can we use docking and scoring for hit-to-lead optimization?",
+  "verified_first_author": "Enyedy",
+  "verified_authors": [
+   [
+    "Enyedy",
+    "Istvan J."
+   ],
+   [
+    "Egan",
+    "William J."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "wang_2016_ten_programs": {
+  "doi": "10.1039/c6cp01555g",
+  "status": "verified",
+  "verified_title": "Comprehensive evaluation of ten docking programs on a diverse set of protein–ligand complexes: the prediction accuracy of sampling power and scoring power",
+  "verified_first_author": "Wang",
+  "verified_authors": [
+   [
+    "Wang",
+    "Zhe"
+   ],
+   [
+    "Sun",
+    "Huiyong"
+   ],
+   [
+    "Yao",
+    "Xiaojun"
+   ],
+   [
+    "Li",
+    "Dan"
+   ],
+   [
+    "Xu",
+    "Lei"
+   ],
+   [
+    "Li",
+    "Youyong"
+   ],
+   [
+    "Tian",
+    "Sheng"
+   ],
+   [
+    "Hou",
+    "Tingjun"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "pham_2022_mvina": {
+  "doi": "10.1002/jcc.26779",
+  "status": "verified",
+  "verified_title": "Improving\n                    <scp>ligand‐ranking</scp>\n                    of\n                    <scp>AutoDock</scp>\n                    Vina by changing the empirical parameters",
+  "verified_first_author": "Pham",
+  "verified_authors": [
+   [
+    "Pham",
+    "T. Ngoc Han"
+   ],
+   [
+    "Nguyen",
+    "Trung Hai"
+   ],
+   [
+    "Tam",
+    "Nguyen Minh"
+   ],
+   [
+    "Y. Vu",
+    "Thien"
+   ],
+   [
+    "Pham",
+    "Nhat Truong"
+   ],
+   [
+    "Huy",
+    "Nguyen Truong"
+   ],
+   [
+    "Mai",
+    "Binh Khanh"
+   ],
+   [
+    "Tung",
+    "Nguyen Thanh"
+   ],
+   [
+    "Pham",
+    "Minh Quan"
+   ],
+   [
+    "V. Vu",
+    "Van"
+   ],
+   [
+    "Ngo",
+    "Son Tung"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "li_2014_casf2013": {
+  "doi": "10.1021/ci500081m",
+  "status": "verified",
+  "verified_title": "Comparative Assessment of Scoring Functions on an Updated Benchmark: 2. Evaluation Methods and General Results",
+  "verified_first_author": "Li",
+  "verified_authors": [
+   [
+    "Li",
+    "Yan"
+   ],
+   [
+    "Han",
+    "Li"
+   ],
+   [
+    "Liu",
+    "Zhihai"
+   ],
+   [
+    "Wang",
+    "Renxiao"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "su_2019_casf2016": {
+  "doi": "10.1021/acs.jcim.8b00545",
+  "status": "verified",
+  "verified_title": "Comparative Assessment of Scoring Functions: The CASF-2016 Update",
+  "verified_first_author": "Su",
+  "verified_authors": [
+   [
+    "Su",
+    "Minyi"
+   ],
+   [
+    "Yang",
+    "Qifan"
+   ],
+   [
+    "Du",
+    "Yu"
+   ],
+   [
+    "Feng",
+    "Guoqin"
+   ],
+   [
+    "Liu",
+    "Zhihai"
+   ],
+   [
+    "Li",
+    "Yan"
+   ],
+   [
+    "Wang",
+    "Renxiao"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "yau_2019_mmpbsa_gpcr": {
+  "doi": "10.1007/s10822-019-00201-3",
+  "status": "verified",
+  "verified_title": "Evaluating the performance of MM/PBSA for binding affinity prediction using class A GPCR crystal structures",
+  "verified_first_author": "Yau",
+  "verified_authors": [
+   [
+    "Yau",
+    "Mei Qian"
+   ],
+   [
+    "Emtage",
+    "Abigail L."
+   ],
+   [
+    "Chan",
+    "Nathaniel J. Y."
+   ],
+   [
+    "Doughty",
+    "Stephen W."
+   ],
+   [
+    "Loo",
+    "Jason S. E."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "sasmal_2020_d3r_gc4": {
+  "doi": "10.1007/s10822-019-00249-1",
+  "status": "verified",
+  "verified_title": "D3R Grand Challenge 4: ligand similarity and MM-GBSA-based pose prediction and affinity ranking for BACE-1 inhibitors",
+  "verified_first_author": "Sasmal",
+  "verified_authors": [
+   [
+    "Sasmal",
+    "Sukanya"
+   ],
+   [
+    "El Khoury",
+    "Léa"
+   ],
+   [
+    "Mobley",
+    "David L."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "truchon_2007_bedroc": {
+  "doi": "10.1021/ci600426e",
+  "status": "verified",
+  "verified_title": "Evaluating Virtual Screening Methods:  Good and Bad Metrics for the “Early Recognition” Problem",
+  "verified_first_author": "Truchon",
+  "verified_authors": [
+   [
+    "Truchon",
+    "Jean-François"
+   ],
+   [
+    "Bayly",
+    "Christopher I."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "mysinger_2012_dude": {
+  "doi": "10.1021/jm300687e",
+  "status": "verified",
+  "verified_title": "Directory of Useful Decoys, Enhanced (DUD-E): Better Ligands and Decoys for Better Benchmarking",
+  "verified_first_author": "Mysinger",
+  "verified_authors": [
+   [
+    "Mysinger",
+    "Michael M."
+   ],
+   [
+    "Carchia",
+    "Michael"
+   ],
+   [
+    "Irwin",
+    "John. J."
+   ],
+   [
+    "Shoichet",
+    "Brian K."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "vogel_2011_dekois": {
+  "doi": "10.1021/ci2001549",
+  "status": "verified",
+  "verified_title": "DEKOIS: Demanding Evaluation Kits for Objective <i>in Silico</i> Screening — A Versatile Tool for Benchmarking Docking Programs and Scoring Functions",
+  "verified_first_author": "Vogel",
+  "verified_authors": [
+   [
+    "Vogel",
+    "Simon M."
+   ],
+   [
+    "Bauer",
+    "Matthias R."
+   ],
+   [
+    "Boeckler",
+    "Frank M."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "tran_nguyen_2020_litpcba": {
+  "doi": "10.1021/acs.jcim.0c00155",
+  "status": "verified",
+  "verified_title": "LIT-PCBA: An Unbiased Data Set for Machine Learning and Virtual Screening",
+  "verified_first_author": "Tran-Nguyen",
+  "verified_authors": [
+   [
+    "Tran-Nguyen",
+    "Viet-Khoa"
+   ],
+   [
+    "Jacquemard",
+    "Célien"
+   ],
+   [
+    "Rognan",
+    "Didier"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "chen_2019_dude_bias": {
+  "doi": "10.1371/journal.pone.0220113",
+  "status": "verified",
+  "verified_title": "Hidden bias in the DUD-E dataset leads to misleading performance of deep learning in structure-based virtual screening",
+  "verified_first_author": "Chen",
+  "verified_authors": [
+   [
+    "Chen",
+    "Lieyang"
+   ],
+   [
+    "Cruz",
+    "Anthony"
+   ],
+   [
+    "Ramsey",
+    "Steven"
+   ],
+   [
+    "Dickson",
+    "Callum J."
+   ],
+   [
+    "Duca",
+    "Jose S."
+   ],
+   [
+    "Hornak",
+    "Viktor"
+   ],
+   [
+    "Koes",
+    "David R."
+   ],
+   [
+    "Kurtzman",
+    "Tom"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "wallach_2018_ave": {
+  "doi": "10.1021/acs.jcim.7b00403",
+  "status": "verified",
+  "verified_title": "Most Ligand-Based Classification Benchmarks Reward Memorization Rather than Generalization",
+  "verified_first_author": "Wallach",
+  "verified_authors": [
+   [
+    "Wallach",
+    "Izhar"
+   ],
+   [
+    "Heifets",
+    "Abraham"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "sieg_2019_bias_control": {
+  "doi": "10.1021/acs.jcim.8b00712",
+  "status": "verified",
+  "verified_title": "In Need of Bias Control: Evaluating Chemical Data for Machine Learning in Structure-Based Virtual Screening",
+  "verified_first_author": "Sieg",
+  "verified_authors": [
+   [
+    "Sieg",
+    "Jochen"
+   ],
+   [
+    "Flachsenberg",
+    "Florian"
+   ],
+   [
+    "Rarey",
+    "Matthias"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "gentile_2020_deep_docking": {
+  "doi": "10.1021/acscentsci.0c00229",
+  "status": "verified",
+  "verified_title": "Deep Docking: A Deep Learning Platform for Augmentation of Structure Based Drug Discovery",
+  "verified_first_author": "Gentile",
+  "verified_authors": [
+   [
+    "Gentile",
+    "Francesco"
+   ],
+   [
+    "Agrawal",
+    "Vibudh"
+   ],
+   [
+    "Hsing",
+    "Michael"
+   ],
+   [
+    "Ton",
+    "Anh-Tien"
+   ],
+   [
+    "Ban",
+    "Fuqiang"
+   ],
+   [
+    "Norinder",
+    "Ulf"
+   ],
+   [
+    "Gleave",
+    "Martin E."
+   ],
+   [
+    "Cherkasov",
+    "Artem"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "gentile_2022_dd_protocol": {
+  "doi": "10.1038/s41596-021-00659-2",
+  "status": "verified",
+  "verified_title": "Artificial intelligence–enabled virtual screening of ultra-large chemical libraries with deep docking",
+  "verified_first_author": "Gentile",
+  "verified_authors": [
+   [
+    "Gentile",
+    "Francesco"
+   ],
+   [
+    "Yaacoub",
+    "Jean Charle"
+   ],
+   [
+    "Gleave",
+    "James"
+   ],
+   [
+    "Fernandez",
+    "Michael"
+   ],
+   [
+    "Ton",
+    "Anh-Tien"
+   ],
+   [
+    "Ban",
+    "Fuqiang"
+   ],
+   [
+    "Stern",
+    "Abraham"
+   ],
+   [
+    "Cherkasov",
+    "Artem"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "cieslak_2024_ml_docking_score": {
+  "doi": "10.1038/s41598-024-58122-7",
+  "status": "verified",
+  "verified_title": "Machine learning accelerates pharmacophore-based virtual screening of MAO inhibitors",
+  "verified_first_author": "Cieślak",
+  "verified_authors": [
+   [
+    "Cieślak",
+    "Marcin"
+   ],
+   [
+    "Danel",
+    "Tomasz"
+   ],
+   [
+    "Krzysztyńska-Kuleta",
+    "Olga"
+   ],
+   [
+    "Kalinowska-Tłuścik",
+    "Justyna"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "luttens_2025_conformal": {
+  "doi": "10.1038/s43588-025-00777-x",
+  "status": "verified",
+  "verified_title": "Rapid traversal of vast chemical space using machine learning-guided docking screens",
+  "verified_first_author": "Luttens",
+  "verified_authors": [
+   [
+    "Luttens",
+    "Andreas"
+   ],
+   [
+    "Cabeza de Vaca",
+    "Israel"
+   ],
+   [
+    "Sparring",
+    "Leonard"
+   ],
+   [
+    "Brea",
+    "José"
+   ],
+   [
+    "Martínez",
+    "Antón Leandro"
+   ],
+   [
+    "Kahlous",
+    "Nour Aldin"
+   ],
+   [
+    "Radchenko",
+    "Dmytro S."
+   ],
+   [
+    "Moroz",
+    "Yurii S."
+   ],
+   [
+    "Loza",
+    "María Isabel"
+   ],
+   [
+    "Norinder",
+    "Ulf"
+   ],
+   [
+    "Carlsson",
+    "Jens"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "liu_2024_docking_score_ml": {
+  "doi": "10.1021/acs.jcim.4c00072",
+  "status": "verified",
+  "verified_title": "Docking Score ML: Target-Specific Machine Learning Models Improving Docking-Based Virtual Screening in 155 Targets",
+  "verified_first_author": "Liu",
+  "verified_authors": [
+   [
+    "Liu",
+    "Haihan"
+   ],
+   [
+    "Hu",
+    "Baichun"
+   ],
+   [
+    "Chen",
+    "Peiying"
+   ],
+   [
+    "Wang",
+    "Xiao"
+   ],
+   [
+    "Wang",
+    "Hanxun"
+   ],
+   [
+    "Wang",
+    "Shizun"
+   ],
+   [
+    "Wang",
+    "Jian"
+   ],
+   [
+    "Lin",
+    "Bin"
+   ],
+   [
+    "Cheng",
+    "Maosheng"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "amaro_2018_ensemble": {
+  "doi": "10.1016/j.bpj.2018.02.038",
+  "status": "verified",
+  "verified_title": "Ensemble Docking in Drug Discovery",
+  "verified_first_author": "Amaro",
+  "verified_authors": [
+   [
+    "Amaro",
+    "Rommie E."
+   ],
+   [
+    "Baudry",
+    "Jerome"
+   ],
+   [
+    "Chodera",
+    "John"
+   ],
+   [
+    "Demir",
+    "Özlem"
+   ],
+   [
+    "McCammon",
+    "J. Andrew"
+   ],
+   [
+    "Miao",
+    "Yinglong"
+   ],
+   [
+    "Smith",
+    "Jeremy C."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "craig_2010_ensemble_stats": {
+  "doi": "10.1021/ci900407c",
+  "status": "verified",
+  "verified_title": "Ensemble Docking into Multiple Crystallographically Derived Protein Structures: An Evaluation Based on the Statistical Analysis of Enrichments",
+  "verified_first_author": "Craig",
+  "verified_authors": [
+   [
+    "Craig",
+    "Ian R."
+   ],
+   [
+    "Essex",
+    "Jonathan W."
+   ],
+   [
+    "Spiegel",
+    "Katrin"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "ricci_lopez_2021_ensemble_ml": {
+  "doi": "10.1021/acs.jcim.1c00511",
+  "status": "verified",
+  "verified_title": "Improving Structure-Based Virtual Screening with Ensemble Docking and Machine Learning",
+  "verified_first_author": "Ricci-Lopez",
+  "verified_authors": [
+   [
+    "Ricci-Lopez",
+    "Joel"
+   ],
+   [
+    "Aguila",
+    "Sergio A."
+   ],
+   [
+    "Gilson",
+    "Michael K."
+   ],
+   [
+    "Brizuela",
+    "Carlos A."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "modi_2019_kinase_nomenclature": {
+  "doi": "10.1073/pnas.1814279116",
+  "status": "verified",
+  "verified_title": "Defining a new nomenclature for the structures of active and inactive kinases",
+  "verified_first_author": "Modi",
+  "verified_authors": [
+   [
+    "Modi",
+    "Vivek"
+   ],
+   [
+    "Dunbrack",
+    "Roland L."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "park_2016_egfr_md": {
+  "doi": "10.1021/acs.jctc.5b01221",
+  "status": "verified",
+  "verified_title": "Molecular Dynamics Analysis of Binding of Kinase Inhibitors to WT EGFR and the T790M Mutant",
+  "verified_first_author": "Park",
+  "verified_authors": [
+   [
+    "Park",
+    "Jiyong"
+   ],
+   [
+    "McDonald",
+    "Joseph J."
+   ],
+   [
+    "Petter",
+    "Russell C."
+   ],
+   [
+    "Houk",
+    "K. N."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "wang2016dockingpower": {
+  "doi": "10.1039/c6cp01555g",
+  "status": "verified",
+  "verified_title": "Comprehensive evaluation of ten docking programs on a diverse set of protein–ligand complexes: the prediction accuracy of sampling power and scoring power",
+  "verified_first_author": "Wang",
+  "verified_authors": [
+   [
+    "Wang",
+    "Zhe"
+   ],
+   [
+    "Sun",
+    "Huiyong"
+   ],
+   [
+    "Yao",
+    "Xiaojun"
+   ],
+   [
+    "Li",
+    "Dan"
+   ],
+   [
+    "Xu",
+    "Lei"
+   ],
+   [
+    "Li",
+    "Youyong"
+   ],
+   [
+    "Tian",
+    "Sheng"
+   ],
+   [
+    "Hou",
+    "Tingjun"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "warren2006critical": {
+  "doi": "10.1021/jm050362n",
+  "status": "verified",
+  "verified_title": "A Critical Assessment of Docking Programs and Scoring Functions",
+  "verified_first_author": "Warren",
+  "verified_authors": [
+   [
+    "Warren",
+    "Gregory L."
+   ],
+   [
+    "Andrews",
+    "C. Webster"
+   ],
+   [
+    "Capelli",
+    "Anna-Maria"
+   ],
+   [
+    "Clarke",
+    "Brian"
+   ],
+   [
+    "LaLonde",
+    "Judith"
+   ],
+   [
+    "Lambert",
+    "Millard H."
+   ],
+   [
+    "Lindvall",
+    "Mika"
+   ],
+   [
+    "Nevins",
+    "Neysa"
+   ],
+   [
+    "Semus",
+    "Simon F."
+   ],
+   [
+    "Senger",
+    "Stefan"
+   ],
+   [
+    "Tedesco",
+    "Giovanna"
+   ],
+   [
+    "Wall",
+    "Ian D."
+   ],
+   [
+    "Woolven",
+    "James M."
+   ],
+   [
+    "Peishoff",
+    "Catherine E."
+   ],
+   [
+    "Head",
+    "Martha S."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "fourches2010trust": {
+  "doi": "10.1021/ci100176x",
+  "status": "verified",
+  "verified_title": "Trust, But Verify: On the Importance of Chemical Structure Curation in Cheminformatics and QSAR Modeling Research",
+  "verified_first_author": "Fourches",
+  "verified_authors": [
+   [
+    "Fourches",
+    "Denis"
+   ],
+   [
+    "Muratov",
+    "Eugene"
+   ],
+   [
+    "Tropsha",
+    "Alexander"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "fourches2016trust2": {
+  "doi": "10.1021/acs.jcim.6b00129",
+  "status": "verified",
+  "verified_title": "Trust, but Verify II: A Practical Guide to Chemogenomics Data Curation",
+  "verified_first_author": "Fourches",
+  "verified_authors": [
+   [
+    "Fourches",
+    "Denis"
+   ],
+   [
+    "Muratov",
+    "Eugene"
+   ],
+   [
+    "Tropsha",
+    "Alexander"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "fourches2015curation": {
+  "doi": "10.1038/nchembio.1881",
+  "status": "verified",
+  "verified_title": "Curation of chemogenomics data",
+  "verified_first_author": "Fourches",
+  "verified_authors": [
+   [
+    "Fourches",
+    "Denis"
+   ],
+   [
+    "Muratov",
+    "Eugene"
+   ],
+   [
+    "Tropsha",
+    "Alexander"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "tropsha2010best": {
+  "doi": "10.1002/minf.201000061",
+  "status": "verified",
+  "verified_title": "Best Practices for QSAR Model Development, Validation, and Exploitation",
+  "verified_first_author": "Tropsha",
+  "verified_authors": [
+   [
+    "Tropsha",
+    "Alexander"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "cherkasov2014qsar": {
+  "doi": "10.1021/jm4004285",
+  "status": "verified",
+  "verified_title": "QSAR Modeling: Where Have You Been? Where Are You Going To?",
+  "verified_first_author": "Cherkasov",
+  "verified_authors": [
+   [
+    "Cherkasov",
+    "Artem"
+   ],
+   [
+    "Muratov",
+    "Eugene N."
+   ],
+   [
+    "Fourches",
+    "Denis"
+   ],
+   [
+    "Varnek",
+    "Alexandre"
+   ],
+   [
+    "Baskin",
+    "Igor I."
+   ],
+   [
+    "Cronin",
+    "Mark"
+   ],
+   [
+    "Dearden",
+    "John"
+   ],
+   [
+    "Gramatica",
+    "Paola"
+   ],
+   [
+    "Martin",
+    "Yvonne C."
+   ],
+   [
+    "Todeschini",
+    "Roberto"
+   ],
+   [
+    "Consonni",
+    "Viviana"
+   ],
+   [
+    "Kuz’min",
+    "Victor E."
+   ],
+   [
+    "Cramer",
+    "Richard"
+   ],
+   [
+    "Benigni",
+    "Romualdo"
+   ],
+   [
+    "Yang",
+    "Chihae"
+   ],
+   [
+    "Rathman",
+    "James"
+   ],
+   [
+    "Terfloth",
+    "Lothar"
+   ],
+   [
+    "Gasteiger",
+    "Johann"
+   ],
+   [
+    "Richard",
+    "Ann"
+   ],
+   [
+    "Tropsha",
+    "Alexander"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "muratov2020borders": {
+  "doi": "10.1039/d0cs00098a",
+  "status": "verified",
+  "verified_title": "QSAR without borders",
+  "verified_first_author": "Muratov",
+  "verified_authors": [
+   [
+    "Muratov",
+    "Eugene N."
+   ],
+   [
+    "Bajorath",
+    "Jürgen"
+   ],
+   [
+    "Sheridan",
+    "Robert P."
+   ],
+   [
+    "Tetko",
+    "Igor V."
+   ],
+   [
+    "Filimonov",
+    "Dmitry"
+   ],
+   [
+    "Poroikov",
+    "Vladimir"
+   ],
+   [
+    "Oprea",
+    "Tudor I."
+   ],
+   [
+    "Baskin",
+    "Igor I."
+   ],
+   [
+    "Varnek",
+    "Alexandre"
+   ],
+   [
+    "Roitberg",
+    "Adrian"
+   ],
+   [
+    "Isayev",
+    "Olexandr"
+   ],
+   [
+    "Curtalolo",
+    "Stefano"
+   ],
+   [
+    "Fourches",
+    "Denis"
+   ],
+   [
+    "Cohen",
+    "Yoram"
+   ],
+   [
+    "Aspuru-Guzik",
+    "Alan"
+   ],
+   [
+    "Winkler",
+    "David A."
+   ],
+   [
+    "Agrafiotis",
+    "Dimitris"
+   ],
+   [
+    "Cherkasov",
+    "Artem"
+   ],
+   [
+    "Tropsha",
+    "Alexander"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "kramer2012ki": {
+  "doi": "10.1021/jm300131x",
+  "status": "verified",
+  "verified_title": "The Experimental Uncertainty of Heterogeneous Public <i>K</i><sub>i</sub> Data",
+  "verified_first_author": "Kramer",
+  "verified_authors": [
+   [
+    "Kramer",
+    "Christian"
+   ],
+   [
+    "Kalliokoski",
+    "Tuomo"
+   ],
+   [
+    "Gedeck",
+    "Peter"
+   ],
+   [
+    "Vulpetti",
+    "Anna"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "kalliokoski2013ic50": {
+  "doi": "10.1371/journal.pone.0061007",
+  "status": "verified",
+  "verified_title": "Comparability of Mixed IC50 Data – A Statistical Analysis",
+  "verified_first_author": "Kalliokoski",
+  "verified_authors": [
+   [
+    "Kalliokoski",
+    "Tuomo"
+   ],
+   [
+    "Kramer",
+    "Christian"
+   ],
+   [
+    "Vulpetti",
+    "Anna"
+   ],
+   [
+    "Gedeck",
+    "Peter"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "tiikkainen2013errors": {
+  "doi": "10.1021/ci400099q",
+  "status": "verified",
+  "verified_title": "Estimating Error Rates in Bioactivity Databases",
+  "verified_first_author": "Tiikkainen",
+  "verified_authors": [
+   [
+    "Tiikkainen",
+    "Pekka"
+   ],
+   [
+    "Bellis",
+    "Louisa"
+   ],
+   [
+    "Light",
+    "Yvonne"
+   ],
+   [
+    "Franke",
+    "Lutz"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "landrum2024noise": {
+  "doi": "10.1021/acs.jcim.4c00049",
+  "status": "verified",
+  "verified_title": "Combining IC\n                    <sub>50</sub>\n                    or\n                    <i>K</i>\n                    <sub>\n                      <i>i</i>\n                    </sub>\n                    Values from Different Sources Is a Source of Significant Noise",
+  "verified_first_author": "Landrum",
+  "verified_authors": [
+   [
+    "Landrum",
+    "Gregory A."
+   ],
+   [
+    "Riniker",
+    "Sereina"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "oecd2014guidance": {
+  "doi": "10.1787/9789264085442-en",
+  "status": "verified",
+  "verified_title": "Guidance Document on the Validation of (Quantitative) Structure-Activity Relationship [(Q)SAR] Models",
+  "verified_first_author": "",
+  "verified_authors": [],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "netzeva2005ad": {
+  "doi": "10.1177/026119290503300209",
+  "status": "verified",
+  "verified_title": "Current Status of Methods for Defining the Applicability Domain of (Quantitative) Structure-Activity Relationships",
+  "verified_first_author": "Netzeva",
+  "verified_authors": [
+   [
+    "Netzeva",
+    "Tatiana I."
+   ],
+   [
+    "Worth",
+    "Andrew P."
+   ],
+   [
+    "Aldenberg",
+    "Tom"
+   ],
+   [
+    "Benigni",
+    "Romualdo"
+   ],
+   [
+    "Cronin",
+    "Mark T.D."
+   ],
+   [
+    "Gramatica",
+    "Paola"
+   ],
+   [
+    "Jaworska",
+    "Joanna S."
+   ],
+   [
+    "Kahn",
+    "Scott"
+   ],
+   [
+    "Klopman",
+    "Gilles"
+   ],
+   [
+    "Marchant",
+    "Carol A."
+   ],
+   [
+    "Myatt",
+    "Glenn"
+   ],
+   [
+    "Nikolova-Jeliazkova",
+    "Nina"
+   ],
+   [
+    "Patlewicz",
+    "Grace Y."
+   ],
+   [
+    "Perkins",
+    "Roger"
+   ],
+   [
+    "Roberts",
+    "David W."
+   ],
+   [
+    "Schultz",
+    "Terry W."
+   ],
+   [
+    "Stanton",
+    "David T."
+   ],
+   [
+    "van de Sandt",
+    "Johannes J.M."
+   ],
+   [
+    "Tong",
+    "Weida"
+   ],
+   [
+    "Veith",
+    "Gilman"
+   ],
+   [
+    "Yang",
+    "Chihae"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "sahigara2012ad": {
+  "doi": "10.3390/molecules17054791",
+  "status": "verified",
+  "verified_title": "Comparison of Different Approaches to Define the Applicability Domain of QSAR Models",
+  "verified_first_author": "Sahigara",
+  "verified_authors": [
+   [
+    "Sahigara",
+    "Faizan"
+   ],
+   [
+    "Mansouri",
+    "Kamel"
+   ],
+   [
+    "Ballabio",
+    "Davide"
+   ],
+   [
+    "Mauri",
+    "Andrea"
+   ],
+   [
+    "Consonni",
+    "Viviana"
+   ],
+   [
+    "Todeschini",
+    "Roberto"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "golbraikh2002q2": {
+  "doi": "10.1016/s1093-3263(01)00123-1",
+  "status": "verified",
+  "verified_title": "Beware of q2!",
+  "verified_first_author": "Golbraikh",
+  "verified_authors": [
+   [
+    "Golbraikh",
+    "Alexander"
+   ],
+   [
+    "Tropsha",
+    "Alexander"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "tropsha2003earnest": {
+  "doi": "10.1002/qsar.200390007",
+  "status": "verified",
+  "verified_title": "The Importance of Being Earnest: Validation is the Absolute Essential for Successful Application and Interpretation of QSPR Models",
+  "verified_first_author": "Tropsha",
+  "verified_authors": [
+   [
+    "Tropsha",
+    "Alexander"
+   ],
+   [
+    "Gramatica",
+    "Paola"
+   ],
+   [
+    "Gombar",
+    "Vijay K."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "gramatica2007validation": {
+  "doi": "10.1002/qsar.200610151",
+  "status": "verified",
+  "verified_title": "Principles of QSAR models validation: internal and external",
+  "verified_first_author": "Gramatica",
+  "verified_authors": [
+   [
+    "Gramatica",
+    "Paola"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "sheridan2004similarity": {
+  "doi": "10.1021/ci049782w",
+  "status": "verified",
+  "verified_title": "Similarity to Molecules in the Training Set Is a Good Discriminator for Prediction Accuracy in QSAR",
+  "verified_first_author": "Sheridan",
+  "verified_authors": [
+   [
+    "Sheridan",
+    "Robert P."
+   ],
+   [
+    "Feuston",
+    "Bradley P."
+   ],
+   [
+    "Maiorov",
+    "Vladimir N."
+   ],
+   [
+    "Kearsley",
+    "Simon K."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "sheridan2012three": {
+  "doi": "10.1021/ci300004n",
+  "status": "verified",
+  "verified_title": "Three Useful Dimensions for Domain Applicability in QSAR Models Using Random Forest",
+  "verified_first_author": "Sheridan",
+  "verified_authors": [
+   [
+    "Sheridan",
+    "Robert P."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "sheridan2013rf": {
+  "doi": "10.1021/ci400482e",
+  "status": "verified",
+  "verified_title": "Using Random Forest To Model the Domain Applicability of Another Random Forest Model",
+  "verified_first_author": "Sheridan",
+  "verified_authors": [
+   [
+    "Sheridan",
+    "Robert P."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "weaver2008ad": {
+  "doi": "10.1016/j.jmgm.2008.01.002",
+  "status": "verified",
+  "verified_title": "The importance of the domain of applicability in QSAR modeling",
+  "verified_first_author": "Weaver",
+  "verified_authors": [
+   [
+    "Weaver",
+    "Shane"
+   ],
+   [
+    "Gleeson",
+    "M. Paul"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "roy2015ad": {
+  "doi": "10.1016/j.chemolab.2015.04.013",
+  "status": "verified",
+  "verified_title": "On a simple approach for determining applicability domain of QSAR models",
+  "verified_first_author": "Roy",
+  "verified_authors": [
+   [
+    "Roy",
+    "Kunal"
+   ],
+   [
+    "Kar",
+    "Supratik"
+   ],
+   [
+    "Ambure",
+    "Pravin"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "martin2012splits": {
+  "doi": "10.1021/ci300338w",
+  "status": "verified",
+  "verified_title": "Does Rational Selection of Training and Test Sets Improve the Outcome of QSAR Modeling?",
+  "verified_first_author": "Martin",
+  "verified_authors": [
+   [
+    "Martin",
+    "Todd M."
+   ],
+   [
+    "Harten",
+    "Paul"
+   ],
+   [
+    "Young",
+    "Douglas M."
+   ],
+   [
+    "Muratov",
+    "Eugene N."
+   ],
+   [
+    "Golbraikh",
+    "Alexander"
+   ],
+   [
+    "Zhu",
+    "Hao"
+   ],
+   [
+    "Tropsha",
+    "Alexander"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "demsar2006": {
+  "doi": "sem",
+  "status": "no_doi",
+  "verified_title": "",
+  "verified_first_author": "",
+  "verified_authors": [],
+  "verified_at": "",
+  "note": "obra sem DOI registrado; conferida na fonte oficial"
+ },
+ "garcia2008extension": {
+  "doi": "sem",
+  "status": "no_doi",
+  "verified_title": "",
+  "verified_first_author": "",
+  "verified_authors": [],
+  "verified_at": "",
+  "note": "obra sem DOI registrado; conferida na fonte oficial"
+ },
+ "garcia2010advanced": {
+  "doi": "10.1016/j.ins.2009.12.010",
+  "status": "verified",
+  "verified_title": "Advanced nonparametric tests for multiple comparisons in the design of experiments in computational intelligence and data mining: Experimental analysis of power",
+  "verified_first_author": "García",
+  "verified_authors": [
+   [
+    "García",
+    "Salvador"
+   ],
+   [
+    "Fernández",
+    "Alberto"
+   ],
+   [
+    "Luengo",
+    "Julián"
+   ],
+   [
+    "Herrera",
+    "Francisco"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "friedman1937ranks": {
+  "doi": "10.1080/01621459.1937.10503522",
+  "status": "verified",
+  "verified_title": "The Use of Ranks to Avoid the Assumption of Normality Implicit in the Analysis of Variance",
+  "verified_first_author": "Friedman",
+  "verified_authors": [
+   [
+    "Friedman",
+    "Milton"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "imandavenport1980": {
+  "doi": "10.1080/03610928008827904",
+  "status": "verified",
+  "verified_title": "Approximations of the critical region of the fbietkan statistic",
+  "verified_first_author": "Iman",
+  "verified_authors": [
+   [
+    "Iman",
+    "Ronald L."
+   ],
+   [
+    "Davenport",
+    "James M."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "benavoli2016meanranks": {
+  "doi": "sem",
+  "status": "no_doi",
+  "verified_title": "",
+  "verified_first_author": "",
+  "verified_authors": [],
+  "verified_at": "",
+  "note": "obra sem DOI registrado; conferida na fonte oficial"
+ },
+ "benavoli2017bayes": {
+  "doi": "sem",
+  "status": "no_doi",
+  "verified_title": "",
+  "verified_first_author": "",
+  "verified_authors": [],
+  "verified_at": "",
+  "note": "obra sem DOI registrado; conferida na fonte oficial"
+ },
+ "dietterich1998tests": {
+  "doi": "10.1162/089976698300017197",
+  "status": "verified",
+  "verified_title": "Approximate Statistical Tests for Comparing Supervised Classification Learning Algorithms",
+  "verified_first_author": "Dietterich",
+  "verified_authors": [
+   [
+    "Dietterich",
+    "Thomas G."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "nadeau2003inference": {
+  "doi": "10.1023/a:1024068626366",
+  "status": "verified",
+  "verified_title": "Inference for the Generalization Error",
+  "verified_first_author": "Nadeau",
+  "verified_authors": [
+   [
+    "Nadeau",
+    "Claude"
+   ],
+   [
+    "Bengio",
+    "Yoshua"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "benjamini1995fdr": {
+  "doi": "10.1111/j.2517-6161.1995.tb02031.x",
+  "status": "verified",
+  "verified_title": "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing",
+  "verified_first_author": "Benjamini",
+  "verified_authors": [
+   [
+    "Benjamini",
+    "Yoav"
+   ],
+   [
+    "Hochberg",
+    "Yosef"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "varma2006nested": {
+  "doi": "10.1186/1471-2105-7-91",
+  "status": "verified",
+  "verified_title": "Bias in error estimation when using cross-validation for model selection",
+  "verified_first_author": "Varma",
+  "verified_authors": [
+   [
+    "Varma",
+    "Sudhir"
+   ],
+   [
+    "Simon",
+    "Richard"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "cawley2010overfitting": {
+  "doi": "sem",
+  "status": "no_doi",
+  "verified_title": "",
+  "verified_first_author": "",
+  "verified_authors": [],
+  "verified_at": "",
+  "note": "obra sem DOI registrado; conferida na fonte oficial"
+ },
+ "ambroise2002selection": {
+  "doi": "10.1073/pnas.102102699",
+  "status": "verified",
+  "verified_title": "Selection bias in gene extraction on the basis of microarray gene-expression data",
+  "verified_first_author": "Ambroise",
+  "verified_authors": [
+   [
+    "Ambroise",
+    "Christophe"
+   ],
+   [
+    "McLachlan",
+    "Geoffrey J."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "krstajic2014pitfalls": {
+  "doi": "10.1186/1758-2946-6-10",
+  "status": "verified",
+  "verified_title": "Cross-validation pitfalls when selecting and assessing regression and classification models",
+  "verified_first_author": "Krstajic",
+  "verified_authors": [
+   [
+    "Krstajic",
+    "Damjan"
+   ],
+   [
+    "Buturovic",
+    "Ljubomir J"
+   ],
+   [
+    "Leahy",
+    "David E"
+   ],
+   [
+    "Thomas",
+    "Simon"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "vabalas2019validation": {
+  "doi": "10.1371/journal.pone.0224365",
+  "status": "verified",
+  "verified_title": "Machine learning algorithm validation with a limited sample size",
+  "verified_first_author": "Vabalas",
+  "verified_authors": [
+   [
+    "Vabalas",
+    "Andrius"
+   ],
+   [
+    "Gowen",
+    "Emma"
+   ],
+   [
+    "Poliakoff",
+    "Ellen"
+   ],
+   [
+    "Casson",
+    "Alexander J."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "wainer2021overzealous": {
+  "doi": "10.1016/j.eswa.2021.115222",
+  "status": "verified",
+  "verified_title": "Nested cross-validation when selecting classifiers is overzealous for most practical applications",
+  "verified_first_author": "Wainer",
+  "verified_authors": [
+   [
+    "Wainer",
+    "Jacques"
+   ],
+   [
+    "Cawley",
+    "Gavin"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "matthews1975mcc": {
+  "doi": "10.1016/0005-2795(75)90109-9",
+  "status": "verified",
+  "verified_title": "Comparison of the predicted and observed secondary structure of T4 phage lysozyme",
+  "verified_first_author": "Matthews",
+  "verified_authors": [
+   [
+    "Matthews",
+    "B.W."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "chicco2020mcc": {
+  "doi": "10.1186/s12864-019-6413-7",
+  "status": "verified",
+  "verified_title": "The advantages of the Matthews correlation coefficient (MCC) over F1 score and accuracy in binary classification evaluation",
+  "verified_first_author": "Chicco",
+  "verified_authors": [
+   [
+    "Chicco",
+    "Davide"
+   ],
+   [
+    "Jurman",
+    "Giuseppe"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "chicco2021mcc": {
+  "doi": "10.1186/s13040-021-00244-z",
+  "status": "verified",
+  "verified_title": "The Matthews correlation coefficient (MCC) is more reliable than balanced accuracy, bookmaker informedness, and markedness in two-class confusion matrix evaluation",
+  "verified_first_author": "Chicco",
+  "verified_authors": [
+   [
+    "Chicco",
+    "Davide"
+   ],
+   [
+    "Tötsch",
+    "Niklas"
+   ],
+   [
+    "Jurman",
+    "Giuseppe"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "chicco2023mccauc": {
+  "doi": "10.1186/s13040-023-00322-4",
+  "status": "verified",
+  "verified_title": "The Matthews correlation coefficient (MCC) should replace the ROC AUC as the standard metric for assessing binary classification",
+  "verified_first_author": "Chicco",
+  "verified_authors": [
+   [
+    "Chicco",
+    "Davide"
+   ],
+   [
+    "Jurman",
+    "Giuseppe"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "boughorbel2017mcc": {
+  "doi": "10.1371/journal.pone.0177678",
+  "status": "verified",
+  "verified_title": "Optimal classifier for imbalanced data using Matthews Correlation Coefficient metric",
+  "verified_first_author": "Boughorbel",
+  "verified_authors": [
+   [
+    "Boughorbel",
+    "Sabri"
+   ],
+   [
+    "Jarray",
+    "Fethi"
+   ],
+   [
+    "El-Anbari",
+    "Mohammed"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "saito2015prcurve": {
+  "doi": "10.1371/journal.pone.0118432",
+  "status": "verified",
+  "verified_title": "The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets",
+  "verified_first_author": "Saito",
+  "verified_authors": [
+   [
+    "Saito",
+    "Takaya"
+   ],
+   [
+    "Rehmsmeier",
+    "Marc"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "davis2006prroc": {
+  "doi": "10.1145/1143844.1143874",
+  "status": "verified",
+  "verified_title": "The relationship between Precision-Recall and ROC curves",
+  "verified_first_author": "Davis",
+  "verified_authors": [
+   [
+    "Davis",
+    "Jesse"
+   ],
+   [
+    "Goadrich",
+    "Mark"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "bergstra2012random": {
+  "doi": "sem",
+  "status": "no_doi",
+  "verified_title": "",
+  "verified_first_author": "",
+  "verified_authors": [],
+  "verified_at": "",
+  "note": "obra sem DOI registrado; conferida na fonte oficial"
+ },
+ "karnin2013halving": {
+  "doi": "sem",
+  "status": "no_doi",
+  "verified_title": "",
+  "verified_first_author": "",
+  "verified_authors": [],
+  "verified_at": "",
+  "note": "obra sem DOI registrado; conferida na fonte oficial"
+ },
+ "jamieson2016halving": {
+  "doi": "10.48550/arXiv.1502.07943",
+  "status": "verified",
+  "verified_title": "Non-stochastic Best Arm Identification and Hyperparameter Optimization",
+  "verified_first_author": "Jamieson",
+  "verified_authors": [
+   [
+    "Jamieson",
+    "Kevin"
+   ],
+   [
+    "Talwalkar",
+    "Ameet"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em datacite"
+ },
+ "li2018hyperband": {
+  "doi": "10.48550/arXiv.1603.06560",
+  "status": "verified",
+  "verified_title": "Hyperband: A Novel Bandit-Based Approach to Hyperparameter Optimization",
+  "verified_first_author": "Li",
+  "verified_authors": [
+   [
+    "Li",
+    "Lisha"
+   ],
+   [
+    "Jamieson",
+    "Kevin"
+   ],
+   [
+    "DeSalvo",
+    "Giulia"
+   ],
+   [
+    "Rostamizadeh",
+    "Afshin"
+   ],
+   [
+    "Talwalkar",
+    "Ameet"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em datacite"
+ },
+ "snoek2012bayesopt": {
+  "doi": "10.48550/arXiv.1206.2944",
+  "status": "verified",
+  "verified_title": "Practical Bayesian Optimization of Machine Learning Algorithms",
+  "verified_first_author": "Snoek",
+  "verified_authors": [
+   [
+    "Snoek",
+    "Jasper"
+   ],
+   [
+    "Larochelle",
+    "Hugo"
+   ],
+   [
+    "Adams",
+    "Ryan P."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em datacite"
+ },
+ "akiba2019optuna": {
+  "doi": "10.1145/3292500.3330701",
+  "status": "verified",
+  "verified_title": "Optuna",
+  "verified_first_author": "Akiba",
+  "verified_authors": [
+   [
+    "Akiba",
+    "Takuya"
+   ],
+   [
+    "Sano",
+    "Shotaro"
+   ],
+   [
+    "Yanase",
+    "Toshihiko"
+   ],
+   [
+    "Ohta",
+    "Takeru"
+   ],
+   [
+    "Koyama",
+    "Masanori"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "bento2020pipeline": {
+  "doi": "10.1186/s13321-020-00456-1",
+  "status": "verified",
+  "verified_title": "An open source chemical structure curation pipeline using RDKit",
+  "verified_first_author": "Bento",
+  "verified_authors": [
+   [
+    "Bento",
+    "A. Patrícia"
+   ],
+   [
+    "Hersey",
+    "Anne"
+   ],
+   [
+    "Félix",
+    "Eloy"
+   ],
+   [
+    "Landrum",
+    "Greg"
+   ],
+   [
+    "Gaulton",
+    "Anna"
+   ],
+   [
+    "Atkinson",
+    "Francis"
+   ],
+   [
+    "Bellis",
+    "Louisa J."
+   ],
+   [
+    "De Veij",
+    "Marleen"
+   ],
+   [
+    "Leach",
+    "Andrew R."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "zdrazil2024chembl": {
+  "doi": "10.1093/nar/gkad1004",
+  "status": "verified",
+  "verified_title": "The ChEMBL Database in 2023: a drug discovery platform spanning multiple bioactivity data types and time periods",
+  "verified_first_author": "Zdrazil",
+  "verified_authors": [
+   [
+    "Zdrazil",
+    "Barbara"
+   ],
+   [
+    "Felix",
+    "Eloy"
+   ],
+   [
+    "Hunter",
+    "Fiona"
+   ],
+   [
+    "Manners",
+    "Emma J"
+   ],
+   [
+    "Blackshaw",
+    "James"
+   ],
+   [
+    "Corbett",
+    "Sybilla"
+   ],
+   [
+    "de Veij",
+    "Marleen"
+   ],
+   [
+    "Ioannidis",
+    "Harris"
+   ],
+   [
+    "Lopez",
+    "David Mendez"
+   ],
+   [
+    "Mosquera",
+    "Juan F"
+   ],
+   [
+    "Magarinos",
+    "Maria Paula"
+   ],
+   [
+    "Bosc",
+    "Nicolas"
+   ],
+   [
+    "Arcila",
+    "Ricardo"
+   ],
+   [
+    "Kizilören",
+    "Tevfik"
+   ],
+   [
+    "Gaulton",
+    "Anna"
+   ],
+   [
+    "Bento",
+    "A Patrícia"
+   ],
+   [
+    "Adasme",
+    "Melissa F"
+   ],
+   [
+    "Monecke",
+    "Peter"
+   ],
+   [
+    "Landrum",
+    "Gregory A"
+   ],
+   [
+    "Leach",
+    "Andrew R"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "mendez2019chembl": {
+  "doi": "10.1093/nar/gky1075",
+  "status": "verified",
+  "verified_title": "ChEMBL: towards direct deposition of bioassay data",
+  "verified_first_author": "Mendez",
+  "verified_authors": [
+   [
+    "Mendez",
+    "David"
+   ],
+   [
+    "Gaulton",
+    "Anna"
+   ],
+   [
+    "Bento",
+    "A Patrícia"
+   ],
+   [
+    "Chambers",
+    "Jon"
+   ],
+   [
+    "De Veij",
+    "Marleen"
+   ],
+   [
+    "Félix",
+    "Eloy"
+   ],
+   [
+    "Magariños",
+    "María Paula"
+   ],
+   [
+    "Mosquera",
+    "Juan F"
+   ],
+   [
+    "Mutowo",
+    "Prudence"
+   ],
+   [
+    "Nowotka",
+    "Michał"
+   ],
+   [
+    "Gordillo-Marañón",
+    "María"
+   ],
+   [
+    "Hunter",
+    "Fiona"
+   ],
+   [
+    "Junco",
+    "Laura"
+   ],
+   [
+    "Mugumbate",
+    "Grace"
+   ],
+   [
+    "Rodriguez-Lopez",
+    "Milagros"
+   ],
+   [
+    "Atkinson",
+    "Francis"
+   ],
+   [
+    "Bosc",
+    "Nicolas"
+   ],
+   [
+    "Radoux",
+    "Chris J"
+   ],
+   [
+    "Segura-Cabrera",
+    "Aldo"
+   ],
+   [
+    "Hersey",
+    "Anne"
+   ],
+   [
+    "Leach",
+    "Andrew R"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "gaulton2012chembl": {
+  "doi": "10.1093/nar/gkr777",
+  "status": "verified",
+  "verified_title": "ChEMBL: a large-scale bioactivity database for drug discovery",
+  "verified_first_author": "Gaulton",
+  "verified_authors": [
+   [
+    "Gaulton",
+    "A."
+   ],
+   [
+    "Bellis",
+    "L. J."
+   ],
+   [
+    "Bento",
+    "A. P."
+   ],
+   [
+    "Chambers",
+    "J."
+   ],
+   [
+    "Davies",
+    "M."
+   ],
+   [
+    "Hersey",
+    "A."
+   ],
+   [
+    "Light",
+    "Y."
+   ],
+   [
+    "McGlinchey",
+    "S."
+   ],
+   [
+    "Michalovich",
+    "D."
+   ],
+   [
+    "Al-Lazikani",
+    "B."
+   ],
+   [
+    "Overington",
+    "J. P."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "heller2013inchi": {
+  "doi": "10.1186/1758-2946-5-7",
+  "status": "verified",
+  "verified_title": "InChI - the worldwide chemical structure identifier standard",
+  "verified_first_author": "Heller",
+  "verified_authors": [
+   [
+    "Heller",
+    "Stephen"
+   ],
+   [
+    "McNaught",
+    "Alan"
+   ],
+   [
+    "Stein",
+    "Stephen"
+   ],
+   [
+    "Tchekhovskoi",
+    "Dmitrii"
+   ],
+   [
+    "Pletnev",
+    "Igor"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "riniker2015etkdg": {
+  "doi": "10.1021/acs.jcim.5b00654",
+  "status": "verified",
+  "verified_title": "Better Informed Distance Geometry: Using What We Know To Improve Conformation Generation",
+  "verified_first_author": "Riniker",
+  "verified_authors": [
+   [
+    "Riniker",
+    "Sereina"
+   ],
+   [
+    "Landrum",
+    "Gregory A."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "wang2020etkdgv3": {
+  "doi": "10.1021/acs.jcim.0c00025",
+  "status": "verified",
+  "verified_title": "Improving Conformer Generation for Small Rings and Macrocycles Based on Distance Geometry and Experimental Torsional-Angle Preferences",
+  "verified_first_author": "Wang",
+  "verified_authors": [
+   [
+    "Wang",
+    "Shuzhe"
+   ],
+   [
+    "Witek",
+    "Jagna"
+   ],
+   [
+    "Landrum",
+    "Gregory A."
+   ],
+   [
+    "Riniker",
+    "Sereina"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "halgren1996mmff94": {
+  "doi": "10.1002/(SICI)1096-987X(199604)17:5/6<490::AID-JCC1>3.0.CO;2-P",
+  "status": "verified",
+  "verified_title": "Merck molecular force field. I. Basis, form, scope, parameterization, and performance of MMFF94",
+  "verified_first_author": "Halgren",
+  "verified_authors": [
+   [
+    "Halgren",
+    "Thomas A."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "halgren1999mmff94s": {
+  "doi": "10.1002/(SICI)1096-987X(199905)20:7<720::AID-JCC7>3.0.CO;2-X",
+  "status": "verified",
+  "verified_title": "MMFF VI. MMFF94s option for energy minimization studies",
+  "verified_first_author": "Halgren",
+  "verified_authors": [
+   [
+    "Halgren",
+    "Thomas A."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "tosco2014rdkitmmff": {
+  "doi": "10.1186/s13321-014-0037-3",
+  "status": "verified",
+  "verified_title": "Bringing the MMFF force field to the RDKit: implementation and validation",
+  "verified_first_author": "Tosco",
+  "verified_authors": [
+   [
+    "Tosco",
+    "Paolo"
+   ],
+   [
+    "Stiefl",
+    "Nikolaus"
+   ],
+   [
+    "Landrum",
+    "Gregory"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "rogers2010ecfp": {
+  "doi": "10.1021/ci100050t",
+  "status": "verified",
+  "verified_title": "Extended-Connectivity Fingerprints",
+  "verified_first_author": "Rogers",
+  "verified_authors": [
+   [
+    "Rogers",
+    "David"
+   ],
+   [
+    "Hahn",
+    "Mathew"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "durant2002maccs": {
+  "doi": "10.1021/ci010132r",
+  "status": "verified",
+  "verified_title": "Reoptimization of MDL Keys for Use in Drug Discovery",
+  "verified_first_author": "Durant",
+  "verified_authors": [
+   [
+    "Durant",
+    "Joseph L."
+   ],
+   [
+    "Leland",
+    "Burton A."
+   ],
+   [
+    "Henry",
+    "Douglas R."
+   ],
+   [
+    "Nourse",
+    "James G."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "gedeck2006avalon": {
+  "doi": "10.1021/ci050413p",
+  "status": "verified",
+  "verified_title": "QSAR − How Good Is It in Practice? Comparison of Descriptor Sets on an Unbiased Cross Section of Corporate Data Sets",
+  "verified_first_author": "Gedeck",
+  "verified_authors": [
+   [
+    "Gedeck",
+    "Peter"
+   ],
+   [
+    "Rohde",
+    "Bernhard"
+   ],
+   [
+    "Bartels",
+    "Christian"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "carhart1985atompairs": {
+  "doi": "10.1021/ci00046a002",
+  "status": "verified",
+  "verified_title": "Atom pairs as molecular features in structure-activity studies: definition and applications",
+  "verified_first_author": "Carhart",
+  "verified_authors": [
+   [
+    "Carhart",
+    "Raymond E."
+   ],
+   [
+    "Smith",
+    "Dennis H."
+   ],
+   [
+    "Venkataraghavan",
+    "R."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "nilakantan1987torsions": {
+  "doi": "10.1021/ci00054a008",
+  "status": "verified",
+  "verified_title": "Topological torsion: a new molecular descriptor for SAR applications. Comparison with other descriptors",
+  "verified_first_author": "Nilakantan",
+  "verified_authors": [
+   [
+    "Nilakantan",
+    "Ramaswamy"
+   ],
+   [
+    "Bauman",
+    "Norman"
+   ],
+   [
+    "Dixon",
+    "J. Scott"
+   ],
+   [
+    "Venkataraghavan",
+    "R."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "axen2017e3fp": {
+  "doi": "10.1021/acs.jmedchem.7b00696",
+  "status": "verified",
+  "verified_title": "A Simple Representation of Three-Dimensional Molecular Structure",
+  "verified_first_author": "Axen",
+  "verified_authors": [
+   [
+    "Axen",
+    "Seth D."
+   ],
+   [
+    "Huang",
+    "Xi-Ping"
+   ],
+   [
+    "Cáceres",
+    "Elena L."
+   ],
+   [
+    "Gendelev",
+    "Leo"
+   ],
+   [
+    "Roth",
+    "Bryan L."
+   ],
+   [
+    "Keiser",
+    "Michael J."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "ropp2019dimorphite": {
+  "doi": "10.1186/s13321-019-0336-9",
+  "status": "verified",
+  "verified_title": "Dimorphite-DL: an open-source program for enumerating the ionization states of drug-like small molecules",
+  "verified_first_author": "Ropp",
+  "verified_authors": [
+   [
+    "Ropp",
+    "Patrick J."
+   ],
+   [
+    "Kaminsky",
+    "Jesse C."
+   ],
+   [
+    "Yablonski",
+    "Sara"
+   ],
+   [
+    "Durrant",
+    "Jacob D."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "santosmartins2025meeko": {
+  "doi": "10.1021/acs.jcim.5c02271",
+  "status": "verified",
+  "verified_title": "Meeko: Molecule Parametrization and Software Interoperability for Docking and Beyond",
+  "verified_first_author": "Santos-Martins",
+  "verified_authors": [
+   [
+    "Santos-Martins",
+    "Diogo"
+   ],
+   [
+    "He",
+    "Yiran"
+   ],
+   [
+    "Eberhardt",
+    "Jerome"
+   ],
+   [
+    "Sharma",
+    "Parnika"
+   ],
+   [
+    "Bruciaferri",
+    "Niccolò"
+   ],
+   [
+    "Holcomb",
+    "Matthew"
+   ],
+   [
+    "Llanos",
+    "Manuel A."
+   ],
+   [
+    "Hansel-Harris",
+    "Althea"
+   ],
+   [
+    "Barkdull",
+    "Allison Pearl"
+   ],
+   [
+    "Tillack",
+    "Andreas Frank"
+   ],
+   [
+    "Bianco",
+    "Giulia"
+   ],
+   [
+    "Paulsen",
+    "May-Linn"
+   ],
+   [
+    "Mato",
+    "Joani"
+   ],
+   [
+    "Taneja",
+    "Ishan"
+   ],
+   [
+    "Forli",
+    "Stefano"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "morris2009autodock4": {
+  "doi": "10.1002/jcc.21256",
+  "status": "verified",
+  "verified_title": "AutoDock4 and AutoDockTools4: Automated docking with selective receptor flexibility",
+  "verified_first_author": "Morris",
+  "verified_authors": [
+   [
+    "Morris",
+    "Garrett M."
+   ],
+   [
+    "Huey",
+    "Ruth"
+   ],
+   [
+    "Lindstrom",
+    "William"
+   ],
+   [
+    "Sanner",
+    "Michel F."
+   ],
+   [
+    "Belew",
+    "Richard K."
+   ],
+   [
+    "Goodsell",
+    "David S."
+   ],
+   [
+    "Olson",
+    "Arthur J."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "santosmartins2021gpu": {
+  "doi": "10.1021/acs.jctc.0c01006",
+  "status": "verified",
+  "verified_title": "Accelerating A\n                    <scp>uto</scp>\n                    D\n                    <scp>ock</scp>\n                    4 with GPUs and Gradient-Based Local Search",
+  "verified_first_author": "Santos-Martins",
+  "verified_authors": [
+   [
+    "Santos-Martins",
+    "Diogo"
+   ],
+   [
+    "Solis-Vasquez",
+    "Leonardo"
+   ],
+   [
+    "Tillack",
+    "Andreas F"
+   ],
+   [
+    "Sanner",
+    "Michel F"
+   ],
+   [
+    "Koch",
+    "Andreas"
+   ],
+   [
+    "Forli",
+    "Stefano"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "eberhardt2021vina": {
+  "doi": "10.1021/acs.jcim.1c00203",
+  "status": "verified",
+  "verified_title": "AutoDock Vina 1.2.0: New Docking Methods, Expanded Force Field, and Python Bindings",
+  "verified_first_author": "Eberhardt",
+  "verified_authors": [
+   [
+    "Eberhardt",
+    "Jerome"
+   ],
+   [
+    "Santos-Martins",
+    "Diogo"
+   ],
+   [
+    "Tillack",
+    "Andreas F."
+   ],
+   [
+    "Forli",
+    "Stefano"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "buttenschoen2024posebusters": {
+  "doi": "10.1039/d3sc04185a",
+  "status": "verified",
+  "verified_title": "PoseBusters: AI-based docking methods fail to generate physically valid poses or generalise to novel sequences",
+  "verified_first_author": "Buttenschoen",
+  "verified_authors": [
+   [
+    "Buttenschoen",
+    "Martin"
+   ],
+   [
+    "Morris",
+    "Garrett M."
+   ],
+   [
+    "Deane",
+    "Charlotte M."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "holcomb2022macrocycle": {
+  "doi": "10.1017/qrd.2022.18",
+  "status": "verified",
+  "verified_title": "Performance evaluation of flexible macrocycle docking in AutoDock",
+  "verified_first_author": "Holcomb",
+  "verified_authors": [
+   [
+    "Holcomb",
+    "Matthew"
+   ],
+   [
+    "Santos-Martins",
+    "Diogo"
+   ],
+   [
+    "Tillack",
+    "Andreas F."
+   ],
+   [
+    "Forli",
+    "Stefano"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "pedregosa2011sklearn": {
+  "doi": "10.48550/arXiv.1201.0490",
+  "status": "verified",
+  "verified_title": "Scikit-learn: Machine Learning in Python",
+  "verified_first_author": "Pedregosa",
+  "verified_authors": [
+   [
+    "Pedregosa",
+    "Fabian"
+   ],
+   [
+    "Varoquaux",
+    "Gaël"
+   ],
+   [
+    "Gramfort",
+    "Alexandre"
+   ],
+   [
+    "Michel",
+    "Vincent"
+   ],
+   [
+    "Thirion",
+    "Bertrand"
+   ],
+   [
+    "Grisel",
+    "Olivier"
+   ],
+   [
+    "Blondel",
+    "Mathieu"
+   ],
+   [
+    "Müller",
+    "Andreas"
+   ],
+   [
+    "Nothman",
+    "Joel"
+   ],
+   [
+    "Louppe",
+    "Gilles"
+   ],
+   [
+    "Prettenhofer",
+    "Peter"
+   ],
+   [
+    "Weiss",
+    "Ron"
+   ],
+   [
+    "Dubourg",
+    "Vincent"
+   ],
+   [
+    "Vanderplas",
+    "Jake"
+   ],
+   [
+    "Passos",
+    "Alexandre"
+   ],
+   [
+    "Cournapeau",
+    "David"
+   ],
+   [
+    "Brucher",
+    "Matthieu"
+   ],
+   [
+    "Perrot",
+    "Matthieu"
+   ],
+   [
+    "Duchesnay",
+    "Édouard"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em datacite"
+ },
+ "buitinck2013sklearnapi": {
+  "doi": "10.48550/arXiv.1309.0238",
+  "status": "verified",
+  "verified_title": "API design for machine learning software: experiences from the scikit-learn project",
+  "verified_first_author": "Buitinck",
+  "verified_authors": [
+   [
+    "Buitinck",
+    "Lars"
+   ],
+   [
+    "Louppe",
+    "Gilles"
+   ],
+   [
+    "Blondel",
+    "Mathieu"
+   ],
+   [
+    "Pedregosa",
+    "Fabian"
+   ],
+   [
+    "Mueller",
+    "Andreas"
+   ],
+   [
+    "Grisel",
+    "Olivier"
+   ],
+   [
+    "Niculae",
+    "Vlad"
+   ],
+   [
+    "Prettenhofer",
+    "Peter"
+   ],
+   [
+    "Gramfort",
+    "Alexandre"
+   ],
+   [
+    "Grobler",
+    "Jaques"
+   ],
+   [
+    "Layton",
+    "Robert"
+   ],
+   [
+    "Vanderplas",
+    "Jake"
+   ],
+   [
+    "Joly",
+    "Arnaud"
+   ],
+   [
+    "Holt",
+    "Brian"
+   ],
+   [
+    "Varoquaux",
+    "Gaël"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em datacite"
+ },
+ "chen2016xgboost": {
+  "doi": "10.1145/2939672.2939785",
+  "status": "verified",
+  "verified_title": "XGBoost",
+  "verified_first_author": "Chen",
+  "verified_authors": [
+   [
+    "Chen",
+    "Tianqi"
+   ],
+   [
+    "Guestrin",
+    "Carlos"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "ke2017lightgbm": {
+  "doi": "—",
+  "status": "no_doi",
+  "verified_title": "",
+  "verified_first_author": "",
+  "verified_authors": [],
+  "verified_at": "",
+  "note": "obra sem DOI registrado; conferida na fonte oficial"
+ },
+ "prokhorenkova2018catboost": {
+  "doi": "10.48550/arXiv.1706.09516",
+  "status": "verified",
+  "verified_title": "CatBoost: unbiased boosting with categorical features",
+  "verified_first_author": "Prokhorenkova",
+  "verified_authors": [
+   [
+    "Prokhorenkova",
+    "Liudmila"
+   ],
+   [
+    "Gusev",
+    "Gleb"
+   ],
+   [
+    "Vorobev",
+    "Aleksandr"
+   ],
+   [
+    "Dorogush",
+    "Anna Veronika"
+   ],
+   [
+    "Gulin",
+    "Andrey"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em datacite"
+ },
+ "paszke2019pytorch": {
+  "doi": "10.48550/arXiv.1912.01703",
+  "status": "verified",
+  "verified_title": "PyTorch: An Imperative Style, High-Performance Deep Learning Library",
+  "verified_first_author": "Paszke",
+  "verified_authors": [
+   [
+    "Paszke",
+    "Adam"
+   ],
+   [
+    "Gross",
+    "Sam"
+   ],
+   [
+    "Massa",
+    "Francisco"
+   ],
+   [
+    "Lerer",
+    "Adam"
+   ],
+   [
+    "Bradbury",
+    "James"
+   ],
+   [
+    "Chanan",
+    "Gregory"
+   ],
+   [
+    "Killeen",
+    "Trevor"
+   ],
+   [
+    "Lin",
+    "Zeming"
+   ],
+   [
+    "Gimelshein",
+    "Natalia"
+   ],
+   [
+    "Antiga",
+    "Luca"
+   ],
+   [
+    "Desmaison",
+    "Alban"
+   ],
+   [
+    "Köpf",
+    "Andreas"
+   ],
+   [
+    "Yang",
+    "Edward"
+   ],
+   [
+    "DeVito",
+    "Zach"
+   ],
+   [
+    "Raison",
+    "Martin"
+   ],
+   [
+    "Tejani",
+    "Alykhan"
+   ],
+   [
+    "Chilamkurthy",
+    "Sasank"
+   ],
+   [
+    "Steiner",
+    "Benoit"
+   ],
+   [
+    "Fang",
+    "Lu"
+   ],
+   [
+    "Bai",
+    "Junjie"
+   ],
+   [
+    "Chintala",
+    "Soumith"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em datacite"
+ },
+ "ansel2024pytorch2": {
+  "doi": "10.1145/3620665.3640366",
+  "status": "verified",
+  "verified_title": "PyTorch 2: Faster Machine Learning Through Dynamic Python Bytecode Transformation and Graph Compilation",
+  "verified_first_author": "Ansel",
+  "verified_authors": [
+   [
+    "Ansel",
+    "Jason"
+   ],
+   [
+    "Yang",
+    "Edward"
+   ],
+   [
+    "He",
+    "Horace"
+   ],
+   [
+    "Gimelshein",
+    "Natalia"
+   ],
+   [
+    "Jain",
+    "Animesh"
+   ],
+   [
+    "Voznesensky",
+    "Michael"
+   ],
+   [
+    "Bao",
+    "Bin"
+   ],
+   [
+    "Bell",
+    "Peter"
+   ],
+   [
+    "Berard",
+    "David"
+   ],
+   [
+    "Burovski",
+    "Evgeni"
+   ],
+   [
+    "Chauhan",
+    "Geeta"
+   ],
+   [
+    "Chourdia",
+    "Anjali"
+   ],
+   [
+    "Constable",
+    "Will"
+   ],
+   [
+    "Desmaison",
+    "Alban"
+   ],
+   [
+    "DeVito",
+    "Zachary"
+   ],
+   [
+    "Ellison",
+    "Elias"
+   ],
+   [
+    "Feng",
+    "Will"
+   ],
+   [
+    "Gong",
+    "Jiong"
+   ],
+   [
+    "Gschwind",
+    "Michael"
+   ],
+   [
+    "Hirsh",
+    "Brian"
+   ],
+   [
+    "Huang",
+    "Sherlock"
+   ],
+   [
+    "Kalambarkar",
+    "Kshiteej"
+   ],
+   [
+    "Kirsch",
+    "Laurent"
+   ],
+   [
+    "Lazos",
+    "Michael"
+   ],
+   [
+    "Lezcano",
+    "Mario"
+   ],
+   [
+    "Liang",
+    "Yanbo"
+   ],
+   [
+    "Liang",
+    "Jason"
+   ],
+   [
+    "Lu",
+    "Yinghai"
+   ],
+   [
+    "Luk",
+    "C. K."
+   ],
+   [
+    "Maher",
+    "Bert"
+   ],
+   [
+    "Pan",
+    "Yunjie"
+   ],
+   [
+    "Puhrsch",
+    "Christian"
+   ],
+   [
+    "Reso",
+    "Matthias"
+   ],
+   [
+    "Saroufim",
+    "Mark"
+   ],
+   [
+    "Siraichi",
+    "Marcos Yukio"
+   ],
+   [
+    "Suk",
+    "Helen"
+   ],
+   [
+    "Zhang",
+    "Shunting"
+   ],
+   [
+    "Suo",
+    "Michael"
+   ],
+   [
+    "Tillet",
+    "Phil"
+   ],
+   [
+    "Zhao",
+    "Xu"
+   ],
+   [
+    "Wang",
+    "Eikan"
+   ],
+   [
+    "Zhou",
+    "Keren"
+   ],
+   [
+    "Zou",
+    "Richard"
+   ],
+   [
+    "Wang",
+    "Xiaodong"
+   ],
+   [
+    "Mathews",
+    "Ajit"
+   ],
+   [
+    "Wen",
+    "William"
+   ],
+   [
+    "Chanan",
+    "Gregory"
+   ],
+   [
+    "Wu",
+    "Peng"
+   ],
+   [
+    "Chintala",
+    "Soumith"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "fey2019pyg": {
+  "doi": "10.48550/arXiv.1903.02428",
+  "status": "verified",
+  "verified_title": "Fast Graph Representation Learning with PyTorch Geometric",
+  "verified_first_author": "Fey",
+  "verified_authors": [
+   [
+    "Fey",
+    "Matthias"
+   ],
+   [
+    "Lenssen",
+    "Jan Eric"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em datacite"
+ },
+ "lundberg2017shap": {
+  "doi": "10.48550/arXiv.1705.07874",
+  "status": "verified",
+  "verified_title": "A Unified Approach to Interpreting Model Predictions",
+  "verified_first_author": "Lundberg",
+  "verified_authors": [
+   [
+    "Lundberg",
+    "Scott"
+   ],
+   [
+    "Lee",
+    "Su-In"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em datacite"
+ },
+ "lundberg2020treeshap": {
+  "doi": "10.1038/s42256-019-0138-9",
+  "status": "verified",
+  "verified_title": "From local explanations to global understanding with explainable AI for trees",
+  "verified_first_author": "Lundberg",
+  "verified_authors": [
+   [
+    "Lundberg",
+    "Scott M."
+   ],
+   [
+    "Erion",
+    "Gabriel"
+   ],
+   [
+    "Chen",
+    "Hugh"
+   ],
+   [
+    "DeGrave",
+    "Alex"
+   ],
+   [
+    "Prutkin",
+    "Jordan M."
+   ],
+   [
+    "Nair",
+    "Bala"
+   ],
+   [
+    "Katz",
+    "Ronit"
+   ],
+   [
+    "Himmelfarb",
+    "Jonathan"
+   ],
+   [
+    "Bansal",
+    "Nisha"
+   ],
+   [
+    "Lee",
+    "Su-In"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "yang2019dmpnn": {
+  "doi": "10.1021/acs.jcim.9b00237",
+  "status": "verified",
+  "verified_title": "Analyzing Learned Molecular Representations for Property Prediction",
+  "verified_first_author": "Yang",
+  "verified_authors": [
+   [
+    "Yang",
+    "Kevin"
+   ],
+   [
+    "Swanson",
+    "Kyle"
+   ],
+   [
+    "Jin",
+    "Wengong"
+   ],
+   [
+    "Coley",
+    "Connor"
+   ],
+   [
+    "Eiden",
+    "Philipp"
+   ],
+   [
+    "Gao",
+    "Hua"
+   ],
+   [
+    "Guzman-Perez",
+    "Angel"
+   ],
+   [
+    "Hopper",
+    "Timothy"
+   ],
+   [
+    "Kelley",
+    "Brian"
+   ],
+   [
+    "Mathea",
+    "Miriam"
+   ],
+   [
+    "Palmer",
+    "Andrew"
+   ],
+   [
+    "Settels",
+    "Volker"
+   ],
+   [
+    "Jaakkola",
+    "Tommi"
+   ],
+   [
+    "Jensen",
+    "Klavs"
+   ],
+   [
+    "Barzilay",
+    "Regina"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "heid2024chemprop": {
+  "doi": "10.1021/acs.jcim.3c01250",
+  "status": "verified",
+  "verified_title": "Chemprop: A Machine Learning Package for Chemical Property Prediction",
+  "verified_first_author": "Heid",
+  "verified_authors": [
+   [
+    "Heid",
+    "Esther"
+   ],
+   [
+    "Greenman",
+    "Kevin P."
+   ],
+   [
+    "Chung",
+    "Yunsie"
+   ],
+   [
+    "Li",
+    "Shih-Cheng"
+   ],
+   [
+    "Graff",
+    "David E."
+   ],
+   [
+    "Vermeire",
+    "Florence H."
+   ],
+   [
+    "Wu",
+    "Haoyang"
+   ],
+   [
+    "Green",
+    "William H."
+   ],
+   [
+    "McGill",
+    "Charles J."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "xu2019gin": {
+  "doi": "10.48550/arXiv.1810.00826",
+  "status": "verified",
+  "verified_title": "How Powerful are Graph Neural Networks?",
+  "verified_first_author": "Xu",
+  "verified_authors": [
+   [
+    "Xu",
+    "Keyulu"
+   ],
+   [
+    "Hu",
+    "Weihua"
+   ],
+   [
+    "Leskovec",
+    "Jure"
+   ],
+   [
+    "Jegelka",
+    "Stefanie"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em datacite"
+ },
+ "xiong2020attentivefp": {
+  "doi": "10.1021/acs.jmedchem.9b00959",
+  "status": "verified",
+  "verified_title": "Pushing the Boundaries of Molecular Representation for Drug Discovery with the Graph Attention Mechanism",
+  "verified_first_author": "Xiong",
+  "verified_authors": [
+   [
+    "Xiong",
+    "Zhaoping"
+   ],
+   [
+    "Wang",
+    "Dingyan"
+   ],
+   [
+    "Liu",
+    "Xiaohong"
+   ],
+   [
+    "Zhong",
+    "Feisheng"
+   ],
+   [
+    "Wan",
+    "Xiaozhe"
+   ],
+   [
+    "Li",
+    "Xutong"
+   ],
+   [
+    "Li",
+    "Zhaojun"
+   ],
+   [
+    "Luo",
+    "Xiaomin"
+   ],
+   [
+    "Chen",
+    "Kaixian"
+   ],
+   [
+    "Jiang",
+    "Hualiang"
+   ],
+   [
+    "Zheng",
+    "Mingyue"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "schutt2018schnet": {
+  "doi": "10.1063/1.5019779",
+  "status": "verified",
+  "verified_title": "SchNet – A deep learning architecture for molecules and materials",
+  "verified_first_author": "Schütt",
+  "verified_authors": [
+   [
+    "Schütt",
+    "K. T."
+   ],
+   [
+    "Sauceda",
+    "H. E."
+   ],
+   [
+    "Kindermans",
+    "P.-J."
+   ],
+   [
+    "Tkatchenko",
+    "A."
+   ],
+   [
+    "Müller",
+    "K.-R."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "ahmad2022chemberta2": {
+  "doi": "10.48550/arXiv.2209.01712",
+  "status": "verified",
+  "verified_title": "ChemBERTa-2: Towards Chemical Foundation Models",
+  "verified_first_author": "Ahmad",
+  "verified_authors": [
+   [
+    "Ahmad",
+    "Walid"
+   ],
+   [
+    "Simon",
+    "Elana"
+   ],
+   [
+    "Chithrananda",
+    "Seyone"
+   ],
+   [
+    "Grand",
+    "Gabriel"
+   ],
+   [
+    "Ramsundar",
+    "Bharath"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em datacite"
+ },
+ "koster2012snakemake": {
+  "doi": "10.1093/bioinformatics/bts480",
+  "status": "verified",
+  "verified_title": "Snakemake—a scalable bioinformatics workflow engine",
+  "verified_first_author": "Köster",
+  "verified_authors": [
+   [
+    "Köster",
+    "Johannes"
+   ],
+   [
+    "Rahmann",
+    "Sven"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "molder2021snakemake": {
+  "doi": "10.12688/f1000research.29032.2",
+  "status": "verified",
+  "verified_title": "Sustainable data analysis with Snakemake",
+  "verified_first_author": "Mölder",
+  "verified_authors": [
+   [
+    "Mölder",
+    "Felix"
+   ],
+   [
+    "Jablonski",
+    "Kim Philipp"
+   ],
+   [
+    "Letcher",
+    "Brice"
+   ],
+   [
+    "Hall",
+    "Michael B."
+   ],
+   [
+    "Tomkins-Tinch",
+    "Christopher H."
+   ],
+   [
+    "Sochat",
+    "Vanessa"
+   ],
+   [
+    "Forster",
+    "Jan"
+   ],
+   [
+    "Lee",
+    "Soohyun"
+   ],
+   [
+    "Twardziok",
+    "Sven O."
+   ],
+   [
+    "Kanitz",
+    "Alexander"
+   ],
+   [
+    "Wilm",
+    "Andreas"
+   ],
+   [
+    "Holtgrewe",
+    "Manuel"
+   ],
+   [
+    "Rahmann",
+    "Sven"
+   ],
+   [
+    "Nahnsen",
+    "Sven"
+   ],
+   [
+    "Köster",
+    "Johannes"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "harris2020numpy": {
+  "doi": "10.1038/s41586-020-2649-2",
+  "status": "verified",
+  "verified_title": "Array programming with NumPy",
+  "verified_first_author": "Harris",
+  "verified_authors": [
+   [
+    "Harris",
+    "Charles R."
+   ],
+   [
+    "Millman",
+    "K. Jarrod"
+   ],
+   [
+    "van der Walt",
+    "Stéfan J."
+   ],
+   [
+    "Gommers",
+    "Ralf"
+   ],
+   [
+    "Virtanen",
+    "Pauli"
+   ],
+   [
+    "Cournapeau",
+    "David"
+   ],
+   [
+    "Wieser",
+    "Eric"
+   ],
+   [
+    "Taylor",
+    "Julian"
+   ],
+   [
+    "Berg",
+    "Sebastian"
+   ],
+   [
+    "Smith",
+    "Nathaniel J."
+   ],
+   [
+    "Kern",
+    "Robert"
+   ],
+   [
+    "Picus",
+    "Matti"
+   ],
+   [
+    "Hoyer",
+    "Stephan"
+   ],
+   [
+    "van Kerkwijk",
+    "Marten H."
+   ],
+   [
+    "Brett",
+    "Matthew"
+   ],
+   [
+    "Haldane",
+    "Allan"
+   ],
+   [
+    "del Río",
+    "Jaime Fernández"
+   ],
+   [
+    "Wiebe",
+    "Mark"
+   ],
+   [
+    "Peterson",
+    "Pearu"
+   ],
+   [
+    "Gérard-Marchant",
+    "Pierre"
+   ],
+   [
+    "Sheppard",
+    "Kevin"
+   ],
+   [
+    "Reddy",
+    "Tyler"
+   ],
+   [
+    "Weckesser",
+    "Warren"
+   ],
+   [
+    "Abbasi",
+    "Hameer"
+   ],
+   [
+    "Gohlke",
+    "Christoph"
+   ],
+   [
+    "Oliphant",
+    "Travis E."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "mckinney2010pandas": {
+  "doi": "10.25080/majora-92bf1922-00a",
+  "status": "verified",
+  "verified_title": "Data Structures for Statistical Computing in Python",
+  "verified_first_author": "McKinney",
+  "verified_authors": [
+   [
+    "McKinney",
+    "Wes"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "virtanen2020scipy": {
+  "doi": "10.1038/s41592-019-0686-2",
+  "status": "verified",
+  "verified_title": "SciPy 1.0: fundamental algorithms for scientific computing in Python",
+  "verified_first_author": "Virtanen",
+  "verified_authors": [
+   [
+    "Virtanen",
+    "Pauli"
+   ],
+   [
+    "Gommers",
+    "Ralf"
+   ],
+   [
+    "Oliphant",
+    "Travis E."
+   ],
+   [
+    "Haberland",
+    "Matt"
+   ],
+   [
+    "Reddy",
+    "Tyler"
+   ],
+   [
+    "Cournapeau",
+    "David"
+   ],
+   [
+    "Burovski",
+    "Evgeni"
+   ],
+   [
+    "Peterson",
+    "Pearu"
+   ],
+   [
+    "Weckesser",
+    "Warren"
+   ],
+   [
+    "Bright",
+    "Jonathan"
+   ],
+   [
+    "van der Walt",
+    "Stéfan J."
+   ],
+   [
+    "Brett",
+    "Matthew"
+   ],
+   [
+    "Wilson",
+    "Joshua"
+   ],
+   [
+    "Millman",
+    "K. Jarrod"
+   ],
+   [
+    "Mayorov",
+    "Nikolay"
+   ],
+   [
+    "Nelson",
+    "Andrew R. J."
+   ],
+   [
+    "Jones",
+    "Eric"
+   ],
+   [
+    "Kern",
+    "Robert"
+   ],
+   [
+    "Larson",
+    "Eric"
+   ],
+   [
+    "Carey",
+    "C J"
+   ],
+   [
+    "Polat",
+    "İlhan"
+   ],
+   [
+    "Feng",
+    "Yu"
+   ],
+   [
+    "Moore",
+    "Eric W."
+   ],
+   [
+    "VanderPlas",
+    "Jake"
+   ],
+   [
+    "Laxalde",
+    "Denis"
+   ],
+   [
+    "Perktold",
+    "Josef"
+   ],
+   [
+    "Cimrman",
+    "Robert"
+   ],
+   [
+    "Henriksen",
+    "Ian"
+   ],
+   [
+    "Quintero",
+    "E. A."
+   ],
+   [
+    "Harris",
+    "Charles R."
+   ],
+   [
+    "Archibald",
+    "Anne M."
+   ],
+   [
+    "Ribeiro",
+    "Antônio H."
+   ],
+   [
+    "Pedregosa",
+    "Fabian"
+   ],
+   [
+    "van Mulbregt",
+    "Paul"
+   ],
+   [
+    "Vijaykumar",
+    "Aditya"
+   ],
+   [
+    "Bardelli",
+    "Alessandro Pietro"
+   ],
+   [
+    "Rothberg",
+    "Alex"
+   ],
+   [
+    "Hilboll",
+    "Andreas"
+   ],
+   [
+    "Kloeckner",
+    "Andreas"
+   ],
+   [
+    "Scopatz",
+    "Anthony"
+   ],
+   [
+    "Lee",
+    "Antony"
+   ],
+   [
+    "Rokem",
+    "Ariel"
+   ],
+   [
+    "Woods",
+    "C. Nathan"
+   ],
+   [
+    "Fulton",
+    "Chad"
+   ],
+   [
+    "Masson",
+    "Charles"
+   ],
+   [
+    "Häggström",
+    "Christian"
+   ],
+   [
+    "Fitzgerald",
+    "Clark"
+   ],
+   [
+    "Nicholson",
+    "David A."
+   ],
+   [
+    "Hagen",
+    "David R."
+   ],
+   [
+    "Pasechnik",
+    "Dmitrii V."
+   ],
+   [
+    "Olivetti",
+    "Emanuele"
+   ],
+   [
+    "Martin",
+    "Eric"
+   ],
+   [
+    "Wieser",
+    "Eric"
+   ],
+   [
+    "Silva",
+    "Fabrice"
+   ],
+   [
+    "Lenders",
+    "Felix"
+   ],
+   [
+    "Wilhelm",
+    "Florian"
+   ],
+   [
+    "Young",
+    "G."
+   ],
+   [
+    "Price",
+    "Gavin A."
+   ],
+   [
+    "Ingold",
+    "Gert-Ludwig"
+   ],
+   [
+    "Allen",
+    "Gregory E."
+   ],
+   [
+    "Lee",
+    "Gregory R."
+   ],
+   [
+    "Audren",
+    "Hervé"
+   ],
+   [
+    "Probst",
+    "Irvin"
+   ],
+   [
+    "Dietrich",
+    "Jörg P."
+   ],
+   [
+    "Silterra",
+    "Jacob"
+   ],
+   [
+    "Webber",
+    "James T"
+   ],
+   [
+    "Slavič",
+    "Janko"
+   ],
+   [
+    "Nothman",
+    "Joel"
+   ],
+   [
+    "Buchner",
+    "Johannes"
+   ],
+   [
+    "Kulick",
+    "Johannes"
+   ],
+   [
+    "Schönberger",
+    "Johannes L."
+   ],
+   [
+    "de Miranda Cardoso",
+    "José Vinícius"
+   ],
+   [
+    "Reimer",
+    "Joscha"
+   ],
+   [
+    "Harrington",
+    "Joseph"
+   ],
+   [
+    "Rodríguez",
+    "Juan Luis Cano"
+   ],
+   [
+    "Nunez-Iglesias",
+    "Juan"
+   ],
+   [
+    "Kuczynski",
+    "Justin"
+   ],
+   [
+    "Tritz",
+    "Kevin"
+   ],
+   [
+    "Thoma",
+    "Martin"
+   ],
+   [
+    "Newville",
+    "Matthew"
+   ],
+   [
+    "Kümmerer",
+    "Matthias"
+   ],
+   [
+    "Bolingbroke",
+    "Maximilian"
+   ],
+   [
+    "Tartre",
+    "Michael"
+   ],
+   [
+    "Pak",
+    "Mikhail"
+   ],
+   [
+    "Smith",
+    "Nathaniel J."
+   ],
+   [
+    "Nowaczyk",
+    "Nikolai"
+   ],
+   [
+    "Shebanov",
+    "Nikolay"
+   ],
+   [
+    "Pavlyk",
+    "Oleksandr"
+   ],
+   [
+    "Brodtkorb",
+    "Per A."
+   ],
+   [
+    "Lee",
+    "Perry"
+   ],
+   [
+    "McGibbon",
+    "Robert T."
+   ],
+   [
+    "Feldbauer",
+    "Roman"
+   ],
+   [
+    "Lewis",
+    "Sam"
+   ],
+   [
+    "Tygier",
+    "Sam"
+   ],
+   [
+    "Sievert",
+    "Scott"
+   ],
+   [
+    "Vigna",
+    "Sebastiano"
+   ],
+   [
+    "Peterson",
+    "Stefan"
+   ],
+   [
+    "More",
+    "Surhud"
+   ],
+   [
+    "Pudlik",
+    "Tadeusz"
+   ],
+   [
+    "Oshima",
+    "Takuya"
+   ],
+   [
+    "Pingel",
+    "Thomas J."
+   ],
+   [
+    "Robitaille",
+    "Thomas P."
+   ],
+   [
+    "Spura",
+    "Thomas"
+   ],
+   [
+    "Jones",
+    "Thouis R."
+   ],
+   [
+    "Cera",
+    "Tim"
+   ],
+   [
+    "Leslie",
+    "Tim"
+   ],
+   [
+    "Zito",
+    "Tiziano"
+   ],
+   [
+    "Krauss",
+    "Tom"
+   ],
+   [
+    "Upadhyay",
+    "Utkarsh"
+   ],
+   [
+    "Halchenko",
+    "Yaroslav O."
+   ],
+   [
+    "Vázquez-Baeza",
+    "Yoshiki"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "hunter2007matplotlib": {
+  "doi": "10.1109/mcse.2007.55",
+  "status": "verified",
+  "verified_title": "Matplotlib: A 2D Graphics Environment",
+  "verified_first_author": "Hunter",
+  "verified_authors": [
+   [
+    "Hunter",
+    "John D."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "landrum_rdkit": {
+  "doi": "10.5281/zenodo.591637",
+  "status": "verified",
+  "verified_title": "rdkit/rdkit: 2026_03_6 (Q1 2026) Release",
+  "verified_first_author": "Greg Landrum",
+  "verified_authors": [
+   [
+    "Greg Landrum",
+    ""
+   ],
+   [
+    "Paolo Tosco",
+    ""
+   ],
+   [
+    "Ricardo Rodriguez",
+    ""
+   ],
+   [
+    "Brian Kelley",
+    ""
+   ],
+   [
+    "David Cosgrove",
+    ""
+   ],
+   [
+    "Riccardo Vianello",
+    ""
+   ],
+   [
+    "sriniker",
+    ""
+   ],
+   [
+    "Peter Gedeck",
+    ""
+   ],
+   [
+    "Gareth Jones",
+    ""
+   ],
+   [
+    "Dan Nealschneider",
+    ""
+   ],
+   [
+    "Eisuke Kawashima",
+    ""
+   ],
+   [
+    "NadineSchneider",
+    ""
+   ],
+   [
+    "tadhurst-cdd",
+    ""
+   ],
+   [
+    "Andrew Dalke",
+    ""
+   ],
+   [
+    "Niels Maeder",
+    ""
+   ],
+   [
+    "Matt Swain",
+    ""
+   ],
+   [
+    "Yakov Pechersky",
+    ""
+   ],
+   [
+    "Brian Cole",
+    ""
+   ],
+   [
+    "Kevin Boyd",
+    ""
+   ],
+   [
+    "Samo Turk",
+    ""
+   ],
+   [
+    "Aleksandr Savelev",
+    ""
+   ],
+   [
+    "Rachel Walker",
+    ""
+   ],
+   [
+    "Alain Vaucher",
+    ""
+   ],
+   [
+    "Maciej Wójcikowski",
+    ""
+   ],
+   [
+    "Hussein Faara",
+    ""
+   ],
+   [
+    "Ichiru Take",
+    ""
+   ],
+   [
+    "Vincent F. Scalfani",
+    ""
+   ],
+   [
+    "Steven Kearnes",
+    ""
+   ],
+   [
+    "Kazuya Ujihara",
+    ""
+   ],
+   [
+    "Daniel Probst",
+    ""
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "registro de software resolvido em datacite"
+ },
+ "terpilowski2019posthocs": {
+  "doi": "10.21105/joss.01169",
+  "status": "verified",
+  "verified_title": "scikit-posthocs: Pairwise multiple comparison tests in Python",
+  "verified_first_author": "Terpilowski",
+  "verified_authors": [
+   [
+    "Terpilowski",
+    "Maksim"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "herbold2020autorank": {
+  "doi": "10.21105/joss.02173",
+  "status": "verified",
+  "verified_title": "Autorank: A Python package for automated ranking of classifiers",
+  "verified_first_author": "Herbold",
+  "verified_authors": [
+   [
+    "Herbold",
+    "Steffen"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "bemis1996frameworks": {
+  "doi": "10.1021/jm9602928",
+  "status": "verified",
+  "verified_title": "The Properties of Known Drugs. 1. Molecular Frameworks",
+  "verified_first_author": "Bemis",
+  "verified_authors": [
+   [
+    "Bemis",
+    "Guy W."
+   ],
+   [
+    "Murcko",
+    "Mark A."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "holm1979sequential": {
+  "doi": "sem",
+  "status": "no_doi",
+  "verified_title": "",
+  "verified_first_author": "",
+  "verified_authors": [],
+  "verified_at": "",
+  "note": "obra sem DOI registrado; conferida na fonte oficial"
+ },
+ "wilcoxon1945individual": {
+  "doi": "10.2307/3001968",
+  "status": "verified",
+  "verified_title": "Individual Comparisons by Ranking Methods",
+  "verified_first_author": "Wilcoxon",
+  "verified_authors": [
+   [
+    "Wilcoxon",
+    "Frank"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "baell2010pains": {
+  "doi": "10.1021/jm901137j",
+  "status": "verified",
+  "verified_title": "New Substructure Filters for Removal of Pan Assay Interference Compounds (PAINS) from Screening Libraries and for Their Exclusion in Bioassays",
+  "verified_first_author": "Baell",
+  "verified_authors": [
+   [
+    "Baell",
+    "Jonathan B."
+   ],
+   [
+    "Holloway",
+    "Georgina A."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "brenk2008lessons": {
+  "doi": "10.1002/cmdc.200700139",
+  "status": "verified",
+  "verified_title": "Lessons Learnt from Assembling Screening Libraries for Drug Discovery for Neglected Diseases",
+  "verified_first_author": "Brenk",
+  "verified_authors": [
+   [
+    "Brenk",
+    "Ruth"
+   ],
+   [
+    "Schipani",
+    "Alessandro"
+   ],
+   [
+    "James",
+    "Daniel"
+   ],
+   [
+    "Krasowski",
+    "Agata"
+   ],
+   [
+    "Gilbert",
+    "Ian Hugh"
+   ],
+   [
+    "Frearson",
+    "Julie"
+   ],
+   [
+    "Wyatt",
+    "Paul Graham"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "lipinski2001rule": {
+  "doi": "10.1016/s0169-409x(00)00129-0",
+  "status": "verified",
+  "verified_title": "Experimental and computational approaches to estimate solubility and permeability in drug discovery and development settings 1PII of original article: S0169-409X(96)00423-1. The article was originally published in Advanced Drug Delivery Reviews 23 (1997) 3–25. 1",
+  "verified_first_author": "Lipinski",
+  "verified_authors": [
+   [
+    "Lipinski",
+    "Christopher A"
+   ],
+   [
+    "Lombardo",
+    "Franco"
+   ],
+   [
+    "Dominy",
+    "Beryl W"
+   ],
+   [
+    "Feeney",
+    "Paul J"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "veber2002oral": {
+  "doi": "10.1021/jm020017n",
+  "status": "verified",
+  "verified_title": "Molecular Properties That Influence the Oral Bioavailability of Drug Candidates",
+  "verified_first_author": "Veber",
+  "verified_authors": [
+   [
+    "Veber",
+    "Daniel F."
+   ],
+   [
+    "Johnson",
+    "Stephen R."
+   ],
+   [
+    "Cheng",
+    "Hung-Yuan"
+   ],
+   [
+    "Smith",
+    "Brian R."
+   ],
+   [
+    "Ward",
+    "Keith W."
+   ],
+   [
+    "Kopple",
+    "Kenneth D."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "bickerton2012qed": {
+  "doi": "10.1038/nchem.1243",
+  "status": "verified",
+  "verified_title": "Quantifying the chemical beauty of drugs",
+  "verified_first_author": "Bickerton",
+  "verified_authors": [
+   [
+    "Bickerton",
+    "G. Richard"
+   ],
+   [
+    "Paolini",
+    "Gaia V."
+   ],
+   [
+    "Besnard",
+    "Jérémy"
+   ],
+   [
+    "Muresan",
+    "Sorel"
+   ],
+   [
+    "Hopkins",
+    "Andrew L."
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ },
+ "ertl2009sascore": {
+  "doi": "10.1186/1758-2946-1-8",
+  "status": "verified",
+  "verified_title": "Estimation of synthetic accessibility score of drug-like molecules based on molecular complexity and fragment contributions",
+  "verified_first_author": "Ertl",
+  "verified_authors": [
+   [
+    "Ertl",
+    "Peter"
+   ],
+   [
+    "Schuffenhauer",
+    "Ansgar"
+   ]
+  ],
+  "verified_at": "2026-09-10",
+  "note": "resolvido em crossref"
+ }
+}

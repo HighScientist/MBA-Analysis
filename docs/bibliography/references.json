@@ -1,0 +1,8468 @@
+[
+  {
+    "id": "acosta2026",
+    "type": "article-journal",
+    "title": "Enhancing cancer drug discovery: QSAR modeling with machine learning and chemical representations",
+    "container-title": "PLOS One 21(3):e0343654",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Acosta-Murillo",
+        "given": "Raúl"
+      },
+      {
+        "family": "Ortiz-Bayliss",
+        "given": "José Carlos"
+      },
+      {
+        "family": "Zapata-Morin",
+        "given": "Patricio Adrian"
+      }
+    ],
+    "DOI": "10.1371/journal.pone.0343654",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "ahmad2022chemberta2",
+    "type": "article-journal",
+    "title": "ChemBERTa-2: Towards Chemical Foundation Models",
+    "container-title": "arXiv",
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Ahmad",
+        "given": "Walid"
+      },
+      {
+        "family": "Simon",
+        "given": "Elana"
+      },
+      {
+        "family": "Chithrananda",
+        "given": "Seyone"
+      },
+      {
+        "family": "Grand",
+        "given": "Gabriel"
+      },
+      {
+        "family": "Ramsundar",
+        "given": "Bharath"
+      }
+    ],
+    "DOI": "10.48550/arXiv.2209.01712",
+    "note": "resolvido em datacite"
+  },
+  {
+    "id": "akiba2019optuna",
+    "type": "article-journal",
+    "title": "Optuna: A Next-generation Hyperparameter Optimization Framework",
+    "container-title": "KDD '19",
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Akiba",
+        "given": "Takuya"
+      },
+      {
+        "family": "Sano",
+        "given": "Shotaro"
+      },
+      {
+        "family": "Yanase",
+        "given": "Toshihiko"
+      },
+      {
+        "family": "Ohta",
+        "given": "Takeru"
+      },
+      {
+        "family": "Koyama",
+        "given": "Masanori"
+      }
+    ],
+    "DOI": "10.1145/3292500.3330701",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "alshehade2026",
+    "type": "article-journal",
+    "title": "Systematic multi-target QSAR benchmarking: machine learning algorithms, molecular descriptors, and validation",
+    "container-title": "J Chem Inf Model 66:8923–8941",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Alshehade",
+        "given": "Salah A."
+      },
+      {
+        "family": "Al Jabal",
+        "given": "Ghazi"
+      },
+      {
+        "family": "Jebril",
+        "given": "Iqbal H."
+      }
+    ],
+    "DOI": "10.1021/acs.jcim.6c01237",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "amaro_2018_ensemble",
+    "type": "article-journal",
+    "title": "Ensemble Docking in Drug Discovery",
+    "container-title": "Biophys J 114(10):2271–8",
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Amaro",
+        "given": "Rommie E."
+      },
+      {
+        "family": "Baudry",
+        "given": "Jerome"
+      },
+      {
+        "family": "Chodera",
+        "given": "John"
+      },
+      {
+        "family": "Demir",
+        "given": "Özlem"
+      },
+      {
+        "family": "McCammon",
+        "given": "J. Andrew"
+      },
+      {
+        "family": "Miao",
+        "given": "Yinglong"
+      },
+      {
+        "family": "Smith",
+        "given": "Jeremy C."
+      }
+    ],
+    "DOI": "10.1016/j.bpj.2018.02.038",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "ambroise2002selection",
+    "type": "article-journal",
+    "title": "Selection bias in gene extraction on the basis of microarray gene-expression data",
+    "container-title": "PNAS",
+    "issued": {
+      "date-parts": [
+        [
+          2002
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Ambroise",
+        "given": "Christophe"
+      },
+      {
+        "family": "McLachlan",
+        "given": "Geoffrey J."
+      }
+    ],
+    "DOI": "10.1073/pnas.102102699",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "ansel2024pytorch2",
+    "type": "article-journal",
+    "title": "PyTorch 2: Faster Machine Learning Through Dynamic Python Bytecode Transformation and Graph Compilation",
+    "container-title": "ASPLOS '24",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Ansel",
+        "given": "Jason"
+      },
+      {
+        "family": "Yang",
+        "given": "Edward"
+      },
+      {
+        "family": "He",
+        "given": "Horace"
+      },
+      {
+        "family": "Gimelshein",
+        "given": "Natalia"
+      },
+      {
+        "family": "Jain",
+        "given": "Animesh"
+      },
+      {
+        "family": "Voznesensky",
+        "given": "Michael"
+      },
+      {
+        "family": "Bao",
+        "given": "Bin"
+      },
+      {
+        "family": "Bell",
+        "given": "Peter"
+      },
+      {
+        "family": "Berard",
+        "given": "David"
+      },
+      {
+        "family": "Burovski",
+        "given": "Evgeni"
+      },
+      {
+        "family": "Chauhan",
+        "given": "Geeta"
+      },
+      {
+        "family": "Chourdia",
+        "given": "Anjali"
+      },
+      {
+        "family": "Constable",
+        "given": "Will"
+      },
+      {
+        "family": "Desmaison",
+        "given": "Alban"
+      },
+      {
+        "family": "DeVito",
+        "given": "Zachary"
+      },
+      {
+        "family": "Ellison",
+        "given": "Elias"
+      },
+      {
+        "family": "Feng",
+        "given": "Will"
+      },
+      {
+        "family": "Gong",
+        "given": "Jiong"
+      },
+      {
+        "family": "Gschwind",
+        "given": "Michael"
+      },
+      {
+        "family": "Hirsh",
+        "given": "Brian"
+      },
+      {
+        "family": "Huang",
+        "given": "Sherlock"
+      },
+      {
+        "family": "Kalambarkar",
+        "given": "Kshiteej"
+      },
+      {
+        "family": "Kirsch",
+        "given": "Laurent"
+      },
+      {
+        "family": "Lazos",
+        "given": "Michael"
+      },
+      {
+        "family": "Lezcano",
+        "given": "Mario"
+      },
+      {
+        "family": "Liang",
+        "given": "Yanbo"
+      },
+      {
+        "family": "Liang",
+        "given": "Jason"
+      },
+      {
+        "family": "Lu",
+        "given": "Yinghai"
+      },
+      {
+        "family": "Luk",
+        "given": "C. K."
+      },
+      {
+        "family": "Maher",
+        "given": "Bert"
+      },
+      {
+        "family": "Pan",
+        "given": "Yunjie"
+      },
+      {
+        "family": "Puhrsch",
+        "given": "Christian"
+      },
+      {
+        "family": "Reso",
+        "given": "Matthias"
+      },
+      {
+        "family": "Saroufim",
+        "given": "Mark"
+      },
+      {
+        "family": "Siraichi",
+        "given": "Marcos Yukio"
+      },
+      {
+        "family": "Suk",
+        "given": "Helen"
+      },
+      {
+        "family": "Zhang",
+        "given": "Shunting"
+      },
+      {
+        "family": "Suo",
+        "given": "Michael"
+      },
+      {
+        "family": "Tillet",
+        "given": "Phil"
+      },
+      {
+        "family": "Zhao",
+        "given": "Xu"
+      },
+      {
+        "family": "Wang",
+        "given": "Eikan"
+      },
+      {
+        "family": "Zhou",
+        "given": "Keren"
+      },
+      {
+        "family": "Zou",
+        "given": "Richard"
+      },
+      {
+        "family": "Wang",
+        "given": "Xiaodong"
+      },
+      {
+        "family": "Mathews",
+        "given": "Ajit"
+      },
+      {
+        "family": "Wen",
+        "given": "William"
+      },
+      {
+        "family": "Chanan",
+        "given": "Gregory"
+      },
+      {
+        "family": "Wu",
+        "given": "Peng"
+      },
+      {
+        "family": "Chintala",
+        "given": "Soumith"
+      }
+    ],
+    "DOI": "10.1145/3620665.3640366",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "axen2017e3fp",
+    "type": "article-journal",
+    "title": "A Simple Representation of Three-Dimensional Molecular Structure",
+    "container-title": "J Med Chem",
+    "issued": {
+      "date-parts": [
+        [
+          2017
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Axen",
+        "given": "Seth D."
+      },
+      {
+        "family": "Huang",
+        "given": "Xi-Ping"
+      },
+      {
+        "family": "Cáceres",
+        "given": "Elena L."
+      },
+      {
+        "family": "Gendelev",
+        "given": "Leo"
+      },
+      {
+        "family": "Roth",
+        "given": "Bryan L."
+      },
+      {
+        "family": "Keiser",
+        "given": "Michael J."
+      }
+    ],
+    "DOI": "10.1021/acs.jmedchem.7b00696",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "baell2010pains",
+    "type": "article-journal",
+    "title": "New Substructure Filters for Removal of Pan Assay Interference Compounds (PAINS) from Screening Libraries and for Their Exclusion in Bioassays",
+    "container-title": "J Med Chem 53:2719–2740",
+    "issued": {
+      "date-parts": [
+        [
+          2010
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Baell",
+        "given": "Jonathan B."
+      },
+      {
+        "family": "Holloway",
+        "given": "Georgina A."
+      }
+    ],
+    "DOI": "10.1021/jm901137j",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "bahia2023comparison",
+    "type": "article-journal",
+    "title": "A comparison between 2D and 3D descriptors in QSAR modeling based on bio-active conformations",
+    "container-title": "Molecular Informatics",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Bahia",
+        "given": "Malkeet Singh"
+      },
+      {
+        "family": "Kaspi",
+        "given": "Omer"
+      },
+      {
+        "family": "Touitou",
+        "given": "Meir"
+      },
+      {
+        "family": "Binayev",
+        "given": "Idan"
+      },
+      {
+        "family": "Dhail",
+        "given": "Seema"
+      },
+      {
+        "family": "Spiegel",
+        "given": "Jacob"
+      },
+      {
+        "family": "Khazanov",
+        "given": "Netaly"
+      },
+      {
+        "family": "Yosipof",
+        "given": "Abraham"
+      },
+      {
+        "family": "Senderowitz",
+        "given": "Hanoch"
+      }
+    ],
+    "DOI": "10.1002/minf.202200186",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "bemis1996frameworks",
+    "type": "article-journal",
+    "title": "The Properties of Known Drugs. 1. Molecular Frameworks",
+    "container-title": "J Med Chem 39:2887–2893",
+    "issued": {
+      "date-parts": [
+        [
+          1996
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Bemis",
+        "given": "Guy W."
+      },
+      {
+        "family": "Murcko",
+        "given": "Mark A."
+      }
+    ],
+    "DOI": "10.1021/jm9602928",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "benavoli2016meanranks",
+    "type": "article-journal",
+    "title": "Should We Really Use Post-Hoc Tests Based on Mean-Ranks?",
+    "container-title": "JMLR 17(5):1–10",
+    "issued": {
+      "date-parts": [
+        [
+          2016
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Benavoli",
+        "given": "A"
+      },
+      {
+        "family": "Corani",
+        "given": "G"
+      },
+      {
+        "family": "Mangili",
+        "given": "F"
+      }
+    ],
+    "DOI": "",
+    "note": "obra sem DOI registrado; conferida na fonte oficial"
+  },
+  {
+    "id": "benavoli2017bayes",
+    "type": "article-journal",
+    "title": "Time for a Change: a Tutorial for Comparing Multiple Classifiers Through Bayesian Analysis",
+    "container-title": "JMLR 18(77):1–36",
+    "issued": {
+      "date-parts": [
+        [
+          2017
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Benavoli",
+        "given": "A"
+      },
+      {
+        "family": "Corani",
+        "given": "G"
+      },
+      {
+        "family": "Demšar",
+        "given": "J"
+      },
+      {
+        "family": "Zaffalon",
+        "given": "M"
+      }
+    ],
+    "DOI": "",
+    "note": "obra sem DOI registrado; conferida na fonte oficial"
+  },
+  {
+    "id": "benjamini1995fdr",
+    "type": "article-journal",
+    "title": "Controlling the False Discovery Rate",
+    "container-title": "J R Stat Soc B",
+    "issued": {
+      "date-parts": [
+        [
+          1995
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Benjamini",
+        "given": "Yoav"
+      },
+      {
+        "family": "Hochberg",
+        "given": "Yosef"
+      }
+    ],
+    "DOI": "10.1111/j.2517-6161.1995.tb02031.x",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "bento2020pipeline",
+    "type": "article-journal",
+    "title": "An open source chemical structure curation pipeline using RDKit",
+    "container-title": "J Cheminform",
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Bento",
+        "given": "A. Patrícia"
+      },
+      {
+        "family": "Hersey",
+        "given": "Anne"
+      },
+      {
+        "family": "Félix",
+        "given": "Eloy"
+      },
+      {
+        "family": "Landrum",
+        "given": "Greg"
+      },
+      {
+        "family": "Gaulton",
+        "given": "Anna"
+      },
+      {
+        "family": "Atkinson",
+        "given": "Francis"
+      },
+      {
+        "family": "Bellis",
+        "given": "Louisa J."
+      },
+      {
+        "family": "De Veij",
+        "given": "Marleen"
+      },
+      {
+        "family": "Leach",
+        "given": "Andrew R."
+      }
+    ],
+    "DOI": "10.1186/s13321-020-00456-1",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "bergstra2012random",
+    "type": "article-journal",
+    "title": "Random Search for Hyper-Parameter Optimization",
+    "container-title": "JMLR 13(10):281–305",
+    "issued": {
+      "date-parts": [
+        [
+          2012
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Bergstra",
+        "given": "J"
+      },
+      {
+        "family": "Bengio",
+        "given": "Y"
+      }
+    ],
+    "DOI": "",
+    "note": "obra sem DOI registrado; conferida na fonte oficial"
+  },
+  {
+    "id": "bickerton2012qed",
+    "type": "article-journal",
+    "title": "Quantifying the chemical beauty of drugs",
+    "container-title": "Nat Chem 4:90–98",
+    "issued": {
+      "date-parts": [
+        [
+          2012
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Bickerton",
+        "given": "G. Richard"
+      },
+      {
+        "family": "Paolini",
+        "given": "Gaia V."
+      },
+      {
+        "family": "Besnard",
+        "given": "Jérémy"
+      },
+      {
+        "family": "Muresan",
+        "given": "Sorel"
+      },
+      {
+        "family": "Hopkins",
+        "given": "Andrew L."
+      }
+    ],
+    "DOI": "10.1038/nchem.1243",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "boughorbel2017mcc",
+    "type": "article-journal",
+    "title": "Optimal classifier for imbalanced data using MCC metric",
+    "container-title": "PLOS ONE",
+    "issued": {
+      "date-parts": [
+        [
+          2017
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Boughorbel",
+        "given": "Sabri"
+      },
+      {
+        "family": "Jarray",
+        "given": "Fethi"
+      },
+      {
+        "family": "El-Anbari",
+        "given": "Mohammed"
+      }
+    ],
+    "DOI": "10.1371/journal.pone.0177678",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "brenk2008lessons",
+    "type": "article-journal",
+    "title": "Lessons Learnt from Assembling Screening Libraries for Drug Discovery for Neglected Diseases",
+    "container-title": "ChemMedChem 3:435–444",
+    "issued": {
+      "date-parts": [
+        [
+          2008
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Brenk",
+        "given": "Ruth"
+      },
+      {
+        "family": "Schipani",
+        "given": "Alessandro"
+      },
+      {
+        "family": "James",
+        "given": "Daniel"
+      },
+      {
+        "family": "Krasowski",
+        "given": "Agata"
+      },
+      {
+        "family": "Gilbert",
+        "given": "Ian Hugh"
+      },
+      {
+        "family": "Frearson",
+        "given": "Julie"
+      },
+      {
+        "family": "Wyatt",
+        "given": "Paul Graham"
+      }
+    ],
+    "DOI": "10.1002/cmdc.200700139",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "buitinck2013sklearnapi",
+    "type": "article-journal",
+    "title": "API design for machine learning software: experiences from the scikit-learn project",
+    "container-title": "ECML PKDD Workshop",
+    "issued": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Buitinck",
+        "given": "Lars"
+      },
+      {
+        "family": "Louppe",
+        "given": "Gilles"
+      },
+      {
+        "family": "Blondel",
+        "given": "Mathieu"
+      },
+      {
+        "family": "Pedregosa",
+        "given": "Fabian"
+      },
+      {
+        "family": "Mueller",
+        "given": "Andreas"
+      },
+      {
+        "family": "Grisel",
+        "given": "Olivier"
+      },
+      {
+        "family": "Niculae",
+        "given": "Vlad"
+      },
+      {
+        "family": "Prettenhofer",
+        "given": "Peter"
+      },
+      {
+        "family": "Gramfort",
+        "given": "Alexandre"
+      },
+      {
+        "family": "Grobler",
+        "given": "Jaques"
+      },
+      {
+        "family": "Layton",
+        "given": "Robert"
+      },
+      {
+        "family": "Vanderplas",
+        "given": "Jake"
+      },
+      {
+        "family": "Joly",
+        "given": "Arnaud"
+      },
+      {
+        "family": "Holt",
+        "given": "Brian"
+      },
+      {
+        "family": "Varoquaux",
+        "given": "Gaël"
+      }
+    ],
+    "DOI": "10.48550/arXiv.1309.0238",
+    "note": "resolvido em datacite"
+  },
+  {
+    "id": "buttenschoen2024posebusters",
+    "type": "article-journal",
+    "title": "PoseBusters: AI-based docking methods fail to generate physically valid poses…",
+    "container-title": "Chem Sci",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Buttenschoen",
+        "given": "Martin"
+      },
+      {
+        "family": "Morris",
+        "given": "Garrett M."
+      },
+      {
+        "family": "Deane",
+        "given": "Charlotte M."
+      }
+    ],
+    "DOI": "10.1039/d3sc04185a",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "cai2022fpgnn",
+    "type": "article-journal",
+    "title": "FP-GNN: a versatile deep learning architecture for enhanced molecular property prediction",
+    "container-title": "Briefings in Bioinformatics",
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Cai",
+        "given": "Hanxuan"
+      },
+      {
+        "family": "Zhang",
+        "given": "Huimin"
+      },
+      {
+        "family": "Zhao",
+        "given": "Duancheng"
+      },
+      {
+        "family": "Wu",
+        "given": "Jingxing"
+      },
+      {
+        "family": "Wang",
+        "given": "Ling"
+      }
+    ],
+    "DOI": "10.1093/bib/bbac408",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "carhart1985atompairs",
+    "type": "article-journal",
+    "title": "Atom pairs as molecular features in structure-activity studies",
+    "container-title": "J Chem Inf Comput Sci",
+    "issued": {
+      "date-parts": [
+        [
+          1985
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Carhart",
+        "given": "Raymond E."
+      },
+      {
+        "family": "Smith",
+        "given": "Dennis H."
+      },
+      {
+        "family": "Venkataraghavan",
+        "given": "R."
+      }
+    ],
+    "DOI": "10.1021/ci00046a002",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "cawley2010overfitting",
+    "type": "article-journal",
+    "title": "On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation",
+    "container-title": "JMLR 11:2079–2107",
+    "issued": {
+      "date-parts": [
+        [
+          2010
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Cawley",
+        "given": "GC"
+      },
+      {
+        "family": "Talbot",
+        "given": "NLC"
+      }
+    ],
+    "DOI": "",
+    "note": "obra sem DOI registrado; conferida na fonte oficial"
+  },
+  {
+    "id": "chang2024",
+    "type": "article-journal",
+    "title": "Machine learning-based virtual screening and identification of the fourth-generation EGFR inhibitors",
+    "container-title": "ACS Omega 9:2314–2324",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Chang",
+        "given": "Hao"
+      },
+      {
+        "family": "Zhang",
+        "given": "Zeyu"
+      },
+      {
+        "family": "Tian",
+        "given": "Jiaxin"
+      },
+      {
+        "family": "Bai",
+        "given": "Tian"
+      },
+      {
+        "family": "Xiao",
+        "given": "Zijie"
+      },
+      {
+        "family": "Wang",
+        "given": "Dianpeng"
+      },
+      {
+        "family": "Qiao",
+        "given": "Renzhong"
+      },
+      {
+        "family": "Li",
+        "given": "Chao"
+      }
+    ],
+    "DOI": "10.1021/acsomega.3c06225",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "chen2016xgboost",
+    "type": "article-journal",
+    "title": "XGBoost: A Scalable Tree Boosting System",
+    "container-title": "KDD '16",
+    "issued": {
+      "date-parts": [
+        [
+          2016
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Chen",
+        "given": "Tianqi"
+      },
+      {
+        "family": "Guestrin",
+        "given": "Carlos"
+      }
+    ],
+    "DOI": "10.1145/2939672.2939785",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "chen_2019_dude_bias",
+    "type": "article-journal",
+    "title": "Hidden bias in the DUD-E dataset leads to misleading performance of deep learning in structure-based virtual screening",
+    "container-title": "PLoS One 14(8):e0220113",
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Chen",
+        "given": "Lieyang"
+      },
+      {
+        "family": "Cruz",
+        "given": "Anthony"
+      },
+      {
+        "family": "Ramsey",
+        "given": "Steven"
+      },
+      {
+        "family": "Dickson",
+        "given": "Callum J."
+      },
+      {
+        "family": "Duca",
+        "given": "Jose S."
+      },
+      {
+        "family": "Hornak",
+        "given": "Viktor"
+      },
+      {
+        "family": "Koes",
+        "given": "David R."
+      },
+      {
+        "family": "Kurtzman",
+        "given": "Tom"
+      }
+    ],
+    "DOI": "10.1371/journal.pone.0220113",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "cherkasov2014qsar",
+    "type": "article-journal",
+    "title": "QSAR Modeling: Where Have You Been? Where Are You Going To?",
+    "container-title": "J Med Chem",
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Cherkasov",
+        "given": "Artem"
+      },
+      {
+        "family": "Muratov",
+        "given": "Eugene N."
+      },
+      {
+        "family": "Fourches",
+        "given": "Denis"
+      },
+      {
+        "family": "Varnek",
+        "given": "Alexandre"
+      },
+      {
+        "family": "Baskin",
+        "given": "Igor I."
+      },
+      {
+        "family": "Cronin",
+        "given": "Mark"
+      },
+      {
+        "family": "Dearden",
+        "given": "John"
+      },
+      {
+        "family": "Gramatica",
+        "given": "Paola"
+      },
+      {
+        "family": "Martin",
+        "given": "Yvonne C."
+      },
+      {
+        "family": "Todeschini",
+        "given": "Roberto"
+      },
+      {
+        "family": "Consonni",
+        "given": "Viviana"
+      },
+      {
+        "family": "Kuz’min",
+        "given": "Victor E."
+      },
+      {
+        "family": "Cramer",
+        "given": "Richard"
+      },
+      {
+        "family": "Benigni",
+        "given": "Romualdo"
+      },
+      {
+        "family": "Yang",
+        "given": "Chihae"
+      },
+      {
+        "family": "Rathman",
+        "given": "James"
+      },
+      {
+        "family": "Terfloth",
+        "given": "Lothar"
+      },
+      {
+        "family": "Gasteiger",
+        "given": "Johann"
+      },
+      {
+        "family": "Richard",
+        "given": "Ann"
+      },
+      {
+        "family": "Tropsha",
+        "given": "Alexander"
+      }
+    ],
+    "DOI": "10.1021/jm4004285",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "chicco2020mcc",
+    "type": "article-journal",
+    "title": "The advantages of the MCC over F1 score and accuracy in binary classification evaluation",
+    "container-title": "BMC Genomics",
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Chicco",
+        "given": "Davide"
+      },
+      {
+        "family": "Jurman",
+        "given": "Giuseppe"
+      }
+    ],
+    "DOI": "10.1186/s12864-019-6413-7",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "chicco2021mcc",
+    "type": "article-journal",
+    "title": "The MCC is more reliable than balanced accuracy, bookmaker informedness, and markedness",
+    "container-title": "BioData Min",
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Chicco",
+        "given": "Davide"
+      },
+      {
+        "family": "Tötsch",
+        "given": "Niklas"
+      },
+      {
+        "family": "Jurman",
+        "given": "Giuseppe"
+      }
+    ],
+    "DOI": "10.1186/s13040-021-00244-z",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "chicco2023mccauc",
+    "type": "article-journal",
+    "title": "The MCC should replace the ROC AUC as the standard metric for assessing binary classification",
+    "container-title": "BioData Min",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Chicco",
+        "given": "Davide"
+      },
+      {
+        "family": "Jurman",
+        "given": "Giuseppe"
+      }
+    ],
+    "DOI": "10.1186/s13040-023-00322-4",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "chithrananda2020chemberta",
+    "type": "article-journal",
+    "title": "ChemBERTa: Large-Scale Self-Supervised Pretraining for Molecular Property Prediction",
+    "container-title": "arXiv",
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Chithrananda",
+        "given": "Seyone"
+      },
+      {
+        "family": "Grand",
+        "given": "Gabriel"
+      },
+      {
+        "family": "Ramsundar",
+        "given": "Bharath"
+      }
+    ],
+    "DOI": "10.48550/arXiv.2010.09885",
+    "note": "resolvido em datacite"
+  },
+  {
+    "id": "cieslak_2024_ml_docking_score",
+    "type": "article-journal",
+    "title": "Machine learning accelerates pharmacophore-based virtual screening of MAO inhibitors",
+    "container-title": "Sci Rep 14(1):8228",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Cieślak",
+        "given": "Marcin"
+      },
+      {
+        "family": "Danel",
+        "given": "Tomasz"
+      },
+      {
+        "family": "Krzysztyńska-Kuleta",
+        "given": "Olga"
+      },
+      {
+        "family": "Kalinowska-Tłuścik",
+        "given": "Justyna"
+      }
+    ],
+    "DOI": "10.1038/s41598-024-58122-7",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "cole_2005_difficult",
+    "type": "article-journal",
+    "title": "Comparing protein-ligand docking programs is difficult",
+    "container-title": "Proteins 60(3):325–32",
+    "issued": {
+      "date-parts": [
+        [
+          2005
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Cole",
+        "given": "Jason C."
+      },
+      {
+        "family": "Murray",
+        "given": "Christopher W."
+      },
+      {
+        "family": "Nissink",
+        "given": "J. Willem M."
+      },
+      {
+        "family": "Taylor",
+        "given": "Richard D."
+      },
+      {
+        "family": "Taylor",
+        "given": "Robin"
+      }
+    ],
+    "DOI": "10.1002/prot.20497",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "craig_2010_ensemble_stats",
+    "type": "article-journal",
+    "title": "Ensemble Docking into Multiple Crystallographically Derived Protein Structures: An Evaluation Based on the Statistical Analysis of Enrichments",
+    "container-title": "J Chem Inf Model 50(4):511–24",
+    "issued": {
+      "date-parts": [
+        [
+          2010
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Craig",
+        "given": "Ian R."
+      },
+      {
+        "family": "Essex",
+        "given": "Jonathan W."
+      },
+      {
+        "family": "Spiegel",
+        "given": "Katrin"
+      }
+    ],
+    "DOI": "10.1021/ci900407c",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "davis2006prroc",
+    "type": "article-journal",
+    "title": "The relationship between Precision-Recall and ROC curves",
+    "container-title": "ICML '06",
+    "issued": {
+      "date-parts": [
+        [
+          2006
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Davis",
+        "given": "Jesse"
+      },
+      {
+        "family": "Goadrich",
+        "given": "Mark"
+      }
+    ],
+    "DOI": "10.1145/1143844.1143874",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "demsar2006",
+    "type": "article-journal",
+    "title": "Statistical Comparisons of Classifiers over Multiple Data Sets",
+    "container-title": "JMLR 7(1):1–30",
+    "issued": {
+      "date-parts": [
+        [
+          2006
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Demšar",
+        "given": "J"
+      }
+    ],
+    "DOI": "",
+    "note": "obra sem DOI registrado; conferida na fonte oficial"
+  },
+  {
+    "id": "deng2023systematic",
+    "type": "article-journal",
+    "title": "A systematic study of key elements underlying molecular property prediction",
+    "container-title": "Nature Communications",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Deng",
+        "given": "Jianyuan"
+      },
+      {
+        "family": "Yang",
+        "given": "Zhibo"
+      },
+      {
+        "family": "Wang",
+        "given": "Hehe"
+      },
+      {
+        "family": "Ojima",
+        "given": "Iwao"
+      },
+      {
+        "family": "Samaras",
+        "given": "Dimitris"
+      },
+      {
+        "family": "Wang",
+        "given": "Fusheng"
+      }
+    ],
+    "DOI": "10.1038/s41467-023-41948-6",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "dias2023limitations",
+    "type": "article-journal",
+    "title": "Limitations of representation learning in small molecule property prediction",
+    "container-title": "Nature Communications",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Dias",
+        "given": "Ana Laura"
+      },
+      {
+        "family": "Bustillo",
+        "given": "Latimah"
+      },
+      {
+        "family": "Rodrigues",
+        "given": "Tiago"
+      }
+    ],
+    "DOI": "10.1038/s41467-023-41967-3",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "dietterich1998tests",
+    "type": "article-journal",
+    "title": "Approximate Statistical Tests for Comparing Supervised Classification Learning Algorithms",
+    "container-title": "Neural Comput",
+    "issued": {
+      "date-parts": [
+        [
+          1998
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Dietterich",
+        "given": "Thomas G."
+      }
+    ],
+    "DOI": "10.1162/089976698300017197",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "durant2002maccs",
+    "type": "article-journal",
+    "title": "Reoptimization of MDL Keys for Use in Drug Discovery",
+    "container-title": "J Chem Inf Comput Sci",
+    "issued": {
+      "date-parts": [
+        [
+          2002
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Durant",
+        "given": "Joseph L."
+      },
+      {
+        "family": "Leland",
+        "given": "Burton A."
+      },
+      {
+        "family": "Henry",
+        "given": "Douglas R."
+      },
+      {
+        "family": "Nourse",
+        "given": "James G."
+      }
+    ],
+    "DOI": "10.1021/ci010132r",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "eberhardt2021vina",
+    "type": "article-journal",
+    "title": "AutoDock Vina 1.2.0",
+    "container-title": "J Chem Inf Model",
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Eberhardt",
+        "given": "Jerome"
+      },
+      {
+        "family": "Santos-Martins",
+        "given": "Diogo"
+      },
+      {
+        "family": "Tillack",
+        "given": "Andreas F."
+      },
+      {
+        "family": "Forli",
+        "given": "Stefano"
+      }
+    ],
+    "DOI": "10.1021/acs.jcim.1c00203",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "engelman2007",
+    "type": "article-journal",
+    "title": "MET amplification leads to gefitinib resistance in lung cancer by activating ERBB3 signaling",
+    "container-title": "Science 316:1039–1043",
+    "issued": {
+      "date-parts": [
+        [
+          2007
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Engelman",
+        "given": "Jeffrey A."
+      },
+      {
+        "family": "Zejnullahu",
+        "given": "Kreshnik"
+      },
+      {
+        "family": "Mitsudomi",
+        "given": "Tetsuya"
+      },
+      {
+        "family": "Song",
+        "given": "Youngchul"
+      },
+      {
+        "family": "Hyland",
+        "given": "Courtney"
+      },
+      {
+        "family": "Park",
+        "given": "Joon Oh"
+      },
+      {
+        "family": "Lindeman",
+        "given": "Neal"
+      },
+      {
+        "family": "Gale",
+        "given": "Christopher-Michael"
+      },
+      {
+        "family": "Zhao",
+        "given": "Xiaojun"
+      },
+      {
+        "family": "Christensen",
+        "given": "James"
+      },
+      {
+        "family": "Kosaka",
+        "given": "Takayuki"
+      },
+      {
+        "family": "Holmes",
+        "given": "Alison J."
+      },
+      {
+        "family": "Rogers",
+        "given": "Andrew M."
+      },
+      {
+        "family": "Cappuzzo",
+        "given": "Federico"
+      },
+      {
+        "family": "Mok",
+        "given": "Tony"
+      },
+      {
+        "family": "Lee",
+        "given": "Charles"
+      },
+      {
+        "family": "Johnson",
+        "given": "Bruce E."
+      },
+      {
+        "family": "Cantley",
+        "given": "Lewis C."
+      },
+      {
+        "family": "Jänne",
+        "given": "Pasi A."
+      }
+    ],
+    "DOI": "10.1126/science.1141478",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "enyedy_2008_hit_to_lead",
+    "type": "article-journal",
+    "title": "Can we use docking and scoring for hit-to-lead optimization?",
+    "container-title": "J Comput Aided Mol Des 22(3–4):161–8",
+    "issued": {
+      "date-parts": [
+        [
+          2008
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Enyedy",
+        "given": "Istvan J."
+      },
+      {
+        "family": "Egan",
+        "given": "William J."
+      }
+    ],
+    "DOI": "10.1007/s10822-007-9165-4",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "ertl2009sascore",
+    "type": "article-journal",
+    "title": "Estimation of synthetic accessibility score of drug-like molecules based on molecular complexity and fragment contributions",
+    "container-title": "J Cheminform 1:8",
+    "issued": {
+      "date-parts": [
+        [
+          2009
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Ertl",
+        "given": "Peter"
+      },
+      {
+        "family": "Schuffenhauer",
+        "given": "Ansgar"
+      }
+    ],
+    "DOI": "10.1186/1758-2946-1-8",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "fey2019pyg",
+    "type": "article-journal",
+    "title": "Fast Graph Representation Learning with PyTorch Geometric",
+    "container-title": "ICLR Workshop",
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Fey",
+        "given": "Matthias"
+      },
+      {
+        "family": "Lenssen",
+        "given": "Jan Eric"
+      }
+    ],
+    "DOI": "10.48550/arXiv.1903.02428",
+    "note": "resolvido em datacite"
+  },
+  {
+    "id": "fourches2010trust",
+    "type": "article-journal",
+    "title": "Trust, But Verify: On the Importance of Chemical Structure Curation in Cheminformatics and QSAR Modeling Research",
+    "container-title": "J Chem Inf Model",
+    "issued": {
+      "date-parts": [
+        [
+          2010
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Fourches",
+        "given": "Denis"
+      },
+      {
+        "family": "Muratov",
+        "given": "Eugene"
+      },
+      {
+        "family": "Tropsha",
+        "given": "Alexander"
+      }
+    ],
+    "DOI": "10.1021/ci100176x",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "fourches2015curation",
+    "type": "article-journal",
+    "title": "Curation of chemogenomics data",
+    "container-title": "Nat Chem Biol",
+    "issued": {
+      "date-parts": [
+        [
+          2015
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Fourches",
+        "given": "Denis"
+      },
+      {
+        "family": "Muratov",
+        "given": "Eugene"
+      },
+      {
+        "family": "Tropsha",
+        "given": "Alexander"
+      }
+    ],
+    "DOI": "10.1038/nchembio.1881",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "fourches2016trust2",
+    "type": "article-journal",
+    "title": "Trust, but Verify II: A Practical Guide to Chemogenomics Data Curation",
+    "container-title": "J Chem Inf Model",
+    "issued": {
+      "date-parts": [
+        [
+          2016
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Fourches",
+        "given": "Denis"
+      },
+      {
+        "family": "Muratov",
+        "given": "Eugene"
+      },
+      {
+        "family": "Tropsha",
+        "given": "Alexander"
+      }
+    ],
+    "DOI": "10.1021/acs.jcim.6b00129",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "friedman1937ranks",
+    "type": "article-journal",
+    "title": "The Use of Ranks to Avoid the Assumption of Normality Implicit in the Analysis of Variance",
+    "container-title": "JASA 32:675",
+    "issued": {
+      "date-parts": [
+        [
+          1937
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Friedman",
+        "given": "Milton"
+      }
+    ],
+    "DOI": "10.1080/01621459.1937.10503522",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "garcia2008extension",
+    "type": "article-journal",
+    "title": "An Extension on \"Statistical Comparisons of Classifiers over Multiple Data Sets\" for all Pairwise Comparisons",
+    "container-title": "JMLR 9:2677–2694",
+    "issued": {
+      "date-parts": [
+        [
+          2008
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "García",
+        "given": "S"
+      },
+      {
+        "family": "Herrera",
+        "given": "F"
+      }
+    ],
+    "DOI": "",
+    "note": "obra sem DOI registrado; conferida na fonte oficial"
+  },
+  {
+    "id": "garcia2010advanced",
+    "type": "article-journal",
+    "title": "Advanced nonparametric tests for multiple comparisons… Experimental analysis of power",
+    "container-title": "Inf Sci",
+    "issued": {
+      "date-parts": [
+        [
+          2010
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "García",
+        "given": "Salvador"
+      },
+      {
+        "family": "Fernández",
+        "given": "Alberto"
+      },
+      {
+        "family": "Luengo",
+        "given": "Julián"
+      },
+      {
+        "family": "Herrera",
+        "given": "Francisco"
+      }
+    ],
+    "DOI": "10.1016/j.ins.2009.12.010",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "gaulton2012chembl",
+    "type": "article-journal",
+    "title": "ChEMBL: a large-scale bioactivity database for drug discovery",
+    "container-title": "Nucleic Acids Res",
+    "issued": {
+      "date-parts": [
+        [
+          2012
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Gaulton",
+        "given": "A."
+      },
+      {
+        "family": "Bellis",
+        "given": "L. J."
+      },
+      {
+        "family": "Bento",
+        "given": "A. P."
+      },
+      {
+        "family": "Chambers",
+        "given": "J."
+      },
+      {
+        "family": "Davies",
+        "given": "M."
+      },
+      {
+        "family": "Hersey",
+        "given": "A."
+      },
+      {
+        "family": "Light",
+        "given": "Y."
+      },
+      {
+        "family": "McGlinchey",
+        "given": "S."
+      },
+      {
+        "family": "Michalovich",
+        "given": "D."
+      },
+      {
+        "family": "Al-Lazikani",
+        "given": "B."
+      },
+      {
+        "family": "Overington",
+        "given": "J. P."
+      }
+    ],
+    "DOI": "10.1093/nar/gkr777",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "gedeck2006avalon",
+    "type": "article-journal",
+    "title": "QSAR — How Good Is It in Practice? …",
+    "container-title": "J Chem Inf Model",
+    "issued": {
+      "date-parts": [
+        [
+          2006
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Gedeck",
+        "given": "Peter"
+      },
+      {
+        "family": "Rohde",
+        "given": "Bernhard"
+      },
+      {
+        "family": "Bartels",
+        "given": "Christian"
+      }
+    ],
+    "DOI": "10.1021/ci050413p",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "gentile_2020_deep_docking",
+    "type": "article-journal",
+    "title": "Deep Docking: A Deep Learning Platform for Augmentation of Structure Based Drug Discovery",
+    "container-title": "ACS Cent Sci 6(6):939–49",
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Gentile",
+        "given": "Francesco"
+      },
+      {
+        "family": "Agrawal",
+        "given": "Vibudh"
+      },
+      {
+        "family": "Hsing",
+        "given": "Michael"
+      },
+      {
+        "family": "Ton",
+        "given": "Anh-Tien"
+      },
+      {
+        "family": "Ban",
+        "given": "Fuqiang"
+      },
+      {
+        "family": "Norinder",
+        "given": "Ulf"
+      },
+      {
+        "family": "Gleave",
+        "given": "Martin E."
+      },
+      {
+        "family": "Cherkasov",
+        "given": "Artem"
+      }
+    ],
+    "DOI": "10.1021/acscentsci.0c00229",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "gentile_2022_dd_protocol",
+    "type": "article-journal",
+    "title": "Artificial intelligence-enabled virtual screening of ultra-large chemical libraries with deep docking",
+    "container-title": "Nat Protoc 17(3):672–97",
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Gentile",
+        "given": "Francesco"
+      },
+      {
+        "family": "Yaacoub",
+        "given": "Jean Charle"
+      },
+      {
+        "family": "Gleave",
+        "given": "James"
+      },
+      {
+        "family": "Fernandez",
+        "given": "Michael"
+      },
+      {
+        "family": "Ton",
+        "given": "Anh-Tien"
+      },
+      {
+        "family": "Ban",
+        "given": "Fuqiang"
+      },
+      {
+        "family": "Stern",
+        "given": "Abraham"
+      },
+      {
+        "family": "Cherkasov",
+        "given": "Artem"
+      }
+    ],
+    "DOI": "10.1038/s41596-021-00659-2",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "golbraikh2002q2",
+    "type": "article-journal",
+    "title": "Beware of q2!",
+    "container-title": "J Mol Graph Model",
+    "issued": {
+      "date-parts": [
+        [
+          2002
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Golbraikh",
+        "given": "Alexander"
+      },
+      {
+        "family": "Tropsha",
+        "given": "Alexander"
+      }
+    ],
+    "DOI": "10.1016/s1093-3263(01)00123-1",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "gramatica2007validation",
+    "type": "article-journal",
+    "title": "Principles of QSAR models validation: internal and external",
+    "container-title": "QSAR Comb Sci",
+    "issued": {
+      "date-parts": [
+        [
+          2007
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Gramatica",
+        "given": "Paola"
+      }
+    ],
+    "DOI": "10.1002/qsar.200610151",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "guo2024scaffold",
+    "type": "article-journal",
+    "title": "Scaffold Splits Overestimate Virtual Screening Performance",
+    "container-title": "Lecture Notes in Computer Science (ICANN 2024)",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Guo",
+        "given": "Qianrong"
+      },
+      {
+        "family": "Hernandez-Hernandez",
+        "given": "Saiveth"
+      },
+      {
+        "family": "Ballester",
+        "given": "Pedro J."
+      }
+    ],
+    "DOI": "10.1007/978-3-031-72359-9_5",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "gupta2025",
+    "type": "article-journal",
+    "title": "EGFR<sup>AP</sup>: a predictive machine learning model for assessing small molecule activity against the epidermal growth factor receptor",
+    "container-title": "RSC Med Chem 16:4415–4426",
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Gupta",
+        "given": "Ashish"
+      },
+      {
+        "family": "Thind",
+        "given": "Amarinder S."
+      },
+      {
+        "family": "Purohit",
+        "given": "Rituraj"
+      }
+    ],
+    "DOI": "10.1039/d5md00361j",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "halgren1996mmff94",
+    "type": "article-journal",
+    "title": "Merck molecular force field. I. Basis, form, scope, parameterization and performance of MMFF94",
+    "container-title": "J Comput Chem",
+    "issued": {
+      "date-parts": [
+        [
+          1996
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Halgren",
+        "given": "Thomas A."
+      }
+    ],
+    "DOI": "10.1002/(SICI)1096-987X(199604)17:5/6<490::AID-JCC1>3.0.CO;2-P",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "halgren1999mmff94s",
+    "type": "article-journal",
+    "title": "MMFF VI. MMFF94s option for energy minimization studies",
+    "container-title": "J Comput Chem",
+    "issued": {
+      "date-parts": [
+        [
+          1999
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Halgren",
+        "given": "Thomas A."
+      }
+    ],
+    "DOI": "10.1002/(SICI)1096-987X(199905)20:7<720::AID-JCC7>3.0.CO;2-X",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "harris2020numpy",
+    "type": "article-journal",
+    "title": "Array programming with NumPy",
+    "container-title": "Nature",
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Harris",
+        "given": "Charles R."
+      },
+      {
+        "family": "Millman",
+        "given": "K. Jarrod"
+      },
+      {
+        "family": "van der Walt",
+        "given": "Stéfan J."
+      },
+      {
+        "family": "Gommers",
+        "given": "Ralf"
+      },
+      {
+        "family": "Virtanen",
+        "given": "Pauli"
+      },
+      {
+        "family": "Cournapeau",
+        "given": "David"
+      },
+      {
+        "family": "Wieser",
+        "given": "Eric"
+      },
+      {
+        "family": "Taylor",
+        "given": "Julian"
+      },
+      {
+        "family": "Berg",
+        "given": "Sebastian"
+      },
+      {
+        "family": "Smith",
+        "given": "Nathaniel J."
+      },
+      {
+        "family": "Kern",
+        "given": "Robert"
+      },
+      {
+        "family": "Picus",
+        "given": "Matti"
+      },
+      {
+        "family": "Hoyer",
+        "given": "Stephan"
+      },
+      {
+        "family": "van Kerkwijk",
+        "given": "Marten H."
+      },
+      {
+        "family": "Brett",
+        "given": "Matthew"
+      },
+      {
+        "family": "Haldane",
+        "given": "Allan"
+      },
+      {
+        "family": "del Río",
+        "given": "Jaime Fernández"
+      },
+      {
+        "family": "Wiebe",
+        "given": "Mark"
+      },
+      {
+        "family": "Peterson",
+        "given": "Pearu"
+      },
+      {
+        "family": "Gérard-Marchant",
+        "given": "Pierre"
+      },
+      {
+        "family": "Sheppard",
+        "given": "Kevin"
+      },
+      {
+        "family": "Reddy",
+        "given": "Tyler"
+      },
+      {
+        "family": "Weckesser",
+        "given": "Warren"
+      },
+      {
+        "family": "Abbasi",
+        "given": "Hameer"
+      },
+      {
+        "family": "Gohlke",
+        "given": "Christoph"
+      },
+      {
+        "family": "Oliphant",
+        "given": "Travis E."
+      }
+    ],
+    "DOI": "10.1038/s41586-020-2649-2",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "heid2023chemprop",
+    "type": "article-journal",
+    "title": "Chemprop: A Machine Learning Package for Chemical Property Prediction",
+    "container-title": "Journal of Chemical Information and Modeling",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Heid",
+        "given": "Esther"
+      },
+      {
+        "family": "Greenman",
+        "given": "Kevin P."
+      },
+      {
+        "family": "Chung",
+        "given": "Yunsie"
+      },
+      {
+        "family": "Li",
+        "given": "Shih-Cheng"
+      },
+      {
+        "family": "Graff",
+        "given": "David E."
+      },
+      {
+        "family": "Vermeire",
+        "given": "Florence H."
+      },
+      {
+        "family": "Wu",
+        "given": "Haoyang"
+      },
+      {
+        "family": "Green",
+        "given": "William H."
+      },
+      {
+        "family": "McGill",
+        "given": "Charles J."
+      }
+    ],
+    "DOI": "10.1021/acs.jcim.3c01250",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "heller2013inchi",
+    "type": "article-journal",
+    "title": "InChI — the worldwide chemical structure identifier standard",
+    "container-title": "J Cheminform",
+    "issued": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Heller",
+        "given": "Stephen"
+      },
+      {
+        "family": "McNaught",
+        "given": "Alan"
+      },
+      {
+        "family": "Stein",
+        "given": "Stephen"
+      },
+      {
+        "family": "Tchekhovskoi",
+        "given": "Dmitrii"
+      },
+      {
+        "family": "Pletnev",
+        "given": "Igor"
+      }
+    ],
+    "DOI": "10.1186/1758-2946-5-7",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "herbold2020autorank",
+    "type": "article-journal",
+    "title": "Autorank: A Python package for automated ranking of classifiers",
+    "container-title": "J Open Source Softw",
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Herbold",
+        "given": "Steffen"
+      }
+    ],
+    "DOI": "10.21105/joss.02173",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "holcomb_2022_meeko",
+    "type": "article-journal",
+    "title": "Performance evaluation of flexible macrocycle docking in AutoDock",
+    "container-title": "QRB Discov 3:e18",
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Holcomb",
+        "given": "Matthew"
+      },
+      {
+        "family": "Santos-Martins",
+        "given": "Diogo"
+      },
+      {
+        "family": "Tillack",
+        "given": "Andreas F."
+      },
+      {
+        "family": "Forli",
+        "given": "Stefano"
+      }
+    ],
+    "DOI": "10.1017/qrd.2022.18",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "holm1979sequential",
+    "type": "article-journal",
+    "title": "A Simple Sequentially Rejective Multiple Test Procedure",
+    "container-title": "Scand J Stat 6:65–70",
+    "issued": {
+      "date-parts": [
+        [
+          1979
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Holm",
+        "given": "S"
+      }
+    ],
+    "DOI": "",
+    "note": "obra sem DOI registrado; conferida na fonte oficial"
+  },
+  {
+    "id": "huang2021therapeutics",
+    "type": "article-journal",
+    "title": "Therapeutics Data Commons: Machine Learning Datasets and Tasks for Drug Discovery and Development",
+    "container-title": "arXiv (NeurIPS Datasets & Benchmarks)",
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Huang",
+        "given": "Kexin"
+      },
+      {
+        "family": "Fu",
+        "given": "Tianfan"
+      },
+      {
+        "family": "Gao",
+        "given": "Wenhao"
+      },
+      {
+        "family": "Zhao",
+        "given": "Yue"
+      },
+      {
+        "family": "Roohani",
+        "given": "Yusuf"
+      },
+      {
+        "family": "Leskovec",
+        "given": "Jure"
+      },
+      {
+        "family": "Coley",
+        "given": "Connor W."
+      },
+      {
+        "family": "Xiao",
+        "given": "Cao"
+      },
+      {
+        "family": "Sun",
+        "given": "Jimeng"
+      },
+      {
+        "family": "Zitnik",
+        "given": "Marinka"
+      }
+    ],
+    "DOI": "10.48550/arXiv.2102.09548",
+    "note": "resolvido em datacite"
+  },
+  {
+    "id": "huang2022artificial",
+    "type": "article-journal",
+    "title": "Artificial intelligence foundation for therapeutic science",
+    "container-title": "Nature Chemical Biology",
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Huang",
+        "given": "Kexin"
+      },
+      {
+        "family": "Fu",
+        "given": "Tianfan"
+      },
+      {
+        "family": "Gao",
+        "given": "Wenhao"
+      },
+      {
+        "family": "Zhao",
+        "given": "Yue"
+      },
+      {
+        "family": "Roohani",
+        "given": "Yusuf"
+      },
+      {
+        "family": "Leskovec",
+        "given": "Jure"
+      },
+      {
+        "family": "Coley",
+        "given": "Connor W."
+      },
+      {
+        "family": "Xiao",
+        "given": "Cao"
+      },
+      {
+        "family": "Sun",
+        "given": "Jimeng"
+      },
+      {
+        "family": "Zitnik",
+        "given": "Marinka"
+      }
+    ],
+    "DOI": "10.1038/s41589-022-01131-2",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "hunter2007matplotlib",
+    "type": "article-journal",
+    "title": "Matplotlib: A 2D Graphics Environment",
+    "container-title": "Comput Sci Eng",
+    "issued": {
+      "date-parts": [
+        [
+          2007
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Hunter",
+        "given": "John D."
+      }
+    ],
+    "DOI": "10.1109/mcse.2007.55",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "imandavenport1980",
+    "type": "article-journal",
+    "title": "Approximations of the critical region of the fbietkan statistic",
+    "container-title": "Commun Stat Theory Methods",
+    "issued": {
+      "date-parts": [
+        [
+          1980
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Iman",
+        "given": "Ronald L."
+      },
+      {
+        "family": "Davenport",
+        "given": "James M."
+      }
+    ],
+    "DOI": "10.1080/03610928008827904",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "jamieson2016halving",
+    "type": "article-journal",
+    "title": "Non-stochastic Best Arm Identification and Hyperparameter Optimization",
+    "container-title": "AISTATS/PMLR 51:240",
+    "issued": {
+      "date-parts": [
+        [
+          2016
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Jamieson",
+        "given": "Kevin"
+      },
+      {
+        "family": "Talwalkar",
+        "given": "Ameet"
+      }
+    ],
+    "DOI": "10.48550/arXiv.1502.07943",
+    "note": "resolvido em datacite"
+  },
+  {
+    "id": "janela2022simple",
+    "type": "article-journal",
+    "title": "Simple nearest-neighbour analysis meets the accuracy of compound potency predictions using complex machine learning models",
+    "container-title": "Nature Machine Intelligence",
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Janela",
+        "given": "Tiago"
+      },
+      {
+        "family": "Bajorath",
+        "given": "Jürgen"
+      }
+    ],
+    "DOI": "10.1038/s42256-022-00581-6",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "janne2015",
+    "type": "article-journal",
+    "title": "AZD9291 in EGFR inhibitor-resistant non-small-cell lung cancer",
+    "container-title": "N Engl J Med 372:1689–1699",
+    "issued": {
+      "date-parts": [
+        [
+          2015
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Jänne",
+        "given": "Pasi A."
+      },
+      {
+        "family": "Yang",
+        "given": "James Chih-Hsin"
+      },
+      {
+        "family": "Kim",
+        "given": "Dong-Wan"
+      },
+      {
+        "family": "Planchard",
+        "given": "David"
+      },
+      {
+        "family": "Ohe",
+        "given": "Yuichiro"
+      },
+      {
+        "family": "Ramalingam",
+        "given": "Suresh S."
+      },
+      {
+        "family": "Ahn",
+        "given": "Myung-Ju"
+      },
+      {
+        "family": "Kim",
+        "given": "Sang-We"
+      },
+      {
+        "family": "Su",
+        "given": "Wu-Chou"
+      },
+      {
+        "family": "Horn",
+        "given": "Leora"
+      },
+      {
+        "family": "Haggstrom",
+        "given": "Daniel"
+      },
+      {
+        "family": "Felip",
+        "given": "Enriqueta"
+      },
+      {
+        "family": "Kim",
+        "given": "Joo-Hang"
+      },
+      {
+        "family": "Frewer",
+        "given": "Paul"
+      },
+      {
+        "family": "Cantarini",
+        "given": "Mireille"
+      },
+      {
+        "family": "Brown",
+        "given": "Kathryn H."
+      },
+      {
+        "family": "Dickinson",
+        "given": "Paul A."
+      },
+      {
+        "family": "Ghiorghiu",
+        "given": "Serban"
+      },
+      {
+        "family": "Ranson",
+        "given": "Malcolm"
+      }
+    ],
+    "DOI": "10.1056/NEJMoa1411817",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "jia2016",
+    "type": "article-journal",
+    "title": "Overcoming EGFR(T790M) and EGFR(C797S) resistance with mutant-selective allosteric inhibitors",
+    "container-title": "Nature 534:129–132",
+    "issued": {
+      "date-parts": [
+        [
+          2016
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Jia",
+        "given": "Yong"
+      },
+      {
+        "family": "Yun",
+        "given": "Cai-Hong"
+      },
+      {
+        "family": "Park",
+        "given": "Eunyoung"
+      },
+      {
+        "family": "Ercan",
+        "given": "Dalia"
+      },
+      {
+        "family": "Manuia",
+        "given": "Mari"
+      },
+      {
+        "family": "Juarez",
+        "given": "Jose"
+      },
+      {
+        "family": "Xu",
+        "given": "Chunxiao"
+      },
+      {
+        "family": "Rhee",
+        "given": "Kevin"
+      },
+      {
+        "family": "Chen",
+        "given": "Ting"
+      },
+      {
+        "family": "Zhang",
+        "given": "Haikuo"
+      },
+      {
+        "family": "Palakurthi",
+        "given": "Sangeetha"
+      },
+      {
+        "family": "Jang",
+        "given": "Jaebong"
+      },
+      {
+        "family": "Lelais",
+        "given": "Gerald"
+      },
+      {
+        "family": "DiDonato",
+        "given": "Michael"
+      },
+      {
+        "family": "Bursulaya",
+        "given": "Badry"
+      },
+      {
+        "family": "Michellys",
+        "given": "Pierre-Yves"
+      },
+      {
+        "family": "Epple",
+        "given": "Robert"
+      },
+      {
+        "family": "Marsilje",
+        "given": "Thomas H."
+      },
+      {
+        "family": "McNeill",
+        "given": "Matthew"
+      },
+      {
+        "family": "Lu",
+        "given": "Wenshuo"
+      },
+      {
+        "family": "Harris",
+        "given": "Jennifer"
+      },
+      {
+        "family": "Bender",
+        "given": "Steven"
+      },
+      {
+        "family": "Wong",
+        "given": "Kwok-Kin"
+      },
+      {
+        "family": "Jänne",
+        "given": "Pasi A."
+      },
+      {
+        "family": "Eck",
+        "given": "Michael J."
+      }
+    ],
+    "DOI": "10.1038/nature17960",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "jiang2021could",
+    "type": "article-journal",
+    "title": "Could graph neural networks learn better molecular representation for drug discovery? A comparison study of descriptor-based and graph-based models",
+    "container-title": "Journal of Cheminformatics",
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Jiang",
+        "given": "Dejun"
+      },
+      {
+        "family": "Wu",
+        "given": "Zhenxing"
+      },
+      {
+        "family": "Hsieh",
+        "given": "Chang-Yu"
+      },
+      {
+        "family": "Chen",
+        "given": "Guangyong"
+      },
+      {
+        "family": "Liao",
+        "given": "Ben"
+      },
+      {
+        "family": "Wang",
+        "given": "Zhe"
+      },
+      {
+        "family": "Shen",
+        "given": "Chao"
+      },
+      {
+        "family": "Cao",
+        "given": "Dongsheng"
+      },
+      {
+        "family": "Wu",
+        "given": "Jian"
+      },
+      {
+        "family": "Hou",
+        "given": "Tingjun"
+      }
+    ],
+    "DOI": "10.1186/s13321-020-00479-8",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "jones_1997_gold",
+    "type": "article-journal",
+    "title": "Development and validation of a genetic algorithm for flexible docking",
+    "container-title": "J Mol Biol 267(3):727–48",
+    "issued": {
+      "date-parts": [
+        [
+          1997
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Jones",
+        "given": "Gareth"
+      },
+      {
+        "family": "Willett",
+        "given": "Peter"
+      },
+      {
+        "family": "Glen",
+        "given": "Robert C"
+      },
+      {
+        "family": "Leach",
+        "given": "Andrew R"
+      },
+      {
+        "family": "Taylor",
+        "given": "Robin"
+      }
+    ],
+    "DOI": "10.1006/jmbi.1996.0897",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "kalliokoski2013ic50",
+    "type": "article-journal",
+    "title": "Comparability of Mixed IC50 Data — A Statistical Analysis",
+    "container-title": "PLoS ONE",
+    "issued": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Kalliokoski",
+        "given": "Tuomo"
+      },
+      {
+        "family": "Kramer",
+        "given": "Christian"
+      },
+      {
+        "family": "Vulpetti",
+        "given": "Anna"
+      },
+      {
+        "family": "Gedeck",
+        "given": "Peter"
+      }
+    ],
+    "DOI": "10.1371/journal.pone.0061007",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "karnin2013halving",
+    "type": "article-journal",
+    "title": "Almost Optimal Exploration in Multi-Armed Bandits",
+    "container-title": "PMLR 28(3):1238–1246",
+    "issued": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Karnin",
+        "given": "Z"
+      },
+      {
+        "family": "Koren",
+        "given": "T"
+      },
+      {
+        "family": "Somekh",
+        "given": "O"
+      }
+    ],
+    "DOI": "",
+    "note": "obra sem DOI registrado; conferida na fonte oficial"
+  },
+  {
+    "id": "ke2017lightgbm",
+    "type": "article-journal",
+    "title": "LightGBM: A Highly Efficient Gradient Boosting Decision Tree",
+    "container-title": "NeurIPS 30:3146",
+    "issued": {
+      "date-parts": [
+        [
+          2017
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Ke",
+        "given": "G"
+      },
+      {
+        "family": "Meng",
+        "given": "Q"
+      },
+      {
+        "family": "Finley",
+        "given": "T"
+      },
+      {
+        "family": "Wang",
+        "given": "T"
+      },
+      {
+        "family": "Chen",
+        "given": "W"
+      },
+      {
+        "family": "Ma",
+        "given": "W"
+      },
+      {
+        "family": "Ye",
+        "given": "Q"
+      },
+      {
+        "family": "Liu",
+        "given": "TY"
+      }
+    ],
+    "DOI": "",
+    "note": "obra sem DOI registrado; conferida na fonte oficial"
+  },
+  {
+    "id": "koster2012snakemake",
+    "type": "article-journal",
+    "title": "Snakemake — a scalable bioinformatics workflow engine",
+    "container-title": "Bioinformatics",
+    "issued": {
+      "date-parts": [
+        [
+          2012
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Köster",
+        "given": "Johannes"
+      },
+      {
+        "family": "Rahmann",
+        "given": "Sven"
+      }
+    ],
+    "DOI": "10.1093/bioinformatics/bts480",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "kramer2012ki",
+    "type": "article-journal",
+    "title": "The Experimental Uncertainty of Heterogeneous Public Ki Data",
+    "container-title": "J Med Chem",
+    "issued": {
+      "date-parts": [
+        [
+          2012
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Kramer",
+        "given": "Christian"
+      },
+      {
+        "family": "Kalliokoski",
+        "given": "Tuomo"
+      },
+      {
+        "family": "Gedeck",
+        "given": "Peter"
+      },
+      {
+        "family": "Vulpetti",
+        "given": "Anna"
+      }
+    ],
+    "DOI": "10.1021/jm300131x",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "kramer_1999_flexx",
+    "type": "article-journal",
+    "title": "Evaluation of the FLEXX incremental construction algorithm for protein-ligand docking",
+    "container-title": "Proteins 37(2):228–41",
+    "issued": {
+      "date-parts": [
+        [
+          1999
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Kramer",
+        "given": "Bernd"
+      },
+      {
+        "family": "Rarey",
+        "given": "Matthias"
+      },
+      {
+        "family": "Lengauer",
+        "given": "Thomas"
+      }
+    ],
+    "DOI": "10.1002/(SICI)1097-0134(19991101)37:2<228::AID-PROT8>3.0.CO;2-8",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "kretschmer2025coverage",
+    "type": "article-journal",
+    "title": "Coverage bias in small molecule machine learning",
+    "container-title": "Nature Communications",
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Kretschmer",
+        "given": "Fleming"
+      },
+      {
+        "family": "Seipp",
+        "given": "Jan"
+      },
+      {
+        "family": "Ludwig",
+        "given": "Marcus"
+      },
+      {
+        "family": "Klau",
+        "given": "Gunnar W."
+      },
+      {
+        "family": "Böcker",
+        "given": "Sebastian"
+      }
+    ],
+    "DOI": "10.1038/s41467-024-55462-w",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "kroemer_2004_ibac",
+    "type": "article-journal",
+    "title": "Assessment of docking poses: interactions-based accuracy classification (IBAC) versus crystal structure deviations",
+    "container-title": "J Chem Inf Comput Sci 44(3):871–81",
+    "issued": {
+      "date-parts": [
+        [
+          2004
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Kroemer",
+        "given": "Romano T."
+      },
+      {
+        "family": "Vulpetti",
+        "given": "Anna"
+      },
+      {
+        "family": "McDonald",
+        "given": "Joseph J."
+      },
+      {
+        "family": "Rohrer",
+        "given": "Douglas C."
+      },
+      {
+        "family": "Trosset",
+        "given": "Jean-Yves"
+      },
+      {
+        "family": "Giordanetto",
+        "given": "Fabrizio"
+      },
+      {
+        "family": "Cotesta",
+        "given": "Simona"
+      },
+      {
+        "family": "McMartin",
+        "given": "Colin"
+      },
+      {
+        "family": "Kihlén",
+        "given": "Mats"
+      },
+      {
+        "family": "Stouten",
+        "given": "Pieter F. W."
+      }
+    ],
+    "DOI": "10.1021/ci049970m",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "krstajic2014pitfalls",
+    "type": "article-journal",
+    "title": "Cross-validation pitfalls when selecting and assessing regression and classification models",
+    "container-title": "J Cheminform",
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Krstajic",
+        "given": "Damjan"
+      },
+      {
+        "family": "Buturovic",
+        "given": "Ljubomir J"
+      },
+      {
+        "family": "Leahy",
+        "given": "David E"
+      },
+      {
+        "family": "Thomas",
+        "given": "Simon"
+      }
+    ],
+    "DOI": "10.1186/1758-2946-6-10",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "landrum2024noise",
+    "type": "article-journal",
+    "title": "Combining IC50 or Ki Values from Different Sources Is a Source of Significant Noise",
+    "container-title": "J Chem Inf Model",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Landrum",
+        "given": "Gregory A."
+      },
+      {
+        "family": "Riniker",
+        "given": "Sereina"
+      }
+    ],
+    "DOI": "10.1021/acs.jcim.4c00049",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "landrum_rdkit",
+    "type": "article-journal",
+    "title": "rdkit/rdkit (software)",
+    "container-title": "Zenodo",
+    "issued": {},
+    "author": [
+      {
+        "family": "Greg Landrum",
+        "given": ""
+      },
+      {
+        "family": "Paolo Tosco",
+        "given": ""
+      },
+      {
+        "family": "Ricardo Rodriguez",
+        "given": ""
+      },
+      {
+        "family": "Brian Kelley",
+        "given": ""
+      },
+      {
+        "family": "David Cosgrove",
+        "given": ""
+      },
+      {
+        "family": "Riccardo Vianello",
+        "given": ""
+      },
+      {
+        "family": "sriniker",
+        "given": ""
+      },
+      {
+        "family": "Peter Gedeck",
+        "given": ""
+      },
+      {
+        "family": "Gareth Jones",
+        "given": ""
+      },
+      {
+        "family": "Dan Nealschneider",
+        "given": ""
+      },
+      {
+        "family": "Eisuke Kawashima",
+        "given": ""
+      },
+      {
+        "family": "NadineSchneider",
+        "given": ""
+      },
+      {
+        "family": "tadhurst-cdd",
+        "given": ""
+      },
+      {
+        "family": "Andrew Dalke",
+        "given": ""
+      },
+      {
+        "family": "Niels Maeder",
+        "given": ""
+      },
+      {
+        "family": "Matt Swain",
+        "given": ""
+      },
+      {
+        "family": "Yakov Pechersky",
+        "given": ""
+      },
+      {
+        "family": "Brian Cole",
+        "given": ""
+      },
+      {
+        "family": "Kevin Boyd",
+        "given": ""
+      },
+      {
+        "family": "Samo Turk",
+        "given": ""
+      },
+      {
+        "family": "Aleksandr Savelev",
+        "given": ""
+      },
+      {
+        "family": "Rachel Walker",
+        "given": ""
+      },
+      {
+        "family": "Alain Vaucher",
+        "given": ""
+      },
+      {
+        "family": "Maciej Wójcikowski",
+        "given": ""
+      },
+      {
+        "family": "Hussein Faara",
+        "given": ""
+      },
+      {
+        "family": "Ichiru Take",
+        "given": ""
+      },
+      {
+        "family": "Vincent F. Scalfani",
+        "given": ""
+      },
+      {
+        "family": "Steven Kearnes",
+        "given": ""
+      },
+      {
+        "family": "Kazuya Ujihara",
+        "given": ""
+      },
+      {
+        "family": "Daniel Probst",
+        "given": ""
+      }
+    ],
+    "DOI": "10.5281/zenodo.591637",
+    "note": "registro de software resolvido em datacite"
+  },
+  {
+    "id": "leonetti2019",
+    "type": "article-journal",
+    "title": "Resistance mechanisms to osimertinib in EGFR-mutated non-small cell lung cancer",
+    "container-title": "Br J Cancer 121:725–737",
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Leonetti",
+        "given": "Alessandro"
+      },
+      {
+        "family": "Sharma",
+        "given": "Sugandhi"
+      },
+      {
+        "family": "Minari",
+        "given": "Roberta"
+      },
+      {
+        "family": "Perego",
+        "given": "Paola"
+      },
+      {
+        "family": "Giovannetti",
+        "given": "Elisa"
+      },
+      {
+        "family": "Tiseo",
+        "given": "Marcello"
+      }
+    ],
+    "DOI": "10.1038/s41416-019-0573-8",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "li2018hyperband",
+    "type": "article-journal",
+    "title": "Hyperband: A Novel Bandit-Based Approach to Hyperparameter Optimization",
+    "container-title": "JMLR 18(185):1–52",
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Li",
+        "given": "Lisha"
+      },
+      {
+        "family": "Jamieson",
+        "given": "Kevin"
+      },
+      {
+        "family": "DeSalvo",
+        "given": "Giulia"
+      },
+      {
+        "family": "Rostamizadeh",
+        "given": "Afshin"
+      },
+      {
+        "family": "Talwalkar",
+        "given": "Ameet"
+      }
+    ],
+    "DOI": "10.48550/arXiv.1603.06560",
+    "note": "resolvido em datacite"
+  },
+  {
+    "id": "li_2014_casf2013",
+    "type": "article-journal",
+    "title": "Comparative assessment of scoring functions on an updated benchmark: 2. Evaluation methods and general results",
+    "container-title": "J Chem Inf Model 54(6):1717–36",
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Li",
+        "given": "Yan"
+      },
+      {
+        "family": "Han",
+        "given": "Li"
+      },
+      {
+        "family": "Liu",
+        "given": "Zhihai"
+      },
+      {
+        "family": "Wang",
+        "given": "Renxiao"
+      }
+    ],
+    "DOI": "10.1021/ci500081m",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "lipinski2001rule",
+    "type": "article-journal",
+    "title": "Experimental and computational approaches to estimate solubility and permeability in drug discovery and development settings",
+    "container-title": "Adv Drug Deliv Rev 46:3–26",
+    "issued": {
+      "date-parts": [
+        [
+          2001
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Lipinski",
+        "given": "Christopher A"
+      },
+      {
+        "family": "Lombardo",
+        "given": "Franco"
+      },
+      {
+        "family": "Dominy",
+        "given": "Beryl W"
+      },
+      {
+        "family": "Feeney",
+        "given": "Paul J"
+      }
+    ],
+    "DOI": "10.1016/s0169-409x(00)00129-0",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "liu_2024_docking_score_ml",
+    "type": "article-journal",
+    "title": "Docking Score ML: Target-Specific Machine Learning Models Improving Docking-Based Virtual Screening in 155 Targets",
+    "container-title": "J Chem Inf Model 64(14):5413–26",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Liu",
+        "given": "Haihan"
+      },
+      {
+        "family": "Hu",
+        "given": "Baichun"
+      },
+      {
+        "family": "Chen",
+        "given": "Peiying"
+      },
+      {
+        "family": "Wang",
+        "given": "Xiao"
+      },
+      {
+        "family": "Wang",
+        "given": "Hanxun"
+      },
+      {
+        "family": "Wang",
+        "given": "Shizun"
+      },
+      {
+        "family": "Wang",
+        "given": "Jian"
+      },
+      {
+        "family": "Lin",
+        "given": "Bin"
+      },
+      {
+        "family": "Cheng",
+        "given": "Maosheng"
+      }
+    ],
+    "DOI": "10.1021/acs.jcim.4c00072",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "lundberg2017shap",
+    "type": "article-journal",
+    "title": "A Unified Approach to Interpreting Model Predictions",
+    "container-title": "NIPS 30",
+    "issued": {
+      "date-parts": [
+        [
+          2017
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Lundberg",
+        "given": "Scott"
+      },
+      {
+        "family": "Lee",
+        "given": "Su-In"
+      }
+    ],
+    "DOI": "10.48550/arXiv.1705.07874",
+    "note": "resolvido em datacite"
+  },
+  {
+    "id": "lundberg2020treeshap",
+    "type": "article-journal",
+    "title": "From local explanations to global understanding with explainable AI for trees",
+    "container-title": "Nat Mach Intell",
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Lundberg",
+        "given": "Scott M."
+      },
+      {
+        "family": "Erion",
+        "given": "Gabriel"
+      },
+      {
+        "family": "Chen",
+        "given": "Hugh"
+      },
+      {
+        "family": "DeGrave",
+        "given": "Alex"
+      },
+      {
+        "family": "Prutkin",
+        "given": "Jordan M."
+      },
+      {
+        "family": "Nair",
+        "given": "Bala"
+      },
+      {
+        "family": "Katz",
+        "given": "Ronit"
+      },
+      {
+        "family": "Himmelfarb",
+        "given": "Jonathan"
+      },
+      {
+        "family": "Bansal",
+        "given": "Nisha"
+      },
+      {
+        "family": "Lee",
+        "given": "Su-In"
+      }
+    ],
+    "DOI": "10.1038/s42256-019-0138-9",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "luttens_2025_conformal",
+    "type": "article-journal",
+    "title": "Rapid traversal of vast chemical space using machine learning-guided docking screens",
+    "container-title": "Nat Comput Sci 5(4):301–12",
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Luttens",
+        "given": "Andreas"
+      },
+      {
+        "family": "Cabeza de Vaca",
+        "given": "Israel"
+      },
+      {
+        "family": "Sparring",
+        "given": "Leonard"
+      },
+      {
+        "family": "Brea",
+        "given": "José"
+      },
+      {
+        "family": "Martínez",
+        "given": "Antón Leandro"
+      },
+      {
+        "family": "Kahlous",
+        "given": "Nour Aldin"
+      },
+      {
+        "family": "Radchenko",
+        "given": "Dmytro S."
+      },
+      {
+        "family": "Moroz",
+        "given": "Yurii S."
+      },
+      {
+        "family": "Loza",
+        "given": "María Isabel"
+      },
+      {
+        "family": "Norinder",
+        "given": "Ulf"
+      },
+      {
+        "family": "Carlsson",
+        "given": "Jens"
+      }
+    ],
+    "DOI": "10.1038/s43588-025-00777-x",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "lynch2004",
+    "type": "article-journal",
+    "title": "Activating mutations in the epidermal growth factor receptor underlying responsiveness of non-small-cell lung cancer to gefitinib",
+    "container-title": "N Engl J Med 350:2129–2139",
+    "issued": {
+      "date-parts": [
+        [
+          2004
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Lynch",
+        "given": "Thomas J."
+      },
+      {
+        "family": "Bell",
+        "given": "Daphne W."
+      },
+      {
+        "family": "Sordella",
+        "given": "Raffaella"
+      },
+      {
+        "family": "Gurubhagavatula",
+        "given": "Sarada"
+      },
+      {
+        "family": "Okimoto",
+        "given": "Ross A."
+      },
+      {
+        "family": "Brannigan",
+        "given": "Brian W."
+      },
+      {
+        "family": "Harris",
+        "given": "Patricia L."
+      },
+      {
+        "family": "Haserlat",
+        "given": "Sara M."
+      },
+      {
+        "family": "Supko",
+        "given": "Jeffrey G."
+      },
+      {
+        "family": "Haluska",
+        "given": "Frank G."
+      },
+      {
+        "family": "Louis",
+        "given": "David N."
+      },
+      {
+        "family": "Christiani",
+        "given": "David C."
+      },
+      {
+        "family": "Settleman",
+        "given": "Jeff"
+      },
+      {
+        "family": "Haber",
+        "given": "Daniel A."
+      }
+    ],
+    "DOI": "10.1056/NEJMoa040938",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "malik2025",
+    "type": "article-journal",
+    "title": "DeepEGFR: a graph neural network for bioactivity classification of EGFR inhibitors",
+    "container-title": "Sci Rep 15:38236",
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Malik",
+        "given": "Aijaz Ahmad"
+      },
+      {
+        "family": "Khyriem",
+        "given": "Costerwell"
+      },
+      {
+        "family": "Hauns",
+        "given": "Sven"
+      },
+      {
+        "family": "Khan",
+        "given": "Imran"
+      },
+      {
+        "family": "Pinto",
+        "given": "Frederico G."
+      },
+      {
+        "family": "Al-Sadi",
+        "given": "Azzat"
+      },
+      {
+        "family": "Mohammad",
+        "given": "Rasheed"
+      },
+      {
+        "family": "Tran",
+        "given": "Van Dinh"
+      },
+      {
+        "family": "Backofen",
+        "given": "Rolf"
+      },
+      {
+        "family": "Soares",
+        "given": "Nelson"
+      },
+      {
+        "family": "Uddin",
+        "given": "Mohammed"
+      },
+      {
+        "family": "Alkhnbashi",
+        "given": "Omer S."
+      }
+    ],
+    "DOI": "10.1038/s41598-025-22126-8",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "martin2012splits",
+    "type": "article-journal",
+    "title": "Does Rational Selection of Training and Test Sets Improve the Outcome of QSAR Modeling?",
+    "container-title": "J Chem Inf Model",
+    "issued": {
+      "date-parts": [
+        [
+          2012
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Martin",
+        "given": "Todd M."
+      },
+      {
+        "family": "Harten",
+        "given": "Paul"
+      },
+      {
+        "family": "Young",
+        "given": "Douglas M."
+      },
+      {
+        "family": "Muratov",
+        "given": "Eugene N."
+      },
+      {
+        "family": "Golbraikh",
+        "given": "Alexander"
+      },
+      {
+        "family": "Zhu",
+        "given": "Hao"
+      },
+      {
+        "family": "Tropsha",
+        "given": "Alexander"
+      }
+    ],
+    "DOI": "10.1021/ci300338w",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "matthews1975mcc",
+    "type": "article-journal",
+    "title": "Comparison of the predicted and observed secondary structure of T4 phage lysozyme",
+    "container-title": "Biochim Biophys Acta",
+    "issued": {
+      "date-parts": [
+        [
+          1975
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Matthews",
+        "given": "B.W."
+      }
+    ],
+    "DOI": "10.1016/0005-2795(75)90109-9",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "mayr2018large",
+    "type": "article-journal",
+    "title": "Large-scale comparison of machine learning methods for drug target prediction on ChEMBL",
+    "container-title": "Chemical Science",
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Mayr",
+        "given": "Andreas"
+      },
+      {
+        "family": "Klambauer",
+        "given": "Günter"
+      },
+      {
+        "family": "Unterthiner",
+        "given": "Thomas"
+      },
+      {
+        "family": "Steijaert",
+        "given": "Marvin"
+      },
+      {
+        "family": "Wegner",
+        "given": "Jörg K."
+      },
+      {
+        "family": "Ceulemans",
+        "given": "Hugo"
+      },
+      {
+        "family": "Clevert",
+        "given": "Djork-Arné"
+      },
+      {
+        "family": "Hochreiter",
+        "given": "Sepp"
+      }
+    ],
+    "DOI": "10.1039/c8sc00148k",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "mckinney2010pandas",
+    "type": "article-journal",
+    "title": "Data Structures for Statistical Computing in Python",
+    "container-title": "Proc. SciPy",
+    "issued": {
+      "date-parts": [
+        [
+          2010
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "McKinney",
+        "given": "Wes"
+      }
+    ],
+    "DOI": "10.25080/majora-92bf1922-00a",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "mendez2019chembl",
+    "type": "article-journal",
+    "title": "ChEMBL: towards direct deposition of bioassay data",
+    "container-title": "Nucleic Acids Res",
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Mendez",
+        "given": "David"
+      },
+      {
+        "family": "Gaulton",
+        "given": "Anna"
+      },
+      {
+        "family": "Bento",
+        "given": "A Patrícia"
+      },
+      {
+        "family": "Chambers",
+        "given": "Jon"
+      },
+      {
+        "family": "De Veij",
+        "given": "Marleen"
+      },
+      {
+        "family": "Félix",
+        "given": "Eloy"
+      },
+      {
+        "family": "Magariños",
+        "given": "María Paula"
+      },
+      {
+        "family": "Mosquera",
+        "given": "Juan F"
+      },
+      {
+        "family": "Mutowo",
+        "given": "Prudence"
+      },
+      {
+        "family": "Nowotka",
+        "given": "Michał"
+      },
+      {
+        "family": "Gordillo-Marañón",
+        "given": "María"
+      },
+      {
+        "family": "Hunter",
+        "given": "Fiona"
+      },
+      {
+        "family": "Junco",
+        "given": "Laura"
+      },
+      {
+        "family": "Mugumbate",
+        "given": "Grace"
+      },
+      {
+        "family": "Rodriguez-Lopez",
+        "given": "Milagros"
+      },
+      {
+        "family": "Atkinson",
+        "given": "Francis"
+      },
+      {
+        "family": "Bosc",
+        "given": "Nicolas"
+      },
+      {
+        "family": "Radoux",
+        "given": "Chris J"
+      },
+      {
+        "family": "Segura-Cabrera",
+        "given": "Aldo"
+      },
+      {
+        "family": "Hersey",
+        "given": "Anne"
+      },
+      {
+        "family": "Leach",
+        "given": "Andrew R"
+      }
+    ],
+    "DOI": "10.1093/nar/gky1075",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "midha2015",
+    "type": "article-journal",
+    "title": "EGFR mutation incidence in non-small-cell lung cancer of adenocarcinoma histology: a systematic review and global map by ethnicity (mutMapII)",
+    "container-title": "Am J Cancer Res 5(9):2892–2911",
+    "issued": {
+      "date-parts": [
+        [
+          2015
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Midha",
+        "given": "A"
+      },
+      {
+        "family": "Dearden",
+        "given": "S"
+      },
+      {
+        "family": "McCormack",
+        "given": "R"
+      }
+    ],
+    "DOI": "",
+    "note": "obra sem DOI registrado; conferida na fonte oficial"
+  },
+  {
+    "id": "modi_2019_kinase_nomenclature",
+    "type": "article-journal",
+    "title": "Defining a new nomenclature for the structures of active and inactive kinases",
+    "container-title": "Proc Natl Acad Sci USA 116(14):6818–27",
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Modi",
+        "given": "Vivek"
+      },
+      {
+        "family": "Dunbrack",
+        "given": "Roland L."
+      }
+    ],
+    "DOI": "10.1073/pnas.1814279116",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "mok2009",
+    "type": "article-journal",
+    "title": "Gefitinib or carboplatin–paclitaxel in pulmonary adenocarcinoma",
+    "container-title": "N Engl J Med 361:947–957",
+    "issued": {
+      "date-parts": [
+        [
+          2009
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Mok",
+        "given": "Tony S."
+      },
+      {
+        "family": "Wu",
+        "given": "Yi-Long"
+      },
+      {
+        "family": "Thongprasert",
+        "given": "Sumitra"
+      },
+      {
+        "family": "Yang",
+        "given": "Chih-Hsin"
+      },
+      {
+        "family": "Chu",
+        "given": "Da-Tong"
+      },
+      {
+        "family": "Saijo",
+        "given": "Nagahiro"
+      },
+      {
+        "family": "Sunpaweravong",
+        "given": "Patrapim"
+      },
+      {
+        "family": "Han",
+        "given": "Baohui"
+      },
+      {
+        "family": "Margono",
+        "given": "Benjamin"
+      },
+      {
+        "family": "Ichinose",
+        "given": "Yukito"
+      },
+      {
+        "family": "Nishiwaki",
+        "given": "Yutaka"
+      },
+      {
+        "family": "Ohe",
+        "given": "Yuichiro"
+      },
+      {
+        "family": "Yang",
+        "given": "Jin-Ji"
+      },
+      {
+        "family": "Chewaskulyong",
+        "given": "Busyamas"
+      },
+      {
+        "family": "Jiang",
+        "given": "Haiyi"
+      },
+      {
+        "family": "Duffield",
+        "given": "Emma L."
+      },
+      {
+        "family": "Watkins",
+        "given": "Claire L."
+      },
+      {
+        "family": "Armour",
+        "given": "Alison A."
+      },
+      {
+        "family": "Fukuoka",
+        "given": "Masahiro"
+      }
+    ],
+    "DOI": "10.1056/NEJMoa0810699",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "molder2021snakemake",
+    "type": "article-journal",
+    "title": "Sustainable data analysis with Snakemake",
+    "container-title": "F1000Research",
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Mölder",
+        "given": "Felix"
+      },
+      {
+        "family": "Jablonski",
+        "given": "Kim Philipp"
+      },
+      {
+        "family": "Letcher",
+        "given": "Brice"
+      },
+      {
+        "family": "Hall",
+        "given": "Michael B."
+      },
+      {
+        "family": "Tomkins-Tinch",
+        "given": "Christopher H."
+      },
+      {
+        "family": "Sochat",
+        "given": "Vanessa"
+      },
+      {
+        "family": "Forster",
+        "given": "Jan"
+      },
+      {
+        "family": "Lee",
+        "given": "Soohyun"
+      },
+      {
+        "family": "Twardziok",
+        "given": "Sven O."
+      },
+      {
+        "family": "Kanitz",
+        "given": "Alexander"
+      },
+      {
+        "family": "Wilm",
+        "given": "Andreas"
+      },
+      {
+        "family": "Holtgrewe",
+        "given": "Manuel"
+      },
+      {
+        "family": "Rahmann",
+        "given": "Sven"
+      },
+      {
+        "family": "Nahnsen",
+        "given": "Sven"
+      },
+      {
+        "family": "Köster",
+        "given": "Johannes"
+      }
+    ],
+    "DOI": "10.12688/f1000research.29032.2",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "moriwaki2018mordred",
+    "type": "article-journal",
+    "title": "Mordred: a molecular descriptor calculator",
+    "container-title": "Journal of Cheminformatics",
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Moriwaki",
+        "given": "Hirotomo"
+      },
+      {
+        "family": "Tian",
+        "given": "Yu-Shi"
+      },
+      {
+        "family": "Kawashita",
+        "given": "Norihito"
+      },
+      {
+        "family": "Takagi",
+        "given": "Tatsuya"
+      }
+    ],
+    "DOI": "10.1186/s13321-018-0258-y",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "morris2009autodock4",
+    "type": "article-journal",
+    "title": "AutoDock4 and AutoDockTools4: Automated docking with selective receptor flexibility",
+    "container-title": "J Comput Chem",
+    "issued": {
+      "date-parts": [
+        [
+          2009
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Morris",
+        "given": "Garrett M."
+      },
+      {
+        "family": "Huey",
+        "given": "Ruth"
+      },
+      {
+        "family": "Lindstrom",
+        "given": "William"
+      },
+      {
+        "family": "Sanner",
+        "given": "Michel F."
+      },
+      {
+        "family": "Belew",
+        "given": "Richard K."
+      },
+      {
+        "family": "Goodsell",
+        "given": "David S."
+      },
+      {
+        "family": "Olson",
+        "given": "Arthur J."
+      }
+    ],
+    "DOI": "10.1002/jcc.21256",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "muratov2020borders",
+    "type": "article-journal",
+    "title": "QSAR without borders",
+    "container-title": "Chem Soc Rev",
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Muratov",
+        "given": "Eugene N."
+      },
+      {
+        "family": "Bajorath",
+        "given": "Jürgen"
+      },
+      {
+        "family": "Sheridan",
+        "given": "Robert P."
+      },
+      {
+        "family": "Tetko",
+        "given": "Igor V."
+      },
+      {
+        "family": "Filimonov",
+        "given": "Dmitry"
+      },
+      {
+        "family": "Poroikov",
+        "given": "Vladimir"
+      },
+      {
+        "family": "Oprea",
+        "given": "Tudor I."
+      },
+      {
+        "family": "Baskin",
+        "given": "Igor I."
+      },
+      {
+        "family": "Varnek",
+        "given": "Alexandre"
+      },
+      {
+        "family": "Roitberg",
+        "given": "Adrian"
+      },
+      {
+        "family": "Isayev",
+        "given": "Olexandr"
+      },
+      {
+        "family": "Curtalolo",
+        "given": "Stefano"
+      },
+      {
+        "family": "Fourches",
+        "given": "Denis"
+      },
+      {
+        "family": "Cohen",
+        "given": "Yoram"
+      },
+      {
+        "family": "Aspuru-Guzik",
+        "given": "Alan"
+      },
+      {
+        "family": "Winkler",
+        "given": "David A."
+      },
+      {
+        "family": "Agrafiotis",
+        "given": "Dimitris"
+      },
+      {
+        "family": "Cherkasov",
+        "given": "Artem"
+      },
+      {
+        "family": "Tropsha",
+        "given": "Alexander"
+      }
+    ],
+    "DOI": "10.1039/d0cs00098a",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "mysinger_2012_dude",
+    "type": "article-journal",
+    "title": "Directory of useful decoys, enhanced (DUD-E): better ligands and decoys for better benchmarking",
+    "container-title": "J Med Chem 55(14):6582–94",
+    "issued": {
+      "date-parts": [
+        [
+          2012
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Mysinger",
+        "given": "Michael M."
+      },
+      {
+        "family": "Carchia",
+        "given": "Michael"
+      },
+      {
+        "family": "Irwin",
+        "given": "John. J."
+      },
+      {
+        "family": "Shoichet",
+        "given": "Brian K."
+      }
+    ],
+    "DOI": "10.1021/jm300687e",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "nadeau2003inference",
+    "type": "article-journal",
+    "title": "Inference for the Generalization Error",
+    "container-title": "Mach Learn",
+    "issued": {
+      "date-parts": [
+        [
+          2003
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Nadeau",
+        "given": "Claude"
+      },
+      {
+        "family": "Bengio",
+        "given": "Yoshua"
+      }
+    ],
+    "DOI": "10.1023/a:1024068626366",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "netzeva2005ad",
+    "type": "article-journal",
+    "title": "Current Status of Methods for Defining the Applicability Domain of (Q)SARs",
+    "container-title": "ATLA (Altern Lab Anim) 33:155",
+    "issued": {
+      "date-parts": [
+        [
+          2005
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Netzeva",
+        "given": "Tatiana I."
+      },
+      {
+        "family": "Worth",
+        "given": "Andrew P."
+      },
+      {
+        "family": "Aldenberg",
+        "given": "Tom"
+      },
+      {
+        "family": "Benigni",
+        "given": "Romualdo"
+      },
+      {
+        "family": "Cronin",
+        "given": "Mark T.D."
+      },
+      {
+        "family": "Gramatica",
+        "given": "Paola"
+      },
+      {
+        "family": "Jaworska",
+        "given": "Joanna S."
+      },
+      {
+        "family": "Kahn",
+        "given": "Scott"
+      },
+      {
+        "family": "Klopman",
+        "given": "Gilles"
+      },
+      {
+        "family": "Marchant",
+        "given": "Carol A."
+      },
+      {
+        "family": "Myatt",
+        "given": "Glenn"
+      },
+      {
+        "family": "Nikolova-Jeliazkova",
+        "given": "Nina"
+      },
+      {
+        "family": "Patlewicz",
+        "given": "Grace Y."
+      },
+      {
+        "family": "Perkins",
+        "given": "Roger"
+      },
+      {
+        "family": "Roberts",
+        "given": "David W."
+      },
+      {
+        "family": "Schultz",
+        "given": "Terry W."
+      },
+      {
+        "family": "Stanton",
+        "given": "David T."
+      },
+      {
+        "family": "van de Sandt",
+        "given": "Johannes J.M."
+      },
+      {
+        "family": "Tong",
+        "given": "Weida"
+      },
+      {
+        "family": "Veith",
+        "given": "Gilman"
+      },
+      {
+        "family": "Yang",
+        "given": "Chihae"
+      }
+    ],
+    "DOI": "10.1177/026119290503300209",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "nilakantan1987torsions",
+    "type": "article-journal",
+    "title": "Topological torsion: a new molecular descriptor for SAR applications",
+    "container-title": "J Chem Inf Comput Sci",
+    "issued": {
+      "date-parts": [
+        [
+          1987
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Nilakantan",
+        "given": "Ramaswamy"
+      },
+      {
+        "family": "Bauman",
+        "given": "Norman"
+      },
+      {
+        "family": "Dixon",
+        "given": "J. Scott"
+      },
+      {
+        "family": "Venkataraghavan",
+        "given": "R."
+      }
+    ],
+    "DOI": "10.1021/ci00054a008",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "oecd2014guidance",
+    "type": "article-journal",
+    "title": "Guidance Document on the Validation of (Q)SAR Models",
+    "container-title": "OECD Series on Testing and Assessment No. 69",
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "OECD"
+      }
+    ],
+    "DOI": "10.1787/9789264085442-en",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "paez2004",
+    "type": "article-journal",
+    "title": "EGFR mutations in lung cancer: correlation with clinical response to gefitinib therapy",
+    "container-title": "Science 304:1497–1500",
+    "issued": {
+      "date-parts": [
+        [
+          2004
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Paez",
+        "given": "J. Guillermo"
+      },
+      {
+        "family": "Jänne",
+        "given": "Pasi A."
+      },
+      {
+        "family": "Lee",
+        "given": "Jeffrey C."
+      },
+      {
+        "family": "Tracy",
+        "given": "Sean"
+      },
+      {
+        "family": "Greulich",
+        "given": "Heidi"
+      },
+      {
+        "family": "Gabriel",
+        "given": "Stacey"
+      },
+      {
+        "family": "Herman",
+        "given": "Paula"
+      },
+      {
+        "family": "Kaye",
+        "given": "Frederic J."
+      },
+      {
+        "family": "Lindeman",
+        "given": "Neal"
+      },
+      {
+        "family": "Boggon",
+        "given": "Titus J."
+      },
+      {
+        "family": "Naoki",
+        "given": "Katsuhiko"
+      },
+      {
+        "family": "Sasaki",
+        "given": "Hidefumi"
+      },
+      {
+        "family": "Fujii",
+        "given": "Yoshitaka"
+      },
+      {
+        "family": "Eck",
+        "given": "Michael J."
+      },
+      {
+        "family": "Sellers",
+        "given": "William R."
+      },
+      {
+        "family": "Johnson",
+        "given": "Bruce E."
+      },
+      {
+        "family": "Meyerson",
+        "given": "Matthew"
+      }
+    ],
+    "DOI": "10.1126/science.1099314",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "park_2016_egfr_md",
+    "type": "article-journal",
+    "title": "Molecular Dynamics Analysis of Binding of Kinase Inhibitors to WT EGFR and the T790M Mutant",
+    "container-title": "J Chem Theory Comput 12(4):2066–78",
+    "issued": {
+      "date-parts": [
+        [
+          2016
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Park",
+        "given": "Jiyong"
+      },
+      {
+        "family": "McDonald",
+        "given": "Joseph J."
+      },
+      {
+        "family": "Petter",
+        "given": "Russell C."
+      },
+      {
+        "family": "Houk",
+        "given": "K. N."
+      }
+    ],
+    "DOI": "10.1021/acs.jctc.5b01221",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "paszke2019pytorch",
+    "type": "article-journal",
+    "title": "PyTorch: An Imperative Style, High-Performance Deep Learning Library",
+    "container-title": "NeurIPS 32",
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Paszke",
+        "given": "Adam"
+      },
+      {
+        "family": "Gross",
+        "given": "Sam"
+      },
+      {
+        "family": "Massa",
+        "given": "Francisco"
+      },
+      {
+        "family": "Lerer",
+        "given": "Adam"
+      },
+      {
+        "family": "Bradbury",
+        "given": "James"
+      },
+      {
+        "family": "Chanan",
+        "given": "Gregory"
+      },
+      {
+        "family": "Killeen",
+        "given": "Trevor"
+      },
+      {
+        "family": "Lin",
+        "given": "Zeming"
+      },
+      {
+        "family": "Gimelshein",
+        "given": "Natalia"
+      },
+      {
+        "family": "Antiga",
+        "given": "Luca"
+      },
+      {
+        "family": "Desmaison",
+        "given": "Alban"
+      },
+      {
+        "family": "Köpf",
+        "given": "Andreas"
+      },
+      {
+        "family": "Yang",
+        "given": "Edward"
+      },
+      {
+        "family": "DeVito",
+        "given": "Zach"
+      },
+      {
+        "family": "Raison",
+        "given": "Martin"
+      },
+      {
+        "family": "Tejani",
+        "given": "Alykhan"
+      },
+      {
+        "family": "Chilamkurthy",
+        "given": "Sasank"
+      },
+      {
+        "family": "Steiner",
+        "given": "Benoit"
+      },
+      {
+        "family": "Fang",
+        "given": "Lu"
+      },
+      {
+        "family": "Bai",
+        "given": "Junjie"
+      },
+      {
+        "family": "Chintala",
+        "given": "Soumith"
+      }
+    ],
+    "DOI": "10.48550/arXiv.1912.01703",
+    "note": "resolvido em datacite"
+  },
+  {
+    "id": "patel2020",
+    "type": "article-journal",
+    "title": "*In silico* search of triple mutant T790M/C797S allosteric inhibitors to conquer acquired resistance problem in NSCLC",
+    "container-title": "J Biomol Struct Dyn 39:1491–1505",
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Patel",
+        "given": "Harun M."
+      },
+      {
+        "family": "Ahmad",
+        "given": "Iqrar"
+      },
+      {
+        "family": "Pawara",
+        "given": "Rahul"
+      },
+      {
+        "family": "Shaikh",
+        "given": "Matin"
+      },
+      {
+        "family": "Surana",
+        "given": "Sanjay"
+      }
+    ],
+    "DOI": "10.1080/07391102.2020.1734092",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "pedregosa2011sklearn",
+    "type": "article-journal",
+    "title": "Scikit-learn: Machine Learning in Python",
+    "container-title": "JMLR 12:2825",
+    "issued": {
+      "date-parts": [
+        [
+          2011
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Pedregosa",
+        "given": "Fabian"
+      },
+      {
+        "family": "Varoquaux",
+        "given": "Gaël"
+      },
+      {
+        "family": "Gramfort",
+        "given": "Alexandre"
+      },
+      {
+        "family": "Michel",
+        "given": "Vincent"
+      },
+      {
+        "family": "Thirion",
+        "given": "Bertrand"
+      },
+      {
+        "family": "Grisel",
+        "given": "Olivier"
+      },
+      {
+        "family": "Blondel",
+        "given": "Mathieu"
+      },
+      {
+        "family": "Müller",
+        "given": "Andreas"
+      },
+      {
+        "family": "Nothman",
+        "given": "Joel"
+      },
+      {
+        "family": "Louppe",
+        "given": "Gilles"
+      },
+      {
+        "family": "Prettenhofer",
+        "given": "Peter"
+      },
+      {
+        "family": "Weiss",
+        "given": "Ron"
+      },
+      {
+        "family": "Dubourg",
+        "given": "Vincent"
+      },
+      {
+        "family": "Vanderplas",
+        "given": "Jake"
+      },
+      {
+        "family": "Passos",
+        "given": "Alexandre"
+      },
+      {
+        "family": "Cournapeau",
+        "given": "David"
+      },
+      {
+        "family": "Brucher",
+        "given": "Matthieu"
+      },
+      {
+        "family": "Perrot",
+        "given": "Matthieu"
+      },
+      {
+        "family": "Duchesnay",
+        "given": "Édouard"
+      }
+    ],
+    "DOI": "10.48550/arXiv.1201.0490",
+    "note": "resolvido em datacite"
+  },
+  {
+    "id": "pham_2022_mvina",
+    "type": "article-journal",
+    "title": "Improving ligand-ranking of AutoDock Vina by changing the empirical parameters",
+    "container-title": "J Comput Chem 43(3):160–9",
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Pham",
+        "given": "T. Ngoc Han"
+      },
+      {
+        "family": "Nguyen",
+        "given": "Trung Hai"
+      },
+      {
+        "family": "Tam",
+        "given": "Nguyen Minh"
+      },
+      {
+        "family": "Y. Vu",
+        "given": "Thien"
+      },
+      {
+        "family": "Pham",
+        "given": "Nhat Truong"
+      },
+      {
+        "family": "Huy",
+        "given": "Nguyen Truong"
+      },
+      {
+        "family": "Mai",
+        "given": "Binh Khanh"
+      },
+      {
+        "family": "Tung",
+        "given": "Nguyen Thanh"
+      },
+      {
+        "family": "Pham",
+        "given": "Minh Quan"
+      },
+      {
+        "family": "V. Vu",
+        "given": "Van"
+      },
+      {
+        "family": "Ngo",
+        "given": "Son Tung"
+      }
+    ],
+    "DOI": "10.1002/jcc.26779",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "prokhorenkova2018catboost",
+    "type": "article-journal",
+    "title": "CatBoost: unbiased boosting with categorical features",
+    "container-title": "NeurIPS 31",
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Prokhorenkova",
+        "given": "Liudmila"
+      },
+      {
+        "family": "Gusev",
+        "given": "Gleb"
+      },
+      {
+        "family": "Vorobev",
+        "given": "Aleksandr"
+      },
+      {
+        "family": "Dorogush",
+        "given": "Anna Veronika"
+      },
+      {
+        "family": "Gulin",
+        "given": "Andrey"
+      }
+    ],
+    "DOI": "10.48550/arXiv.1706.09516",
+    "note": "resolvido em datacite"
+  },
+  {
+    "id": "ramalingam2020",
+    "type": "article-journal",
+    "title": "Overall survival with osimertinib in untreated, EGFR-mutated advanced NSCLC",
+    "container-title": "N Engl J Med 382:41–50",
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Ramalingam",
+        "given": "Suresh S."
+      },
+      {
+        "family": "Vansteenkiste",
+        "given": "Johan"
+      },
+      {
+        "family": "Planchard",
+        "given": "David"
+      },
+      {
+        "family": "Cho",
+        "given": "Byoung Chul"
+      },
+      {
+        "family": "Gray",
+        "given": "Jhanelle E."
+      },
+      {
+        "family": "Ohe",
+        "given": "Yuichiro"
+      },
+      {
+        "family": "Zhou",
+        "given": "Caicun"
+      },
+      {
+        "family": "Reungwetwattana",
+        "given": "Thanyanan"
+      },
+      {
+        "family": "Cheng",
+        "given": "Ying"
+      },
+      {
+        "family": "Chewaskulyong",
+        "given": "Busyamas"
+      },
+      {
+        "family": "Shah",
+        "given": "Riyaz"
+      },
+      {
+        "family": "Cobo",
+        "given": "Manuel"
+      },
+      {
+        "family": "Lee",
+        "given": "Ki Hyeong"
+      },
+      {
+        "family": "Cheema",
+        "given": "Parneet"
+      },
+      {
+        "family": "Tiseo",
+        "given": "Marcello"
+      },
+      {
+        "family": "John",
+        "given": "Thomas"
+      },
+      {
+        "family": "Lin",
+        "given": "Meng-Chih"
+      },
+      {
+        "family": "Imamura",
+        "given": "Fumio"
+      },
+      {
+        "family": "Kurata",
+        "given": "Takayasu"
+      },
+      {
+        "family": "Todd",
+        "given": "Alexander"
+      },
+      {
+        "family": "Hodge",
+        "given": "Rachel"
+      },
+      {
+        "family": "Saggese",
+        "given": "Matilde"
+      },
+      {
+        "family": "Rukazenkov",
+        "given": "Yuri"
+      },
+      {
+        "family": "Soria",
+        "given": "Jean-Charles"
+      }
+    ],
+    "DOI": "10.1056/NEJMoa1913662",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "ricci_lopez_2021_ensemble_ml",
+    "type": "article-journal",
+    "title": "Improving Structure-Based Virtual Screening with Ensemble Docking and Machine Learning",
+    "container-title": "J Chem Inf Model 61(11):5362–76",
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Ricci-Lopez",
+        "given": "Joel"
+      },
+      {
+        "family": "Aguila",
+        "given": "Sergio A."
+      },
+      {
+        "family": "Gilson",
+        "given": "Michael K."
+      },
+      {
+        "family": "Brizuela",
+        "given": "Carlos A."
+      }
+    ],
+    "DOI": "10.1021/acs.jcim.1c00511",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "riniker2015etkdg",
+    "type": "article-journal",
+    "title": "Better Informed Distance Geometry",
+    "container-title": "J Chem Inf Model",
+    "issued": {
+      "date-parts": [
+        [
+          2015
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Riniker",
+        "given": "Sereina"
+      },
+      {
+        "family": "Landrum",
+        "given": "Gregory A."
+      }
+    ],
+    "DOI": "10.1021/acs.jcim.5b00654",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "robinson2020validating",
+    "type": "article-journal",
+    "title": "Validating the validation: reanalyzing a large-scale comparison of deep learning and machine learning models for bioactivity prediction",
+    "container-title": "Journal of Computer-Aided Molecular Design",
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Robinson",
+        "given": "Matthew C."
+      },
+      {
+        "family": "Glen",
+        "given": "Robert C."
+      },
+      {
+        "family": "Lee",
+        "given": "Alpha A."
+      }
+    ],
+    "DOI": "10.1007/s10822-019-00274-0",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "rogers2010ecfp",
+    "type": "article-journal",
+    "title": "Extended-Connectivity Fingerprints",
+    "container-title": "J Chem Inf Model",
+    "issued": {
+      "date-parts": [
+        [
+          2010
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Rogers",
+        "given": "David"
+      },
+      {
+        "family": "Hahn",
+        "given": "Mathew"
+      }
+    ],
+    "DOI": "10.1021/ci100050t",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "ropp2019dimorphite",
+    "type": "article-journal",
+    "title": "Dimorphite-DL: an open-source program for enumerating the ionization states…",
+    "container-title": "J Cheminform",
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Ropp",
+        "given": "Patrick J."
+      },
+      {
+        "family": "Kaminsky",
+        "given": "Jesse C."
+      },
+      {
+        "family": "Yablonski",
+        "given": "Sara"
+      },
+      {
+        "family": "Durrant",
+        "given": "Jacob D."
+      }
+    ],
+    "DOI": "10.1186/s13321-019-0336-9",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "roskoski2019",
+    "type": "article-journal",
+    "title": "Small molecule inhibitors targeting the EGFR/ErbB family of protein-tyrosine kinases in human cancers",
+    "container-title": "Pharmacol Res 139:395–411",
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Roskoski",
+        "given": "Robert"
+      }
+    ],
+    "DOI": "10.1016/j.phrs.2018.11.014",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "roskoski2021",
+    "type": "article-journal",
+    "title": "Hydrophobic and polar interactions of FDA-approved small molecule protein kinase inhibitors with their target enzymes",
+    "container-title": "Pharmacol Res 169:105660",
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Roskoski",
+        "given": "Robert"
+      }
+    ],
+    "DOI": "10.1016/j.phrs.2021.105660",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "ross2022large",
+    "type": "article-journal",
+    "title": "Large-scale chemical language representations capture molecular structure and properties",
+    "container-title": "Nature Machine Intelligence",
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Ross",
+        "given": "Jerret"
+      },
+      {
+        "family": "Belgodere",
+        "given": "Brian"
+      },
+      {
+        "family": "Chenthamarakshan",
+        "given": "Vijil"
+      },
+      {
+        "family": "Padhi",
+        "given": "Inkit"
+      },
+      {
+        "family": "Mroueh",
+        "given": "Youssef"
+      },
+      {
+        "family": "Das",
+        "given": "Payel"
+      }
+    ],
+    "DOI": "10.1038/s42256-022-00580-7",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "roy2015ad",
+    "type": "article-journal",
+    "title": "On a simple approach for determining applicability domain of QSAR models",
+    "container-title": "Chemom Intell Lab Syst",
+    "issued": {
+      "date-parts": [
+        [
+          2015
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Roy",
+        "given": "Kunal"
+      },
+      {
+        "family": "Kar",
+        "given": "Supratik"
+      },
+      {
+        "family": "Ambure",
+        "given": "Pravin"
+      }
+    ],
+    "DOI": "10.1016/j.chemolab.2015.04.013",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "sahigara2012ad",
+    "type": "article-journal",
+    "title": "Comparison of Different Approaches to Define the Applicability Domain of QSAR Models",
+    "container-title": "Molecules",
+    "issued": {
+      "date-parts": [
+        [
+          2012
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Sahigara",
+        "given": "Faizan"
+      },
+      {
+        "family": "Mansouri",
+        "given": "Kamel"
+      },
+      {
+        "family": "Ballabio",
+        "given": "Davide"
+      },
+      {
+        "family": "Mauri",
+        "given": "Andrea"
+      },
+      {
+        "family": "Consonni",
+        "given": "Viviana"
+      },
+      {
+        "family": "Todeschini",
+        "given": "Roberto"
+      }
+    ],
+    "DOI": "10.3390/molecules17054791",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "saito2015prcurve",
+    "type": "article-journal",
+    "title": "The Precision-Recall Plot Is More Informative than the ROC Plot… on Imbalanced Datasets",
+    "container-title": "PLOS ONE",
+    "issued": {
+      "date-parts": [
+        [
+          2015
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Saito",
+        "given": "Takaya"
+      },
+      {
+        "family": "Rehmsmeier",
+        "given": "Marc"
+      }
+    ],
+    "DOI": "10.1371/journal.pone.0118432",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "santosmartins2021gpu",
+    "type": "article-journal",
+    "title": "Accelerating AutoDock4 with GPUs and Gradient-Based Local Search",
+    "container-title": "J Chem Theory Comput",
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Santos-Martins",
+        "given": "Diogo"
+      },
+      {
+        "family": "Solis-Vasquez",
+        "given": "Leonardo"
+      },
+      {
+        "family": "Tillack",
+        "given": "Andreas F"
+      },
+      {
+        "family": "Sanner",
+        "given": "Michel F"
+      },
+      {
+        "family": "Koch",
+        "given": "Andreas"
+      },
+      {
+        "family": "Forli",
+        "given": "Stefano"
+      }
+    ],
+    "DOI": "10.1021/acs.jctc.0c01006",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "santosmartins2025meeko",
+    "type": "article-journal",
+    "title": "Meeko: Molecule Parametrization and Software Interoperability for Docking and Beyond",
+    "container-title": "J Chem Inf Model",
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Santos-Martins",
+        "given": "Diogo"
+      },
+      {
+        "family": "He",
+        "given": "Yiran"
+      },
+      {
+        "family": "Eberhardt",
+        "given": "Jerome"
+      },
+      {
+        "family": "Sharma",
+        "given": "Parnika"
+      },
+      {
+        "family": "Bruciaferri",
+        "given": "Niccolò"
+      },
+      {
+        "family": "Holcomb",
+        "given": "Matthew"
+      },
+      {
+        "family": "Llanos",
+        "given": "Manuel A."
+      },
+      {
+        "family": "Hansel-Harris",
+        "given": "Althea"
+      },
+      {
+        "family": "Barkdull",
+        "given": "Allison Pearl"
+      },
+      {
+        "family": "Tillack",
+        "given": "Andreas Frank"
+      },
+      {
+        "family": "Bianco",
+        "given": "Giulia"
+      },
+      {
+        "family": "Paulsen",
+        "given": "May-Linn"
+      },
+      {
+        "family": "Mato",
+        "given": "Joani"
+      },
+      {
+        "family": "Taneja",
+        "given": "Ishan"
+      },
+      {
+        "family": "Forli",
+        "given": "Stefano"
+      }
+    ],
+    "DOI": "10.1021/acs.jcim.5c02271",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "sasmal_2020_d3r_gc4",
+    "type": "article-journal",
+    "title": "D3R Grand Challenge 4: ligand similarity and MM-GBSA-based pose prediction and affinity ranking for BACE-1 inhibitors",
+    "container-title": "J Comput Aided Mol Des 34(2):163–77",
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Sasmal",
+        "given": "Sukanya"
+      },
+      {
+        "family": "El Khoury",
+        "given": "Léa"
+      },
+      {
+        "family": "Mobley",
+        "given": "David L."
+      }
+    ],
+    "DOI": "10.1007/s10822-019-00249-1",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "schreyer2012usrcat",
+    "type": "article-journal",
+    "title": "USRCAT: real-time ultrafast shape recognition with pharmacophoric constraints",
+    "container-title": "Journal of Cheminformatics",
+    "issued": {
+      "date-parts": [
+        [
+          2012
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Schreyer",
+        "given": "Adrian M"
+      },
+      {
+        "family": "Blundell",
+        "given": "Tom"
+      }
+    ],
+    "DOI": "10.1186/1758-2946-4-27",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "schutt2018schnet",
+    "type": "article-journal",
+    "title": "SchNet — A deep learning architecture for molecules and materials",
+    "container-title": "J Chem Phys",
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Schütt",
+        "given": "K. T."
+      },
+      {
+        "family": "Sauceda",
+        "given": "H. E."
+      },
+      {
+        "family": "Kindermans",
+        "given": "P.-J."
+      },
+      {
+        "family": "Tkatchenko",
+        "given": "A."
+      },
+      {
+        "family": "Müller",
+        "given": "K.-R."
+      }
+    ],
+    "DOI": "10.1063/1.5019779",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "sheridan2004similarity",
+    "type": "article-journal",
+    "title": "Similarity to Molecules in the Training Set Is a Good Discriminator for Prediction Accuracy in QSAR",
+    "container-title": "J Chem Inf Comput Sci",
+    "issued": {
+      "date-parts": [
+        [
+          2004
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Sheridan",
+        "given": "Robert P."
+      },
+      {
+        "family": "Feuston",
+        "given": "Bradley P."
+      },
+      {
+        "family": "Maiorov",
+        "given": "Vladimir N."
+      },
+      {
+        "family": "Kearsley",
+        "given": "Simon K."
+      }
+    ],
+    "DOI": "10.1021/ci049782w",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "sheridan2012three",
+    "type": "article-journal",
+    "title": "Three Useful Dimensions for Domain Applicability in QSAR Models Using Random Forest",
+    "container-title": "J Chem Inf Model",
+    "issued": {
+      "date-parts": [
+        [
+          2012
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Sheridan",
+        "given": "Robert P."
+      }
+    ],
+    "DOI": "10.1021/ci300004n",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "sheridan2013rf",
+    "type": "article-journal",
+    "title": "Using Random Forest To Model the Domain Applicability of Another Random Forest Model",
+    "container-title": "J Chem Inf Model",
+    "issued": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Sheridan",
+        "given": "Robert P."
+      }
+    ],
+    "DOI": "10.1021/ci400482e",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "sheridan2013time",
+    "type": "article-journal",
+    "title": "Time-Split Cross-Validation as a Method for Estimating the Goodness of Prospective Prediction",
+    "container-title": "Journal of Chemical Information and Modeling",
+    "issued": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Sheridan",
+        "given": "Robert P."
+      }
+    ],
+    "DOI": "10.1021/ci400084k",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "sieg2019need",
+    "type": "article-journal",
+    "title": "In Need of Bias Control: Evaluating Chemical Data for Machine Learning in Structure-Based Virtual Screening",
+    "container-title": "Journal of Chemical Information and Modeling",
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Sieg",
+        "given": "Jochen"
+      },
+      {
+        "family": "Flachsenberg",
+        "given": "Florian"
+      },
+      {
+        "family": "Rarey",
+        "given": "Matthias"
+      }
+    ],
+    "DOI": "10.1021/acs.jcim.8b00712",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "singh2015",
+    "type": "article-journal",
+    "title": "QSAR based model for discriminating EGFR inhibitors and non-inhibitors using Random forest",
+    "container-title": "Biol Direct 10:10",
+    "issued": {
+      "date-parts": [
+        [
+          2015
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Singh",
+        "given": "Harinder"
+      },
+      {
+        "family": "Singh",
+        "given": "Sandeep"
+      },
+      {
+        "family": "Singla",
+        "given": "Deepak"
+      },
+      {
+        "family": "Agarwal",
+        "given": "Subhash M"
+      },
+      {
+        "family": "Raghava",
+        "given": "Gajendra P S"
+      }
+    ],
+    "DOI": "10.1186/s13062-015-0046-9",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "snoek2012bayesopt",
+    "type": "article-journal",
+    "title": "Practical Bayesian Optimization of Machine Learning Algorithms",
+    "container-title": "NIPS 25",
+    "issued": {
+      "date-parts": [
+        [
+          2012
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Snoek",
+        "given": "Jasper"
+      },
+      {
+        "family": "Larochelle",
+        "given": "Hugo"
+      },
+      {
+        "family": "Adams",
+        "given": "Ryan P."
+      }
+    ],
+    "DOI": "10.48550/arXiv.1206.2944",
+    "note": "resolvido em datacite"
+  },
+  {
+    "id": "sogabe2013",
+    "type": "article-journal",
+    "title": "Structure-based approach for the discovery of pyrrolo[3,2-d]pyrimidine-based EGFR T790M/L858R mutant inhibitors",
+    "container-title": "ACS Med Chem Lett 4:201–205",
+    "issued": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Sogabe",
+        "given": "Satoshi"
+      },
+      {
+        "family": "Kawakita",
+        "given": "Youichi"
+      },
+      {
+        "family": "Igaki",
+        "given": "Shigeru"
+      },
+      {
+        "family": "Iwata",
+        "given": "Hidehisa"
+      },
+      {
+        "family": "Miki",
+        "given": "Hiroshi"
+      },
+      {
+        "family": "Cary",
+        "given": "Douglas R."
+      },
+      {
+        "family": "Takagi",
+        "given": "Terufumi"
+      },
+      {
+        "family": "Takagi",
+        "given": "Shinji"
+      },
+      {
+        "family": "Ohta",
+        "given": "Yoshikazu"
+      },
+      {
+        "family": "Ishikawa",
+        "given": "Tomoyasu"
+      }
+    ],
+    "DOI": "10.1021/ml300327z",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "soria2018",
+    "type": "article-journal",
+    "title": "Osimertinib in untreated EGFR-mutated advanced non-small-cell lung cancer",
+    "container-title": "N Engl J Med 378:113–125",
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Soria",
+        "given": "Jean-Charles"
+      },
+      {
+        "family": "Ohe",
+        "given": "Yuichiro"
+      },
+      {
+        "family": "Vansteenkiste",
+        "given": "Johan"
+      },
+      {
+        "family": "Reungwetwattana",
+        "given": "Thanyanan"
+      },
+      {
+        "family": "Chewaskulyong",
+        "given": "Busyamas"
+      },
+      {
+        "family": "Lee",
+        "given": "Ki Hyeong"
+      },
+      {
+        "family": "Dechaphunkul",
+        "given": "Arunee"
+      },
+      {
+        "family": "Imamura",
+        "given": "Fumio"
+      },
+      {
+        "family": "Nogami",
+        "given": "Naoyuki"
+      },
+      {
+        "family": "Kurata",
+        "given": "Takayasu"
+      },
+      {
+        "family": "Okamoto",
+        "given": "Isamu"
+      },
+      {
+        "family": "Zhou",
+        "given": "Caicun"
+      },
+      {
+        "family": "Cho",
+        "given": "Byoung Chul"
+      },
+      {
+        "family": "Cheng",
+        "given": "Ying"
+      },
+      {
+        "family": "Cho",
+        "given": "Eun Kyung"
+      },
+      {
+        "family": "Voon",
+        "given": "Pei Jye"
+      },
+      {
+        "family": "Planchard",
+        "given": "David"
+      },
+      {
+        "family": "Su",
+        "given": "Wu-Chou"
+      },
+      {
+        "family": "Gray",
+        "given": "Jhanelle E."
+      },
+      {
+        "family": "Lee",
+        "given": "Siow-Ming"
+      },
+      {
+        "family": "Hodge",
+        "given": "Rachel"
+      },
+      {
+        "family": "Marotti",
+        "given": "Marcelo"
+      },
+      {
+        "family": "Rukazenkov",
+        "given": "Yuri"
+      },
+      {
+        "family": "Ramalingam",
+        "given": "Suresh S."
+      }
+    ],
+    "DOI": "10.1056/NEJMoa1713137",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "stamos2002",
+    "type": "article-journal",
+    "title": "Structure of the epidermal growth factor receptor kinase domain alone and in complex with a 4-anilinoquinazoline inhibitor",
+    "container-title": "J Biol Chem 277:46265–46272",
+    "issued": {
+      "date-parts": [
+        [
+          2002
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Stamos",
+        "given": "Jennifer"
+      },
+      {
+        "family": "Sliwkowski",
+        "given": "Mark X."
+      },
+      {
+        "family": "Eigenbrot",
+        "given": "Charles"
+      }
+    ],
+    "DOI": "10.1074/jbc.M207135200",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "su_2019_casf2016",
+    "type": "article-journal",
+    "title": "Comparative Assessment of Scoring Functions: The CASF-2016 Update",
+    "container-title": "J Chem Inf Model 59(2):895–913",
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Su",
+        "given": "Minyi"
+      },
+      {
+        "family": "Yang",
+        "given": "Qifan"
+      },
+      {
+        "family": "Du",
+        "given": "Yu"
+      },
+      {
+        "family": "Feng",
+        "given": "Guoqin"
+      },
+      {
+        "family": "Liu",
+        "given": "Zhihai"
+      },
+      {
+        "family": "Li",
+        "given": "Yan"
+      },
+      {
+        "family": "Wang",
+        "given": "Renxiao"
+      }
+    ],
+    "DOI": "10.1021/acs.jcim.8b00545",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "sultan2024transformers",
+    "type": "article-journal",
+    "title": "Transformers for Molecular Property Prediction: Lessons Learned from the Past Five Years",
+    "container-title": "Journal of Chemical Information and Modeling",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Sultan",
+        "given": "Afnan"
+      },
+      {
+        "family": "Sieg",
+        "given": "Jochen"
+      },
+      {
+        "family": "Mathea",
+        "given": "Miriam"
+      },
+      {
+        "family": "Volkamer",
+        "given": "Andrea"
+      }
+    ],
+    "DOI": "10.1021/acs.jcim.4c00747",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "swanson2024admetai",
+    "type": "article-journal",
+    "title": "ADMET-AI: a machine learning ADMET platform for evaluation of large-scale chemical libraries",
+    "container-title": "Bioinformatics",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Swanson",
+        "given": "Kyle"
+      },
+      {
+        "family": "Walther",
+        "given": "Parker"
+      },
+      {
+        "family": "Leitz",
+        "given": "Jeremy"
+      },
+      {
+        "family": "Mukherjee",
+        "given": "Souhrid"
+      },
+      {
+        "family": "Wu",
+        "given": "Joseph C"
+      },
+      {
+        "family": "Shivnaraine",
+        "given": "Rabindra V"
+      },
+      {
+        "family": "Zou",
+        "given": "James"
+      }
+    ],
+    "DOI": "10.1093/bioinformatics/btae416",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "terpilowski2019posthocs",
+    "type": "article-journal",
+    "title": "scikit-posthocs: Pairwise multiple comparison tests in Python",
+    "container-title": "J Open Source Softw",
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Terpilowski",
+        "given": "Maksim"
+      }
+    ],
+    "DOI": "10.21105/joss.01169",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "thress2015",
+    "type": "article-journal",
+    "title": "Acquired EGFR C797S mutation mediates resistance to AZD9291 in NSCLC harboring EGFR T790M",
+    "container-title": "Nat Med 21:560–562",
+    "issued": {
+      "date-parts": [
+        [
+          2015
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Thress",
+        "given": "Kenneth S"
+      },
+      {
+        "family": "Paweletz",
+        "given": "Cloud P"
+      },
+      {
+        "family": "Felip",
+        "given": "Enriqueta"
+      },
+      {
+        "family": "Cho",
+        "given": "Byoung Chul"
+      },
+      {
+        "family": "Stetson",
+        "given": "Daniel"
+      },
+      {
+        "family": "Dougherty",
+        "given": "Brian"
+      },
+      {
+        "family": "Lai",
+        "given": "Zhongwu"
+      },
+      {
+        "family": "Markovets",
+        "given": "Aleksandra"
+      },
+      {
+        "family": "Vivancos",
+        "given": "Ana"
+      },
+      {
+        "family": "Kuang",
+        "given": "Yanan"
+      },
+      {
+        "family": "Ercan",
+        "given": "Dalia"
+      },
+      {
+        "family": "Matthews",
+        "given": "Sarah E"
+      },
+      {
+        "family": "Cantarini",
+        "given": "Mireille"
+      },
+      {
+        "family": "Barrett",
+        "given": "J Carl"
+      },
+      {
+        "family": "Jänne",
+        "given": "Pasi A"
+      },
+      {
+        "family": "Oxnard",
+        "given": "Geoffrey R"
+      }
+    ],
+    "DOI": "10.1038/nm.3854",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "tiikkainen2013errors",
+    "type": "article-journal",
+    "title": "Estimating Error Rates in Bioactivity Databases",
+    "container-title": "J Chem Inf Model",
+    "issued": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Tiikkainen",
+        "given": "Pekka"
+      },
+      {
+        "family": "Bellis",
+        "given": "Louisa"
+      },
+      {
+        "family": "Light",
+        "given": "Yvonne"
+      },
+      {
+        "family": "Franke",
+        "given": "Lutz"
+      }
+    ],
+    "DOI": "10.1021/ci400099q",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "torabi2025",
+    "type": "article-journal",
+    "title": "The role of descriptors extracted from ligand-target interaction to improve conventional QSAR model performance in the realm of angiogenesis receptor modulation to fight cancer",
+    "container-title": "Future Med Chem 17:1815–1826",
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Torabi",
+        "given": "Mohammadreza"
+      },
+      {
+        "family": "Sardari",
+        "given": "Soroush"
+      },
+      {
+        "family": "Pérez-Sánchez",
+        "given": "Horacio"
+      },
+      {
+        "family": "Ghasemi",
+        "given": "Fahimeh"
+      }
+    ],
+    "DOI": "10.1080/17568919.2025.2545166",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "tosco2014rdkitmmff",
+    "type": "article-journal",
+    "title": "Bringing the MMFF force field to the RDKit: implementation and validation",
+    "container-title": "J Cheminform",
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Tosco",
+        "given": "Paolo"
+      },
+      {
+        "family": "Stiefl",
+        "given": "Nikolaus"
+      },
+      {
+        "family": "Landrum",
+        "given": "Gregory"
+      }
+    ],
+    "DOI": "10.1186/s13321-014-0037-3",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "tran_nguyen_2020_litpcba",
+    "type": "article-journal",
+    "title": "LIT-PCBA: An Unbiased Data Set for Machine Learning and Virtual Screening",
+    "container-title": "J Chem Inf Model 60(9):4263–73",
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Tran-Nguyen",
+        "given": "Viet-Khoa"
+      },
+      {
+        "family": "Jacquemard",
+        "given": "Célien"
+      },
+      {
+        "family": "Rognan",
+        "given": "Didier"
+      }
+    ],
+    "DOI": "10.1021/acs.jcim.0c00155",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "tropsha2003earnest",
+    "type": "article-journal",
+    "title": "The Importance of Being Earnest: Validation is the Absolute Essential…",
+    "container-title": "QSAR Comb Sci",
+    "issued": {
+      "date-parts": [
+        [
+          2003
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Tropsha",
+        "given": "Alexander"
+      },
+      {
+        "family": "Gramatica",
+        "given": "Paola"
+      },
+      {
+        "family": "Gombar",
+        "given": "Vijay K."
+      }
+    ],
+    "DOI": "10.1002/qsar.200390007",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "tropsha2010best",
+    "type": "article-journal",
+    "title": "Best Practices for QSAR Model Development, Validation, and Exploitation",
+    "container-title": "Mol Inform",
+    "issued": {
+      "date-parts": [
+        [
+          2010
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Tropsha",
+        "given": "Alexander"
+      }
+    ],
+    "DOI": "10.1002/minf.201000061",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "trott_2010_vina",
+    "type": "article-journal",
+    "title": "AutoDock Vina: improving the speed and accuracy of docking with a new scoring function, efficient optimization, and multithreading",
+    "container-title": "J Comput Chem 31(2):455–61",
+    "issued": {
+      "date-parts": [
+        [
+          2010
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Trott",
+        "given": "Oleg"
+      },
+      {
+        "family": "Olson",
+        "given": "Arthur J."
+      }
+    ],
+    "DOI": "10.1002/jcc.21334",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "truchon_2007_bedroc",
+    "type": "article-journal",
+    "title": "Evaluating virtual screening methods: good and bad metrics for the \"early recognition\" problem",
+    "container-title": "J Chem Inf Model 47(2):488–508",
+    "issued": {
+      "date-parts": [
+        [
+          2007
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Truchon",
+        "given": "Jean-François"
+      },
+      {
+        "family": "Bayly",
+        "given": "Christopher I."
+      }
+    ],
+    "DOI": "10.1021/ci600426e",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "vabalas2019validation",
+    "type": "article-journal",
+    "title": "Machine learning algorithm validation with a limited sample size",
+    "container-title": "PLOS ONE",
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Vabalas",
+        "given": "Andrius"
+      },
+      {
+        "family": "Gowen",
+        "given": "Emma"
+      },
+      {
+        "family": "Poliakoff",
+        "given": "Ellen"
+      },
+      {
+        "family": "Casson",
+        "given": "Alexander J."
+      }
+    ],
+    "DOI": "10.1371/journal.pone.0224365",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "vantilborg2022exposing",
+    "type": "article-journal",
+    "title": "Exposing the Limitations of Molecular Machine Learning with Activity Cliffs",
+    "container-title": "Journal of Chemical Information and Modeling",
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "van Tilborg",
+        "given": "Derek"
+      },
+      {
+        "family": "Alenicheva",
+        "given": "Alisa"
+      },
+      {
+        "family": "Grisoni",
+        "given": "Francesca"
+      }
+    ],
+    "DOI": "10.1021/acs.jcim.2c01073",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "varma2006nested",
+    "type": "article-journal",
+    "title": "Bias in error estimation when using cross-validation for model selection",
+    "container-title": "BMC Bioinformatics",
+    "issued": {
+      "date-parts": [
+        [
+          2006
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Varma",
+        "given": "Sudhir"
+      },
+      {
+        "family": "Simon",
+        "given": "Richard"
+      }
+    ],
+    "DOI": "10.1186/1471-2105-7-91",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "veber2002oral",
+    "type": "article-journal",
+    "title": "Molecular Properties That Influence the Oral Bioavailability of Drug Candidates",
+    "container-title": "J Med Chem 45:2615–2623",
+    "issued": {
+      "date-parts": [
+        [
+          2002
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Veber",
+        "given": "Daniel F."
+      },
+      {
+        "family": "Johnson",
+        "given": "Stephen R."
+      },
+      {
+        "family": "Cheng",
+        "given": "Hung-Yuan"
+      },
+      {
+        "family": "Smith",
+        "given": "Brian R."
+      },
+      {
+        "family": "Ward",
+        "given": "Keith W."
+      },
+      {
+        "family": "Kopple",
+        "given": "Kenneth D."
+      }
+    ],
+    "DOI": "10.1021/jm020017n",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "virtanen2020scipy",
+    "type": "article-journal",
+    "title": "SciPy 1.0: fundamental algorithms for scientific computing in Python",
+    "container-title": "Nat Methods",
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Virtanen",
+        "given": "Pauli"
+      },
+      {
+        "family": "Gommers",
+        "given": "Ralf"
+      },
+      {
+        "family": "Oliphant",
+        "given": "Travis E."
+      },
+      {
+        "family": "Haberland",
+        "given": "Matt"
+      },
+      {
+        "family": "Reddy",
+        "given": "Tyler"
+      },
+      {
+        "family": "Cournapeau",
+        "given": "David"
+      },
+      {
+        "family": "Burovski",
+        "given": "Evgeni"
+      },
+      {
+        "family": "Peterson",
+        "given": "Pearu"
+      },
+      {
+        "family": "Weckesser",
+        "given": "Warren"
+      },
+      {
+        "family": "Bright",
+        "given": "Jonathan"
+      },
+      {
+        "family": "van der Walt",
+        "given": "Stéfan J."
+      },
+      {
+        "family": "Brett",
+        "given": "Matthew"
+      },
+      {
+        "family": "Wilson",
+        "given": "Joshua"
+      },
+      {
+        "family": "Millman",
+        "given": "K. Jarrod"
+      },
+      {
+        "family": "Mayorov",
+        "given": "Nikolay"
+      },
+      {
+        "family": "Nelson",
+        "given": "Andrew R. J."
+      },
+      {
+        "family": "Jones",
+        "given": "Eric"
+      },
+      {
+        "family": "Kern",
+        "given": "Robert"
+      },
+      {
+        "family": "Larson",
+        "given": "Eric"
+      },
+      {
+        "family": "Carey",
+        "given": "C J"
+      },
+      {
+        "family": "Polat",
+        "given": "İlhan"
+      },
+      {
+        "family": "Feng",
+        "given": "Yu"
+      },
+      {
+        "family": "Moore",
+        "given": "Eric W."
+      },
+      {
+        "family": "VanderPlas",
+        "given": "Jake"
+      },
+      {
+        "family": "Laxalde",
+        "given": "Denis"
+      },
+      {
+        "family": "Perktold",
+        "given": "Josef"
+      },
+      {
+        "family": "Cimrman",
+        "given": "Robert"
+      },
+      {
+        "family": "Henriksen",
+        "given": "Ian"
+      },
+      {
+        "family": "Quintero",
+        "given": "E. A."
+      },
+      {
+        "family": "Harris",
+        "given": "Charles R."
+      },
+      {
+        "family": "Archibald",
+        "given": "Anne M."
+      },
+      {
+        "family": "Ribeiro",
+        "given": "Antônio H."
+      },
+      {
+        "family": "Pedregosa",
+        "given": "Fabian"
+      },
+      {
+        "family": "van Mulbregt",
+        "given": "Paul"
+      },
+      {
+        "family": "Vijaykumar",
+        "given": "Aditya"
+      },
+      {
+        "family": "Bardelli",
+        "given": "Alessandro Pietro"
+      },
+      {
+        "family": "Rothberg",
+        "given": "Alex"
+      },
+      {
+        "family": "Hilboll",
+        "given": "Andreas"
+      },
+      {
+        "family": "Kloeckner",
+        "given": "Andreas"
+      },
+      {
+        "family": "Scopatz",
+        "given": "Anthony"
+      },
+      {
+        "family": "Lee",
+        "given": "Antony"
+      },
+      {
+        "family": "Rokem",
+        "given": "Ariel"
+      },
+      {
+        "family": "Woods",
+        "given": "C. Nathan"
+      },
+      {
+        "family": "Fulton",
+        "given": "Chad"
+      },
+      {
+        "family": "Masson",
+        "given": "Charles"
+      },
+      {
+        "family": "Häggström",
+        "given": "Christian"
+      },
+      {
+        "family": "Fitzgerald",
+        "given": "Clark"
+      },
+      {
+        "family": "Nicholson",
+        "given": "David A."
+      },
+      {
+        "family": "Hagen",
+        "given": "David R."
+      },
+      {
+        "family": "Pasechnik",
+        "given": "Dmitrii V."
+      },
+      {
+        "family": "Olivetti",
+        "given": "Emanuele"
+      },
+      {
+        "family": "Martin",
+        "given": "Eric"
+      },
+      {
+        "family": "Wieser",
+        "given": "Eric"
+      },
+      {
+        "family": "Silva",
+        "given": "Fabrice"
+      },
+      {
+        "family": "Lenders",
+        "given": "Felix"
+      },
+      {
+        "family": "Wilhelm",
+        "given": "Florian"
+      },
+      {
+        "family": "Young",
+        "given": "G."
+      },
+      {
+        "family": "Price",
+        "given": "Gavin A."
+      },
+      {
+        "family": "Ingold",
+        "given": "Gert-Ludwig"
+      },
+      {
+        "family": "Allen",
+        "given": "Gregory E."
+      },
+      {
+        "family": "Lee",
+        "given": "Gregory R."
+      },
+      {
+        "family": "Audren",
+        "given": "Hervé"
+      },
+      {
+        "family": "Probst",
+        "given": "Irvin"
+      },
+      {
+        "family": "Dietrich",
+        "given": "Jörg P."
+      },
+      {
+        "family": "Silterra",
+        "given": "Jacob"
+      },
+      {
+        "family": "Webber",
+        "given": "James T"
+      },
+      {
+        "family": "Slavič",
+        "given": "Janko"
+      },
+      {
+        "family": "Nothman",
+        "given": "Joel"
+      },
+      {
+        "family": "Buchner",
+        "given": "Johannes"
+      },
+      {
+        "family": "Kulick",
+        "given": "Johannes"
+      },
+      {
+        "family": "Schönberger",
+        "given": "Johannes L."
+      },
+      {
+        "family": "de Miranda Cardoso",
+        "given": "José Vinícius"
+      },
+      {
+        "family": "Reimer",
+        "given": "Joscha"
+      },
+      {
+        "family": "Harrington",
+        "given": "Joseph"
+      },
+      {
+        "family": "Rodríguez",
+        "given": "Juan Luis Cano"
+      },
+      {
+        "family": "Nunez-Iglesias",
+        "given": "Juan"
+      },
+      {
+        "family": "Kuczynski",
+        "given": "Justin"
+      },
+      {
+        "family": "Tritz",
+        "given": "Kevin"
+      },
+      {
+        "family": "Thoma",
+        "given": "Martin"
+      },
+      {
+        "family": "Newville",
+        "given": "Matthew"
+      },
+      {
+        "family": "Kümmerer",
+        "given": "Matthias"
+      },
+      {
+        "family": "Bolingbroke",
+        "given": "Maximilian"
+      },
+      {
+        "family": "Tartre",
+        "given": "Michael"
+      },
+      {
+        "family": "Pak",
+        "given": "Mikhail"
+      },
+      {
+        "family": "Smith",
+        "given": "Nathaniel J."
+      },
+      {
+        "family": "Nowaczyk",
+        "given": "Nikolai"
+      },
+      {
+        "family": "Shebanov",
+        "given": "Nikolay"
+      },
+      {
+        "family": "Pavlyk",
+        "given": "Oleksandr"
+      },
+      {
+        "family": "Brodtkorb",
+        "given": "Per A."
+      },
+      {
+        "family": "Lee",
+        "given": "Perry"
+      },
+      {
+        "family": "McGibbon",
+        "given": "Robert T."
+      },
+      {
+        "family": "Feldbauer",
+        "given": "Roman"
+      },
+      {
+        "family": "Lewis",
+        "given": "Sam"
+      },
+      {
+        "family": "Tygier",
+        "given": "Sam"
+      },
+      {
+        "family": "Sievert",
+        "given": "Scott"
+      },
+      {
+        "family": "Vigna",
+        "given": "Sebastiano"
+      },
+      {
+        "family": "Peterson",
+        "given": "Stefan"
+      },
+      {
+        "family": "More",
+        "given": "Surhud"
+      },
+      {
+        "family": "Pudlik",
+        "given": "Tadeusz"
+      },
+      {
+        "family": "Oshima",
+        "given": "Takuya"
+      },
+      {
+        "family": "Pingel",
+        "given": "Thomas J."
+      },
+      {
+        "family": "Robitaille",
+        "given": "Thomas P."
+      },
+      {
+        "family": "Spura",
+        "given": "Thomas"
+      },
+      {
+        "family": "Jones",
+        "given": "Thouis R."
+      },
+      {
+        "family": "Cera",
+        "given": "Tim"
+      },
+      {
+        "family": "Leslie",
+        "given": "Tim"
+      },
+      {
+        "family": "Zito",
+        "given": "Tiziano"
+      },
+      {
+        "family": "Krauss",
+        "given": "Tom"
+      },
+      {
+        "family": "Upadhyay",
+        "given": "Utkarsh"
+      },
+      {
+        "family": "Halchenko",
+        "given": "Yaroslav O."
+      },
+      {
+        "family": "Vázquez-Baeza",
+        "given": "Yoshiki"
+      }
+    ],
+    "DOI": "10.1038/s41592-019-0686-2",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "vogel_2011_dekois",
+    "type": "article-journal",
+    "title": "DEKOIS: demanding evaluation kits for objective in silico screening",
+    "container-title": "J Chem Inf Model 51(10):2650–65",
+    "issued": {
+      "date-parts": [
+        [
+          2011
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Vogel",
+        "given": "Simon M."
+      },
+      {
+        "family": "Bauer",
+        "given": "Matthias R."
+      },
+      {
+        "family": "Boeckler",
+        "given": "Frank M."
+      }
+    ],
+    "DOI": "10.1021/ci2001549",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "wainer2021overzealous",
+    "type": "article-journal",
+    "title": "Nested cross-validation when selecting classifiers is overzealous for most practical applications",
+    "container-title": "Expert Syst Appl",
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Wainer",
+        "given": "Jacques"
+      },
+      {
+        "family": "Cawley",
+        "given": "Gavin"
+      }
+    ],
+    "DOI": "10.1016/j.eswa.2021.115222",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "wallach_2018_ave",
+    "type": "article-journal",
+    "title": "Most Ligand-Based Classification Benchmarks Reward Memorization Rather than Generalization",
+    "container-title": "J Chem Inf Model 58(5):916–32",
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Wallach",
+        "given": "Izhar"
+      },
+      {
+        "family": "Heifets",
+        "given": "Abraham"
+      }
+    ],
+    "DOI": "10.1021/acs.jcim.7b00403",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "wang2016",
+    "type": "article-journal",
+    "title": "Mechanisms of resistance to third-generation EGFR tyrosine kinase inhibitors",
+    "container-title": "Front Med 10:383–388",
+    "issued": {
+      "date-parts": [
+        [
+          2016
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Wang",
+        "given": "Shuhang"
+      },
+      {
+        "family": "Song",
+        "given": "Yongping"
+      },
+      {
+        "family": "Yan",
+        "given": "Feifei"
+      },
+      {
+        "family": "Liu",
+        "given": "Delong"
+      }
+    ],
+    "DOI": "10.1007/s11684-016-0488-1",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "wang2016dockingpower",
+    "type": "article-journal",
+    "title": "Comprehensive evaluation of ten docking programs on a diverse set of protein-ligand complexes: the prediction accuracy of sampling power and scoring power",
+    "container-title": "Phys Chem Chem Phys 18:12964–12975",
+    "issued": {
+      "date-parts": [
+        [
+          2016
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Wang",
+        "given": "Zhe"
+      },
+      {
+        "family": "Sun",
+        "given": "Huiyong"
+      },
+      {
+        "family": "Yao",
+        "given": "Xiaojun"
+      },
+      {
+        "family": "Li",
+        "given": "Dan"
+      },
+      {
+        "family": "Xu",
+        "given": "Lei"
+      },
+      {
+        "family": "Li",
+        "given": "Youyong"
+      },
+      {
+        "family": "Tian",
+        "given": "Sheng"
+      },
+      {
+        "family": "Hou",
+        "given": "Tingjun"
+      }
+    ],
+    "DOI": "10.1039/c6cp01555g",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "wang2020etkdgv3",
+    "type": "article-journal",
+    "title": "Improving Conformer Generation for Small Rings and Macrocycles…",
+    "container-title": "J Chem Inf Model",
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Wang",
+        "given": "Shuzhe"
+      },
+      {
+        "family": "Witek",
+        "given": "Jagna"
+      },
+      {
+        "family": "Landrum",
+        "given": "Gregory A."
+      },
+      {
+        "family": "Riniker",
+        "given": "Sereina"
+      }
+    ],
+    "DOI": "10.1021/acs.jcim.0c00025",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "warren2006critical",
+    "type": "article-journal",
+    "title": "A Critical Assessment of Docking Programs and Scoring Functions",
+    "container-title": "J Med Chem 49:5912–5931",
+    "issued": {
+      "date-parts": [
+        [
+          2006
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Warren",
+        "given": "Gregory L."
+      },
+      {
+        "family": "Andrews",
+        "given": "C. Webster"
+      },
+      {
+        "family": "Capelli",
+        "given": "Anna-Maria"
+      },
+      {
+        "family": "Clarke",
+        "given": "Brian"
+      },
+      {
+        "family": "LaLonde",
+        "given": "Judith"
+      },
+      {
+        "family": "Lambert",
+        "given": "Millard H."
+      },
+      {
+        "family": "Lindvall",
+        "given": "Mika"
+      },
+      {
+        "family": "Nevins",
+        "given": "Neysa"
+      },
+      {
+        "family": "Semus",
+        "given": "Simon F."
+      },
+      {
+        "family": "Senger",
+        "given": "Stefan"
+      },
+      {
+        "family": "Tedesco",
+        "given": "Giovanna"
+      },
+      {
+        "family": "Wall",
+        "given": "Ian D."
+      },
+      {
+        "family": "Woolven",
+        "given": "James M."
+      },
+      {
+        "family": "Peishoff",
+        "given": "Catherine E."
+      },
+      {
+        "family": "Head",
+        "given": "Martha S."
+      }
+    ],
+    "DOI": "10.1021/jm050362n",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "weaver2008ad",
+    "type": "article-journal",
+    "title": "The importance of the domain of applicability in QSAR modeling",
+    "container-title": "J Mol Graph Model",
+    "issued": {
+      "date-parts": [
+        [
+          2008
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Weaver",
+        "given": "Shane"
+      },
+      {
+        "family": "Gleeson",
+        "given": "M. Paul"
+      }
+    ],
+    "DOI": "10.1016/j.jmgm.2008.01.002",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "wilcoxon1945individual",
+    "type": "article-journal",
+    "title": "Individual Comparisons by Ranking Methods",
+    "container-title": "Biometrics Bull 1:80–83",
+    "issued": {
+      "date-parts": [
+        [
+          1945
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Wilcoxon",
+        "given": "Frank"
+      }
+    ],
+    "DOI": "10.2307/3001968",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "wood2004",
+    "type": "article-journal",
+    "title": "A unique structure for epidermal growth factor receptor bound to GW572016 (lapatinib)",
+    "container-title": "Cancer Res 64:6652–6659",
+    "issued": {
+      "date-parts": [
+        [
+          2004
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Wood",
+        "given": "Edgar R."
+      },
+      {
+        "family": "Truesdale",
+        "given": "Anne T."
+      },
+      {
+        "family": "McDonald",
+        "given": "Octerloney B."
+      },
+      {
+        "family": "Yuan",
+        "given": "Derek"
+      },
+      {
+        "family": "Hassell",
+        "given": "Anne"
+      },
+      {
+        "family": "Dickerson",
+        "given": "Scott H."
+      },
+      {
+        "family": "Ellis",
+        "given": "Byron"
+      },
+      {
+        "family": "Pennisi",
+        "given": "Christopher"
+      },
+      {
+        "family": "Horne",
+        "given": "Earnest"
+      },
+      {
+        "family": "Lackey",
+        "given": "Karen"
+      },
+      {
+        "family": "Alligood",
+        "given": "Krystal J."
+      },
+      {
+        "family": "Rusnak",
+        "given": "David W."
+      },
+      {
+        "family": "Gilmer",
+        "given": "Tona M."
+      },
+      {
+        "family": "Shewchuk",
+        "given": "Lisa"
+      }
+    ],
+    "DOI": "10.1158/0008-5472.CAN-04-1168",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "wu2017",
+    "type": "article-journal",
+    "title": "Dacomitinib versus gefitinib as first-line treatment for patients with EGFR-mutation-positive NSCLC (ARCHER 1050)",
+    "container-title": "Lancet Oncol 18:1454–1466",
+    "issued": {
+      "date-parts": [
+        [
+          2017
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Wu",
+        "given": "Yi-Long"
+      },
+      {
+        "family": "Cheng",
+        "given": "Ying"
+      },
+      {
+        "family": "Zhou",
+        "given": "Xiangdong"
+      },
+      {
+        "family": "Lee",
+        "given": "Ki Hyeong"
+      },
+      {
+        "family": "Nakagawa",
+        "given": "Kazuhiko"
+      },
+      {
+        "family": "Niho",
+        "given": "Seiji"
+      },
+      {
+        "family": "Tsuji",
+        "given": "Fumito"
+      },
+      {
+        "family": "Linke",
+        "given": "Rolf"
+      },
+      {
+        "family": "Rosell",
+        "given": "Rafael"
+      },
+      {
+        "family": "Corral",
+        "given": "Jesus"
+      },
+      {
+        "family": "Migliorino",
+        "given": "Maria Rita"
+      },
+      {
+        "family": "Pluzanski",
+        "given": "Adam"
+      },
+      {
+        "family": "Sbar",
+        "given": "Eric I"
+      },
+      {
+        "family": "Wang",
+        "given": "Tao"
+      },
+      {
+        "family": "White",
+        "given": "Jane Liang"
+      },
+      {
+        "family": "Nadanaciva",
+        "given": "Sashi"
+      },
+      {
+        "family": "Sandin",
+        "given": "Rickard"
+      },
+      {
+        "family": "Mok",
+        "given": "Tony S"
+      }
+    ],
+    "DOI": "10.1016/S1470-2045(17)30608-3",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "wu2018moleculenet",
+    "type": "article-journal",
+    "title": "MoleculeNet: a benchmark for molecular machine learning",
+    "container-title": "Chemical Science",
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Wu",
+        "given": "Zhenqin"
+      },
+      {
+        "family": "Ramsundar",
+        "given": "Bharath"
+      },
+      {
+        "family": "Feinberg",
+        "given": "Evan N."
+      },
+      {
+        "family": "Gomes",
+        "given": "Joseph"
+      },
+      {
+        "family": "Geniesse",
+        "given": "Caleb"
+      },
+      {
+        "family": "Pappu",
+        "given": "Aneesh S."
+      },
+      {
+        "family": "Leswing",
+        "given": "Karl"
+      },
+      {
+        "family": "Pande",
+        "given": "Vijay"
+      }
+    ],
+    "DOI": "10.1039/c7sc02664a",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "xiong2020attentivefp",
+    "type": "article-journal",
+    "title": "Pushing the Boundaries of Molecular Representation for Drug Discovery with the Graph Attention Mechanism",
+    "container-title": "J Med Chem",
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Xiong",
+        "given": "Zhaoping"
+      },
+      {
+        "family": "Wang",
+        "given": "Dingyan"
+      },
+      {
+        "family": "Liu",
+        "given": "Xiaohong"
+      },
+      {
+        "family": "Zhong",
+        "given": "Feisheng"
+      },
+      {
+        "family": "Wan",
+        "given": "Xiaozhe"
+      },
+      {
+        "family": "Li",
+        "given": "Xutong"
+      },
+      {
+        "family": "Li",
+        "given": "Zhaojun"
+      },
+      {
+        "family": "Luo",
+        "given": "Xiaomin"
+      },
+      {
+        "family": "Chen",
+        "given": "Kaixian"
+      },
+      {
+        "family": "Jiang",
+        "given": "Hualiang"
+      },
+      {
+        "family": "Zheng",
+        "given": "Mingyue"
+      }
+    ],
+    "DOI": "10.1021/acs.jmedchem.9b00959",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "xu2019gin",
+    "type": "article-journal",
+    "title": "How Powerful are Graph Neural Networks?",
+    "container-title": "ICLR",
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Xu",
+        "given": "Keyulu"
+      },
+      {
+        "family": "Hu",
+        "given": "Weihua"
+      },
+      {
+        "family": "Leskovec",
+        "given": "Jure"
+      },
+      {
+        "family": "Jegelka",
+        "given": "Stefanie"
+      }
+    ],
+    "DOI": "10.48550/arXiv.1810.00826",
+    "note": "resolvido em datacite"
+  },
+  {
+    "id": "yang2019dmpnn",
+    "type": "article-journal",
+    "title": "Analyzing Learned Molecular Representations for Property Prediction",
+    "container-title": "J Chem Inf Model",
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Yang",
+        "given": "Kevin"
+      },
+      {
+        "family": "Swanson",
+        "given": "Kyle"
+      },
+      {
+        "family": "Jin",
+        "given": "Wengong"
+      },
+      {
+        "family": "Coley",
+        "given": "Connor"
+      },
+      {
+        "family": "Eiden",
+        "given": "Philipp"
+      },
+      {
+        "family": "Gao",
+        "given": "Hua"
+      },
+      {
+        "family": "Guzman-Perez",
+        "given": "Angel"
+      },
+      {
+        "family": "Hopper",
+        "given": "Timothy"
+      },
+      {
+        "family": "Kelley",
+        "given": "Brian"
+      },
+      {
+        "family": "Mathea",
+        "given": "Miriam"
+      },
+      {
+        "family": "Palmer",
+        "given": "Andrew"
+      },
+      {
+        "family": "Settels",
+        "given": "Volker"
+      },
+      {
+        "family": "Jaakkola",
+        "given": "Tommi"
+      },
+      {
+        "family": "Jensen",
+        "given": "Klavs"
+      },
+      {
+        "family": "Barzilay",
+        "given": "Regina"
+      }
+    ],
+    "DOI": "10.1021/acs.jcim.9b00237",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "yau_2019_mmpbsa_gpcr",
+    "type": "article-journal",
+    "title": "Evaluating the performance of MM/PBSA for binding affinity prediction using class A GPCR crystal structures",
+    "container-title": "J Comput Aided Mol Des 33(5):487–96",
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Yau",
+        "given": "Mei Qian"
+      },
+      {
+        "family": "Emtage",
+        "given": "Abigail L."
+      },
+      {
+        "family": "Chan",
+        "given": "Nathaniel J. Y."
+      },
+      {
+        "family": "Doughty",
+        "given": "Stephen W."
+      },
+      {
+        "family": "Loo",
+        "given": "Jason S. E."
+      }
+    ],
+    "DOI": "10.1007/s10822-019-00201-3",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "yun2007",
+    "type": "article-journal",
+    "title": "Structures of lung cancer-derived EGFR mutants and inhibitor complexes",
+    "container-title": "Cancer Cell 11:217–227",
+    "issued": {
+      "date-parts": [
+        [
+          2007
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Yun",
+        "given": "Cai-Hong"
+      },
+      {
+        "family": "Boggon",
+        "given": "Titus J."
+      },
+      {
+        "family": "Li",
+        "given": "Yiqun"
+      },
+      {
+        "family": "Woo",
+        "given": "Michele S."
+      },
+      {
+        "family": "Greulich",
+        "given": "Heidi"
+      },
+      {
+        "family": "Meyerson",
+        "given": "Matthew"
+      },
+      {
+        "family": "Eck",
+        "given": "Michael J."
+      }
+    ],
+    "DOI": "10.1016/j.ccr.2006.12.017",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "yun2008",
+    "type": "article-journal",
+    "title": "The T790M mutation in EGFR kinase causes drug resistance by increasing the affinity for ATP",
+    "container-title": "Proc Natl Acad Sci USA 105:2070–2075",
+    "issued": {
+      "date-parts": [
+        [
+          2008
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Yun",
+        "given": "Cai-Hong"
+      },
+      {
+        "family": "Mengwasser",
+        "given": "Kristen E."
+      },
+      {
+        "family": "Toms",
+        "given": "Angela V."
+      },
+      {
+        "family": "Woo",
+        "given": "Michele S."
+      },
+      {
+        "family": "Greulich",
+        "given": "Heidi"
+      },
+      {
+        "family": "Wong",
+        "given": "Kwok-Kin"
+      },
+      {
+        "family": "Meyerson",
+        "given": "Matthew"
+      },
+      {
+        "family": "Eck",
+        "given": "Michael J."
+      }
+    ],
+    "DOI": "10.1073/pnas.0709662105",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "zankov2021qsar",
+    "type": "article-journal",
+    "title": "QSAR Modeling Based on Conformation Ensembles Using a Multi-Instance Learning Approach",
+    "container-title": "Journal of Chemical Information and Modeling",
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Zankov",
+        "given": "Dmitry V."
+      },
+      {
+        "family": "Matveieva",
+        "given": "Mariia"
+      },
+      {
+        "family": "Nikonenko",
+        "given": "Aleksandra V."
+      },
+      {
+        "family": "Nugmanov",
+        "given": "Ramil I."
+      },
+      {
+        "family": "Baskin",
+        "given": "Igor I."
+      },
+      {
+        "family": "Varnek",
+        "given": "Alexandre"
+      },
+      {
+        "family": "Polishchuk",
+        "given": "Pavel"
+      },
+      {
+        "family": "Madzhidov",
+        "given": "Timur I."
+      }
+    ],
+    "DOI": "10.1021/acs.jcim.1c00692",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "zdrazil2024",
+    "type": "article-journal",
+    "title": "The ChEMBL database in 2023: a drug discovery platform spanning multiple bioactivity data types and time periods",
+    "container-title": "Nucleic Acids Res 52:D1180–D1192",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Zdrazil",
+        "given": "Barbara"
+      },
+      {
+        "family": "Felix",
+        "given": "Eloy"
+      },
+      {
+        "family": "Hunter",
+        "given": "Fiona"
+      },
+      {
+        "family": "Manners",
+        "given": "Emma J"
+      },
+      {
+        "family": "Blackshaw",
+        "given": "James"
+      },
+      {
+        "family": "Corbett",
+        "given": "Sybilla"
+      },
+      {
+        "family": "de Veij",
+        "given": "Marleen"
+      },
+      {
+        "family": "Ioannidis",
+        "given": "Harris"
+      },
+      {
+        "family": "Lopez",
+        "given": "David Mendez"
+      },
+      {
+        "family": "Mosquera",
+        "given": "Juan F"
+      },
+      {
+        "family": "Magarinos",
+        "given": "Maria Paula"
+      },
+      {
+        "family": "Bosc",
+        "given": "Nicolas"
+      },
+      {
+        "family": "Arcila",
+        "given": "Ricardo"
+      },
+      {
+        "family": "Kizilören",
+        "given": "Tevfik"
+      },
+      {
+        "family": "Gaulton",
+        "given": "Anna"
+      },
+      {
+        "family": "Bento",
+        "given": "A Patrícia"
+      },
+      {
+        "family": "Adasme",
+        "given": "Melissa F"
+      },
+      {
+        "family": "Monecke",
+        "given": "Peter"
+      },
+      {
+        "family": "Landrum",
+        "given": "Gregory A"
+      },
+      {
+        "family": "Leach",
+        "given": "Andrew R"
+      }
+    ],
+    "DOI": "10.1093/nar/gkad1004",
+    "note": "resolvido em crossref"
+  },
+  {
+    "id": "zhang2006",
+    "type": "article-journal",
+    "title": "An allosteric mechanism for activation of the kinase domain of epidermal growth factor receptor",
+    "container-title": "Cell 125:1137–1149",
+    "issued": {
+      "date-parts": [
+        [
+          2006
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Zhang",
+        "given": "Xuewu"
+      },
+      {
+        "family": "Gureasko",
+        "given": "Jodi"
+      },
+      {
+        "family": "Shen",
+        "given": "Kui"
+      },
+      {
+        "family": "Cole",
+        "given": "Philip A."
+      },
+      {
+        "family": "Kuriyan",
+        "given": "John"
+      }
+    ],
+    "DOI": "10.1016/j.cell.2006.05.013",
+    "note": "resolvido em crossref"
+  }
+]

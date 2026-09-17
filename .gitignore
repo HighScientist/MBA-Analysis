@@ -88,3 +88,38 @@ secrets.yaml
 # Esses artefatos são efêmeros e não devem ser versionados.
 docs/superpowers/
 EXECUTION_STATUS.md
+
+# =============================================================================
+# ENTRADAS NORMATIVAS RECEBIDAS DO MBA — NÃO VERSIONAR
+# -----------------------------------------------------------------------------
+# `utils/` guarda o Manual, as Metodologias e os templates oficiais. Os dois PDF
+# trazem o CPF do estudante marcado em TODAS as páginas, ao lado do nome
+# completo: versioná-los publica um documento de identificação. São também
+# material institucional, cuja redistribuição não cabe a este repositório.
+#
+# Os geradores que dependem desses arquivos falham com mensagem explícita
+# quando eles não estão presentes — ver `Deck.__init__`. Isso é deliberado:
+# sem o template oficial não há entrega conforme, e produzir um arquivo
+# parecido seria pior do que não produzir.
+# =============================================================================
+# A barra inicial ancora o padrão na raiz. Sem ela, `utils/` casaria também com
+# `src/egfr_qsar/utils/` — o módulo do pacote —, e qualquer arquivo novo ali seria
+# ignorado em silêncio.
+/utils/
+
+# Os mesmos templates, na cópia de trabalho sob reports/.
+/reports/templates/
+
+# --- Entregas geradas -------------------------------------------------------
+# `reports/` é derivado por convenção do projeto: o pipeline regenera tudo.
+# As três linhas abaixo mantêm as entregas FORA do repositório. Comente-as se
+# preferir publicar o TCC, o artigo e a apresentação junto do código — eles
+# contêm nome, e-mail e filiação do autor, o que é normal num trabalho
+# acadêmico, mas é escolha sua e não do gerador.
+/reports/tcc/
+/reports/manuscript/
+/reports/defesa/
+
+# --- Saídas antigas, superadas ---------------------------------------------
+/reports/Resultados_Preliminares_TCC_AB.docx
+/reports/resultados_parciais_*.docx
