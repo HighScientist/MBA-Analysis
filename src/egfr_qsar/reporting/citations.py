@@ -20,6 +20,7 @@ Formas de citação, conforme o item 17.2:
 
 from __future__ import annotations
 
+import html
 import json
 import re
 from dataclasses import dataclass, field
@@ -30,7 +31,15 @@ from egfr_qsar.utils.logging import get_logger
 
 logger = get_logger(__name__)
 
-__all__ = ["format_author_list", "normalise_author", "CitationResolver", "CitationError"]
+__all__ = [
+    "format_author_list",
+    "format_reference_tcc",
+    "reference_inputs",
+    "normalise_author",
+    "sentence_case",
+    "CitationResolver",
+    "CitationError",
+]
 
 _MARKER = re.compile(r"\[\[([^\]|]+)(\|n)?\]\]")
 
@@ -74,7 +83,8 @@ def normalise_author(author: dict[str, Any]) -> dict[str, str]:
 def format_author_list(authors: list[dict[str, Any]], *, style: str = "tcc") -> str:
     """Formata a lista de autoria de uma referência.
 
-    ``style="tcc"`` produz ``Sobrenome, I. I.; Sobrenome, I.``; ``style="article"``
+    ``style="tcc"`` produz ``Sobrenome, I.I.; Sobrenome, I.`` (iniciais coladas, como nos
+    exemplos do item 19); ``style="article"``
     produz ``Sobrenome II, Sobrenome I``. Autoria corporativa sai sem vírgula pendurada
     nos dois estilos.
 
@@ -101,8 +111,189 @@ def format_author_list(authors: list[dict[str, Any]], *, style: str = "tcc") -> 
         elif style == "article":
             parts.append(f"{person['family']} {initials}")
         else:
-            parts.append(person["family"] + ", " + " ".join(f"{c}." for c in initials))
+            parts.append(person["family"] + ", " + "".join(f"{c}." for c in initials))
     return ("; " if style == "tcc" else ", ").join(parts)
+
+
+#: Palavras que mantêm a inicial maiúscula na caixa de frase: nomes próprios que aparecem
+#: em títulos da bibliografia deste trabalho.
+_PROPER_NOUNS = frozenset(
+    {
+        "python", "bayesian", "gaussian", "murcko", "tanimoto", "lipinski", "shapley",
+        "nemenyi", "friedman", "wilcoxon", "morgan", "tensorflow", "pytorch", "kaggle",
+        "ki", "chembl", "pubchem", "zenodo",
+    }
+)  # fmt: skip
+
+
+_SELF_REPORTED = re.compile(r"^(?P<j>.+?)\s+(?P<v>\d+)(?:\((?P<n>[^)]*)\))?:(?P<p>\S+)$")
+_JOURNALS = {
+    "JMLR": "Journal of Machine Learning Research",
+    "NeurIPS": "Advances in Neural Information Processing Systems",
+    "PMLR": "Proceedings of Machine Learning Research",
+    "NIPS": "Advances in Neural Information Processing Systems",
+    "ICLR": "International Conference on Learning Representations",
+    "Scand J Stat": "Scandinavian Journal of Statistics",
+    "arXiv": "arXiv preprint",
+}
+
+
+def sentence_case(title: str) -> str:
+    """Converte título em Caixa Alta de Palavras para caixa de frase (item 19.1).
+
+    O Manual pede só a primeira letra maiúscula. Siglas, termos com maiúscula interna
+    (``ChEMBL``, ``AutoDock``), números e nomes próprios conhecidos são preservados. Um
+    título que já está em caixa de frase passa sem alteração.
+    """
+    title = re.sub(r"\s*</?(?:sub|sup)>", "", title)
+    title = re.sub(r"</i>\s*<i>", "", title)
+    title = re.sub(r"</?[^>]+>", "", title)
+    words = " ".join(title.split()).split(" ")
+    long_words = [w for w in words if len(w) > 3 and w.isalpha()]
+    capitalised = sum(1 for w in long_words if w[0].isupper())
+    if long_words and capitalised / len(long_words) < 0.6:
+        return " ".join(words)
+    out: list[str] = []
+    new_sentence = True
+    for word in words:
+        core = word.strip("()[]{}\"'“”:;,.")
+        pieces = core.split("-")
+        keep = (
+            len(core) > 1
+            and (
+                any(len(piece) > 1 and any(ch.isupper() for ch in piece[1:]) for piece in pieces)
+                or any(ch.isdigit() for ch in core)
+            )
+        ) or core.lower() in _PROPER_NOUNS
+        if keep:
+            out.append(word)
+        elif "-" in word:
+            head, *rest = word.split("-")
+            head = head[:1].upper() + head[1:].lower() if new_sentence else head.lower()
+            out.append("-".join([head] + [t.lower() for t in rest]))
+        elif new_sentence and word:
+            out.append(word[0].upper() + word[1:].lower())
+        else:
+            out.append(word.lower())
+        new_sentence = word.endswith((".", "?"))
+    return " ".join(out)
+
+
+_MONTHS_PT = (
+    "jan.", "fev.", "mar.", "abr.", "maio", "jun.",
+    "jul.", "ago.", "set.", "out.", "nov.", "dez.",
+)  # fmt: skip
+
+#: Autores corporativos citados por sigla. A primeira citação traz o nome por extenso com a
+#: sigla entre colchetes e as seguintes só a sigla (itens 17.2 e 19.2 do Manual).
+_CORPORATE = {"OECD": "Organisation for Economic Co-operation and Development [OECD]"}
+
+
+def _access_date(iso: str | None) -> str:
+    """Converte ``2026-09-10`` em ``10 set. 2026``, o formato de data do Manual."""
+    try:
+        year, month, day = (int(x) for x in str(iso).split("-")[:3])
+        return f"{day:02d} {_MONTHS_PT[month - 1]} {year}"
+    except (ValueError, IndexError):
+        return "04 out. 2026"
+
+
+def format_reference_tcc(
+    item: dict[str, Any],
+    meta: dict[str, Any] | None = None,
+    override: dict[str, Any] | None = None,
+    accessed: str | None = None,
+) -> str:
+    """Formata uma referência conforme o item 19 do Manual.
+
+    Três modelos: periódico (19.1), ``Autor. Ano. Título. Periódico volume(número):
+    páginas.``; relatório ou documento online (19.2), ``... Disponível em: <url>. Acesso
+    em: dd mês. aaaa.``; e trabalho em evento (19.6), ``... In: Evento, ano, Cidade, UF,
+    País. Anais... p. X-Y.`` Todos os autores entram na lista, sem "et al.".
+
+    Parameters
+    ----------
+    item : dict
+        Entrada em CSL-JSON.
+    meta : dict, optional
+        Metadados do Crossref: ``container``, ``volume``, ``issue``, ``page``, ``title``.
+    override : dict, optional
+        Dados que o Crossref não traz (evento, cidade, páginas, título completo).
+    accessed : str, optional
+        Data de verificação do DOI, ``AAAA-MM-DD``, usada em "Acesso em".
+
+    Returns
+    -------
+    str
+        A referência, sem quebra de linha.
+    """
+    meta = meta or {}
+    override = override or {}
+    people = item.get("author", [])
+    corporate = _CORPORATE.get(str((people[0] if people else {}).get("family", "")))
+    authors = corporate or format_author_list(people, style="tcc")
+    parts = item.get("issued", {}).get("date-parts", [[]])
+    year = str(parts[0][0]) if parts and parts[0] else "s.d."
+    raw = override.get("title") or meta.get("title") or item.get("title", "")
+    title = sentence_case(" ".join(str(raw).split()).rstrip("."))
+    stop = "" if title.endswith(("?", "!")) else "."
+    head = f"{authors}. {year}. {title}{stop}".replace("..", ".")
+    doi = str(item.get("DOI", ""))
+    container = override.get("container") or meta.get("container")
+    self_reported = _SELF_REPORTED.match(str(item.get("container-title", "")).strip())
+    kind = override.get("kind")
+    if kind is None:
+        online = doi.lower().startswith(("10.48550/", "10.5281/")) or not (
+            container or self_reported
+        )
+        kind = "online" if online else "journal"
+
+    if kind == "event":
+        place = override["place"]
+        return (
+            f"{head} In: {override['event']}, {override['year']}, {place}. "
+            f"Anais... p. {override['pages']}."
+        )
+    if kind == "online":
+        link = f"https://doi.org/{doi}" if doi else ""
+        return f"{head} Disponível em: <{link}>. Acesso em: {_access_date(accessed)}."
+
+    volume = override.get("volume") or meta.get("volume")
+    issue = override.get("issue") or meta.get("issue")
+    pages = str(override.get("pages") or meta.get("page") or "").replace("–", "-")
+    if not container and self_reported:
+        journal = _JOURNALS.get(self_reported["j"], self_reported["j"])
+        volume, issue = self_reported["v"], self_reported["n"]
+        pages = pages or self_reported["p"].replace("–", "-")
+    else:
+        container = html.unescape(str(container))
+        journal = _JOURNALS.get(container, container)
+    text = f"{head} {journal}"
+    if volume:
+        text += f" {volume}"
+        text += f"({issue})" if issue else ""
+    if pages:
+        text += f": {pages}"
+    return text + "."
+
+
+def reference_inputs(root: str | Path = "docs/bibliography") -> tuple[dict, dict, dict]:
+    """Lê os três arquivos de apoio das referências: Crossref, ajustes e datas de verificação.
+
+    Returns
+    -------
+    tuple[dict, dict, dict]
+        Metadados do Crossref por DOI, ajustes por chave e data de verificação por DOI.
+    """
+    base = Path(root)
+
+    def load(name: str) -> dict:
+        path = base / name
+        return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+
+    cache = load("verification-cache.json")
+    verified = {v["doi"]: v.get("verified_at") for v in cache.values() if v.get("doi")}
+    return load("crossref-metadata.json"), load("reference-overrides.json"), verified
 
 
 @dataclass
@@ -124,6 +315,7 @@ class CitationResolver:
     entries: dict[str, dict[str, Any]]
     aliases: dict[str, str] = field(default_factory=dict)
     used: set[str] = field(default_factory=set)
+    introduced: set[str] = field(default_factory=set)
     unknown: set[str] = field(default_factory=set)
     language: str = "pt"
 
@@ -215,12 +407,16 @@ class CitationResolver:
         # e vírgula, com as de autor único precedendo as de autores múltiplos.
         valid.sort(key=lambda k: (("et al." in self._authors_and_year(k)[0]), self._sort_key(k)))
 
+        def shown(key: str) -> str:
+            who = self._authors_and_year(key)[0]
+            if who in _CORPORATE and who not in self.introduced and self.language == "pt":
+                self.introduced.add(who)
+                return _CORPORATE[who]
+            return who
+
         if narrative and len(valid) == 1:
-            authors, year = self._authors_and_year(valid[0])
-            return f"{authors} ({year})"
-        body = "; ".join(
-            f"{self._authors_and_year(k)[0]}, {self._authors_and_year(k)[1]}" for k in valid
-        )
+            return f"{shown(valid[0])} ({self._authors_and_year(valid[0])[1]})"
+        body = "; ".join(f"{shown(k)}, {self._authors_and_year(k)[1]}" for k in valid)
         return f"({body})"
 
     def resolve(self, text: str) -> str:

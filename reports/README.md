@@ -77,6 +77,14 @@ pdflatex -output-directory reports/tcc reports/tcc/TCC_EGFR_QSAR.tex
 das figuras e símbolos sem comando — as quatro coisas que impedem a compilação e que
 não se veem lendo o `.tex`.
 
+## Versão sobre o template genérico
+
+O Manual admite o template genérico (títulos "Introdução" e "Metodologia", 30 páginas) como alternativa ao de Machine Learning. `make tcc-generic` gera `tcc/TCC_EGFR_QSAR_template_generico.docx`, uma versão condensada do mesmo conteúdo: sem as listagens de código, sem a interpretabilidade e o controle de viés de tamanho, sem os apêndices de apoio e com figuras reduzidas. O limite de 30 páginas é conferido por `check_pagination.py --template generico`.
+
+## `entrega/`
+
+Cópias dos arquivos a enviar ao Sistema de TCCs, com o nome completo do estudante (item 9 do Manual). São montadas à mão a partir de `tcc/` e `defesa/` depois de `make docs-strict` e do export dos PDF; o Resultado do FDE, gerado no próprio sistema, não faz parte desta pasta.
+
 ## `manuscript/`
 
 `article_egfr_qsar_imrad.docx`, gerado por `make article`. Estrutura IMRaD, em inglês,

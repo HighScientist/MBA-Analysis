@@ -26,18 +26,6 @@ A campanha de ancoragem gera dezenas de milhares de arquivos XML em
 priorizados. As etapas longas são **retomáveis**: um ligante cujo XML já existe não é
 redockado, de modo que interromper e continuar não perde trabalho.
 
-## Resíduos conhecidos
-
-Duas pastas guardam material de execuções anteriores e não entram em análise nenhuma:
-
-| Pasta | Volume | O que é |
-|---|---|---|
-| `processed/_legacy_10372/` | 50,4 MB | matrizes do conjunto de 10.372 compostos, anterior à curadoria atual |
-| `processed/docking/_smoke/` | 0,1 MB | saída do teste de fumaça do AutoDock-GPU |
-
-Ambas estão fora do versionamento. Podem ser apagadas com segurança; ficam apenas porque
-apagar dado bruto de uma execução passada é decisão do autor, não do pipeline.
-
 ## Compartilhamento
 
 Para arquivamento e reprodutibilidade pública, **Zenodo** (com DOI) ou **DVC**. Não comitar

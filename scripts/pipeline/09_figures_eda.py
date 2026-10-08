@@ -60,7 +60,7 @@ def scaffold_and_similarity_figure(
         fontsize=6.5,
         va="top",
     )
-    axes[0].text(-0.16, 1.04, "a", transform=axes[0].transAxes, fontweight="bold", fontsize=9)
+    axes[0].text(-0.16, 1.04, "A", transform=axes[0].transAxes, fontweight="bold", fontsize=9)
 
     axes[1].hist(neighbor_similarity, bins=50, color=OKABE_ITO[2], edgecolor="white", linewidth=0.2)
     median = float(np.median(neighbor_similarity))
@@ -75,7 +75,7 @@ def scaffold_and_similarity_figure(
     )
     axes[1].set_xlabel("Similaridade de Tanimoto aos 5 vizinhos (ECFP4)")
     axes[1].set_ylabel("Compostos")
-    axes[1].text(-0.16, 1.04, "b", transform=axes[1].transAxes, fontweight="bold", fontsize=9)
+    axes[1].text(-0.16, 1.04, "B", transform=axes[1].transAxes, fontweight="bold", fontsize=9)
 
     figure.tight_layout()
     return figure

@@ -128,7 +128,7 @@ def run_autogrid(
     gpf_path: str | Path,
     *,
     wsl_distro: str = "Ubuntu-24.04",
-    autogrid_bin: str = "~/alchemia-dock/bin/autogrid4",
+    autogrid_bin: str = "~/egfr-dock/bin/autogrid4",
     timeout: int = 3600,
 ) -> Path:
     """Executa o AutoGrid sobre um GPF, dentro do WSL, e devolve o arquivo ``.fld``.

@@ -28,7 +28,10 @@ from __future__ import annotations
 import argparse
 import inspect
 import json
+import os
 import textwrap
+import zipfile
+from numbers import Integral
 from pathlib import Path
 
 from egfr_qsar.modeling.nested_cv import nested_cross_validate
@@ -42,8 +45,9 @@ from egfr_qsar.reporting import (
     TccDocument,
     assess,
     check_cross_references,
-    format_author_list,
     format_number,
+    format_reference_tcc,
+    reference_inputs,
     spell_number,
 )
 from egfr_qsar.utils.config import load_config
@@ -53,16 +57,73 @@ logger = get_logger(__name__)
 
 AUTHOR = "Aryel José Alves Bezerra"
 ADVISOR = "Edilson José Rodrigues"
-AUTHOR_EMAIL = "aryel.bezerra@onkos.com.br"
+# O e-mail vem de `reporting.author_email` no config; EGFR_AUTHOR_EMAIL o substitui.
+AUTHOR_EMAIL = ""
 TITLE = (
-    "Representações moleculares e algoritmos supervisionados na predição de bioatividade "
-    "e de energia de ligação em inibidores de EGFR"
+    "Representações moleculares e algoritmos para predizer a inibição do receptor do "
+    "fator de crescimento epidérmico"
 )
 
 
-def _count(value: object, decimals: int = 0) -> str:
-    """Formata uma contagem, ou repassa o marcador de pendência."""
+def _extract_template_logo(template: str | Path | None, target_dir: Path) -> Path | None:
+    """Extrai do template oficial a imagem do cabeçalho, para reaplicá-la ao documento.
+
+    O template do MBA traz a marca do programa no canto superior direito do cabeçalho
+    (item 16.1 do Manual). A imagem é lida do próprio template, que é entrada normativa,
+    em vez de copiada para o repositório. Sem o template, o documento sai sem a marca.
+    """
+    if not template or not Path(template).is_file():
+        logger.warning("Template ausente; o cabeçalho sai sem a marca do programa.")
+        return None
+    try:
+        with zipfile.ZipFile(template) as pacote:
+            media = [n for n in pacote.namelist() if n.startswith("word/media/")]
+            relacoes = "".join(
+                pacote.read(n).decode("utf-8")
+                for n in pacote.namelist()
+                if n.startswith("word/_rels/header")
+            )
+            alvo = next((n for n in media if Path(n).name in relacoes), None)
+            if alvo is None:
+                return None
+            destino = target_dir / Path(alvo).name
+            destino.write_bytes(pacote.read(alvo))
+            return destino
+    except (KeyError, zipfile.BadZipFile) as erro:
+        logger.warning("Marca do template não extraída: %s", erro)
+        return None
+
+
+def _count(value: object, decimals: int = 0, *, feminine: bool = False) -> str:
+    """Formata uma contagem, ou repassa o marcador de pendência.
+
+    Contagens inteiras de zero a dez saem por extenso (item 15, Tabela 6 do manual), com
+    concordância de gênero quando ``feminine`` é verdadeiro; as demais, com ponto de milhar.
+    """
+    if isinstance(value, Integral) and not isinstance(value, bool) and decimals == 0:
+        return spell_number(int(value), feminine=feminine)
     return format_number(value, decimals) if isinstance(value, (int, float)) else str(value)
+
+
+#: Variante do template em geração. O template de Implementação de Algoritmo(s) de Machine
+#: Learning é o aplicável a este trabalho (50 páginas); o genérico, que o Manual admite como
+#: alternativa, tem 30 páginas e títulos de seção próprios, e leva uma versão condensada.
+_GENERIC = False
+
+
+def _capitalize(text: str) -> str:
+    """Põe em maiúscula a primeira letra de uma frase iniciada no meio de outra."""
+    return text[:1].upper() + text[1:]
+
+
+def _intro_title() -> str:
+    """Título da primeira seção conforme a variante do template."""
+    return "Introdução" if _GENERIC else "Considerações Iniciais"
+
+
+def _method_title() -> str:
+    """Título da segunda seção conforme a variante do template."""
+    return "Metodologia" if _GENERIC else "Implementação de Algoritmo(s) de Machine Learning"
 
 
 def write_title_page(document: TccDocument) -> None:
@@ -75,14 +136,16 @@ def write_title_page(document: TccDocument) -> None:
     document.title_page_field(f"{AUTHOR}¹*; {ADVISOR}²")
     document.title_page_field("")
     document.title_page_field(
-        "¹Bacharel em Biomedicina. Onkos Diagnósticos Moleculares. "
-        f"autor correspondente: {AUTHOR_EMAIL}",
+        "¹Bacharel em Biomedicina. Universidade de São Paulo (USP/Esalq)."
+        + (f" E-mail autor correspondente: {AUTHOR_EMAIL}" if AUTHOR_EMAIL else ""),
         size=9,
+        align=0,
     )
     document.title_page_field(
         "²Doutor em Ciências. Universidade de São Paulo, Escola Superior de "
         "Agricultura “Luiz de Queiroz”. e-mail: edilson.rodrigues@usp.br",
         size=9,
+        align=0,
     )
     document.page_break()
 
@@ -120,13 +183,13 @@ def write_abstract(document: TccDocument, context: ResultsContext) -> None:
         f"{_count(context.n_representations())} representações moleculares, agrupadas por "
         "dimensionalidade, contra algoritmos clássicos e arquiteturas de aprendizado "
         "profundo, em duas tarefas de bioatividade e na predição da energia livre de "
-        "ligação estimada por ancoragem molecular. Um funil de curadoria auditável partiu "
+        "ligação estimada por ancoragem. Um funil de curadoria auditável partiu "
         f"de {_count(context.n_raw_records())} registros de IC50 e produziu "
         f"{_count(context.n_curated())} compostos únicos, "
         f"{_count(context.curation_number('actives'))} deles ativos, em "
         f"{_count(context.curation_number('unique_scaffolds'))} esqueletos distintos. A "
         "avaliação empregou validação cruzada aninhada em dois esquemas de partição, "
-        "aleatório e por esqueleto molecular, com referências triviais obrigatórias e "
+        "aleatório e por esqueleto molecular, com referências triviais e "
         "teste de Friedman. A reancoragem reproduziu a pose experimental abaixo de dois "
         "ångström nos três estados conformacionais do domínio quinase avaliados. A melhor "
         "combinação para classificação sob partição por esqueleto foi "
@@ -134,18 +197,17 @@ def write_abstract(document: TccDocument, context: ResultsContext) -> None:
         "regressão de potência, "
         f"{context.describe_best('regression', 'scaffold', 'r2', 'R²')}. A troca da "
         "partição aleatória pela partição por esqueleto custou "
-        f"{context.split_penalty('classification', 'AUC-ROC')}, o que delimitou a fração do "
-        "desempenho atribuível a interpolação dentro de séries de análogos."
+        f"{context.split_penalty('classification', 'AUC-ROC')}, valor que estimou a fração do "
+        "desempenho atribuível à interpolação dentro de séries de análogos."
         f"{_coverage_note(context)} Os modelos foram aplicados a uma triagem prospectiva "
-        "com domínio de aplicabilidade declarado."
+        "com domínio de aplicabilidade declarado. A partição por esqueleto deve acompanhar "
+        "toda métrica, e a energia de ancoragem não trouxe ganho aos descritores."
     )
     document.title_page_field("")
-    document._paragraph(
-        "Palavras-chave: quimioinformática; validação cruzada aninhada; partição por "
-        "esqueleto molecular; ancoragem molecular; domínio de aplicabilidade.",
-        align=3,
-        indent=0.0,
-        spacing=1.0,
+    document.keywords(
+        "Palavras-chave:",
+        "quimioinformática; validação cruzada aninhada; partição por esqueleto; "
+        "ancoragem; domínio de aplicabilidade.",
     )
     document.page_break()
 
@@ -158,19 +220,18 @@ def write_initial_considerations(document: TccDocument) -> None:
     supervisionado, aprendizado profundo. Máximo de duas páginas, sem subtópicos,
     tabelas ou figuras.
     """
-    document.section("Considerações Iniciais")
+    document.section(_intro_title())
 
     document.body(
         "O carcinoma pulmonar de células não pequenas responde pela maior parte da "
         "mortalidade por câncer de pulmão, e o receptor do fator de crescimento epidérmico "
         "[EGFR] é um dos seus alvos moleculares mais bem estabelecidos. A descoberta de que "
         "mutações ativadoras no domínio quinase predizem resposta a inibidores de tirosina "
-        "quinase [[lynch2004;paez2004]] inaugurou uma sequência de gerações terapêuticas, "
-        "cada uma respondendo a um mecanismo de resistência da anterior "
-        "[[roskoski2019;janne2015;leonetti2019]]. O legado desse histórico são dezenas de "
-        "milhares de medidas de potência depositadas em repositórios públicos "
-        "[[zdrazil2024]], hoje a matéria-prima de modelos de relação quantitativa entre "
-        "estrutura e atividade."
+        "quinase [[lynch2004;paez2004]] inaugurou uma sequência de gerações terapêuticas. "
+        "Cada uma respondeu a um mecanismo de resistência da anterior "
+        "[[roskoski2019;janne2015;leonetti2019]]. Esse histórico deixou dezenas de milhares "
+        "de medidas de potência em repositórios públicos [[zdrazil2024]], usadas como base "
+        "de modelos de relação quantitativa entre estrutura e atividade."
     )
     document.body(
         "Construir esses modelos exige duas escolhas cujo efeito raramente é medido de forma "
@@ -184,27 +245,26 @@ def write_initial_considerations(document: TccDocument) -> None:
         "[[mayr2018large;robinson2020validating]]."
     )
     document.body(
-        "A grade cruzada em si não é nova [[acosta2026;alshehade2026]]. O que delimita a "
-        "contribuição deste trabalho é validar por validação cruzada aninhada — sem a qual o "
-        "desempenho reportado é o do melhor hiperparâmetro medido nos mesmos dados que o "
-        "escolheram [[varma2006nested;cawley2010overfitting]] —, tratar as duas partições "
-        "como resultado e não como escolha de protocolo, e incluir no eixo de representações "
-        "um bloco de propriedades farmacocinéticas calculadas, ausente dos trabalhos "
-        "recuperados. Conjuntos de bioatividade públicos são dominados por séries de "
-        "análogos: a partição aleatória os distribui entre treino e teste e mede "
-        "interpolação dentro de série, não generalização para um quimiotipo novo "
+        "A grade cruzada de representações e algoritmos já foi explorada "
+        "[[acosta2026;alshehade2026]]. Este trabalho acrescentou a validação cruzada "
+        "aninhada, sem a qual o desempenho reportado é o do melhor hiperparâmetro medido nos "
+        "mesmos dados que o escolheram [[varma2006nested;cawley2010overfitting]]. Tratou "
+        "também as duas partições como resultado e não como escolha de protocolo, e incluiu "
+        "no eixo de representações um bloco de propriedades farmacocinéticas calculadas, "
+        "ausente dos trabalhos recuperados. Conjuntos de bioatividade públicos são dominados "
+        "por séries de análogos: a partição aleatória os distribui entre treino e teste e "
+        "mede interpolação dentro de série, e não generalização para um quimiotipo novo "
         "[[martin2012splits;sheridan2013time]]. Como métodos triviais de vizinhança já "
         "alcançam desempenho próximo ao do estado da arte nessa tarefa [[janela2022simple]], "
         "nenhuma comparação é interpretável sem uma referência trivial no mesmo eixo."
     )
     document.body(
         "A ancoragem molecular acrescenta uma terceira camada: uma estimativa física de "
-        "energia livre de ligação que, ao contrário dos descritores, depende explicitamente "
+        "energia livre de ligação [ΔG] que, ao contrário dos descritores, depende explicitamente "
         "da estrutura do receptor [[morris2009autodock4]]. Sua correlação com afinidade "
         "experimental é reconhecidamente modesta "
-        "[[wang2016dockingpower;warren2006critical]], o que torna empírica — e não "
-        "retórica — a pergunta sobre se ela carrega informação além da que os descritores do "
-        "ligante já carregam."
+        "[[wang2016dockingpower;warren2006critical]]. Resta verificar empiricamente se ela "
+        "carrega informação além da que os descritores do ligante já carregam."
     )
     # O template pede explicitamente a "finalidade de uso" do algoritmo — supervisionado,
     # não supervisionado, aprendizado profundo. A versão anterior desta seção declarava o
@@ -212,20 +272,22 @@ def write_initial_considerations(document: TccDocument) -> None:
     document.body(
         "Este trabalho teve por objetivo comparar, sob validação cruzada aninhada e em dois "
         "esquemas de partição, o efeito da representação molecular e do algoritmo sobre a "
-        "predição de bioatividade e de energia de ligação de inibidores de EGFR, "
-        "quantificando quanto do desempenho aparente decorre das séries de análogos do "
-        "conjunto e aplicando os modelos a uma triagem prospectiva com domínio de "
+        "predição de bioatividade e de energia de ligação de inibidores de EGFR. Buscou-se "
+        "também quantificar quanto do desempenho aparente decorre das séries de análogos do "
+        "conjunto e aplicar os modelos a uma triagem prospectiva com domínio de "
         "aplicabilidade declarado. Quanto à finalidade de uso, todos os algoritmos "
-        "empregados são de aprendizado supervisionado, em duas tarefas: classificação "
-        "binária de atividade e regressão de pIC50 e de energia de ancoragem. O eixo de "
-        "algoritmos abrange métodos clássicos — lineares, baseados em distância, máquinas "
-        "de vetores de suporte e conjuntos de árvores — e arquiteturas de aprendizado "
+        "empregados foram de aprendizado supervisionado, em duas tarefas: classificação "
+        "binária de atividade e regressão da potência, expressa como cologaritmo da "
+        "concentração inibitória mediana [pIC50], e da energia de ancoragem. O eixo de "
+        "algoritmos abrangeu métodos clássicos (lineares, baseados em distância, máquinas "
+        "de vetores de suporte e conjuntos de árvores) e arquiteturas de aprendizado "
         "profundo que operam sobre grafo molecular, conformação tridimensional e "
-        "sequência SMILES. Nenhuma etapa de aprendizado não supervisionado entra na "
-        "predição; a redução de dimensionalidade aparece apenas como recurso de "
-        "visualização do espaço químico."
+        "sequência textual da molécula. Nenhuma etapa de aprendizado não supervisionado "
+        "entrou na predição. A redução de dimensionalidade serviu apenas à visualização do "
+        "espaço químico."
     )
-    document.page_break()
+    if not _GENERIC:  # a versão condensada segue direto para a Metodologia
+        document.page_break()
 
 
 def _executed_sentence(context: ResultsContext) -> str:
@@ -318,123 +380,130 @@ def write_implementation(document: TccDocument, context: ResultsContext) -> None
     subtópicos seguem em recuo especial de 1,25 cm, em negrito, na ordem de execução do
     pipeline — que é a ordem em que os artefatos são produzidos e podem ser auditados.
     """
-    document.section("Implementação de Algoritmo(s) de Machine Learning")
+    document.section(_method_title())
 
     document.subsection("Origem e curadoria dos dados")
     document.body(
         "As medidas de bioatividade foram obtidas do ChEMBL [[zdrazil2024]] para o alvo "
         "CHEMBL203 (EGFR, Homo sapiens), restritas a ensaios bioquímicos de ligação, com "
-        "valores de meia concentração inibitória em nanomolar e relação de igualdade exata. "
+        "valores de meia concentração inibitória [IC50] em nanomolar e relação de igualdade "
+        "exata. "
         "A curadoria seguiu um funil auditável em que cada etapa registra quantos registros "
         "entraram, quantos saíram e sob qual critério, conforme o protocolo consolidado para "
         "dados químicos [[fourches2010trust;fourches2016trust2]]."
     )
     document.body(
-        "A padronização estrutural usou o ChEMBL Structure Pipeline [[bento2020pipeline]] — "
-        "normalização de grupos funcionais, obtenção da molécula-pai com remoção de sais e "
-        "solventes, e neutralização —, preservando a estereoquímica, com identificação "
-        "canônica por InChIKey [[heller2013inchi]]. Registros fora da faixa de pIC50 entre "
+        "A padronização estrutural usou o ChEMBL Structure Pipeline [[bento2020pipeline]], "
+        "cujas etapas foram a normalização de grupos funcionais, a obtenção da molécula-pai "
+        "com remoção de sais e solventes e a neutralização, com preservação da "
+        "estereoquímica. A identificação "
+        "canônica empregou a chave resumida do identificador químico internacional "
+        "[InChIKey] [[heller2013inchi]]. Registros fora da faixa de pIC50 entre "
         "três e doze foram descartados: a faixa corresponde a concentrações entre um "
         "milimolar e um picomolar, e valores fora dela indicam erro de unidade ou de "
-        "anotação na fonte, não potência real [[tiikkainen2013errors]]. A deduplicação foi "
-        "feita por InChIKey, com agregação pela mediana; compostos cujas medidas repetidas "
+        "anotação na fonte e não potência real [[tiikkainen2013errors]]. A deduplicação foi "
+        "feita por InChIKey, com agregação pela mediana. Compostos cujas medidas repetidas "
         "divergiram mais que uma unidade logarítmica foram descartados por serem "
         "irreconciliáveis entre ensaios, critério apoiado na variabilidade documentada de "
         "medidas de potência entre laboratórios [[kalliokoski2013ic50;kramer2012ki]]."
     )
     document.body(
-        "O alvo CHEMBL203 agrega ensaios contra o EGFR selvagem e contra os seus mutantes "
+        "O alvo CHEMBL203 agregou ensaios contra o EGFR selvagem e contra os seus mutantes "
         "clinicamente relevantes. Como a afinidade de um mesmo ligante difere em ordens de "
         "grandeza entre essas variantes [[yun2007;yun2008]], a descrição textual dos "
         f"{_count(context.annotation_number('n_ensaios_anotados'))} ensaios de "
         "origem foi recuperada e classificada por "
-        f"variante. A composição resultante foi {context.variant_sentence()}, e essa "
-        "heterogeneidade consta das limitações."
+        "variante. A composição resultante foi "
+        f"{context.variant_sentence(appendix=not _GENERIC)}. Essa "
+        "heterogeneidade foi declarada entre as limitações."
     )
 
     document.subsection("Representações moleculares")
     document.body(
         f"Foram calculadas {_count(context.n_representations())} representações, agrupadas "
         "pela dimensionalidade da informação estrutural que carregam. O grupo "
-        "unidimensional contém apenas descritores constitucionais e serve de piso: uma "
-        "representação que não o supere não está agregando topologia útil. O grupo "
-        "bidimensional reúne os descritores físico-químicos do RDKit [[landrum_rdkit]], os "
-        "descritores topológicos do Mordred [[moriwaki2018mordred]] e um conjunto de proxies "
-        "de absorção, distribuição, metabolismo, excreção e toxicidade com regras de "
-        "druglikeness. O grupo tridimensional depende de confôrmeros e reúne descritores de "
-        "forma, o USRCAT [[schreyer2012usrcat]], descritores Mordred que exigem coordenadas "
-        "e a fingerprint tridimensional E3FP [[axen2017e3fp]]. O grupo de fingerprints reúne "
-        "oito vetores binários de presença de subestrutura, entre eles o ECFP4 "
-        f"[[rogers2010ecfp]] com {_count(context.representation_features('ecfp4'))} bits, as "
-        "chaves MACCS [[durant2002maccs]], a fingerprint Avalon [[gedeck2006avalon]], pares "
-        "de átomos [[carhart1985atompairs]] e torções topológicas [[nilakantan1987torsions]]."
+        "unidimensional continha apenas descritores constitucionais e serviu de piso: uma "
+        "representação que não o superasse não agregaria topologia útil. O grupo "
+        "bidimensional reuniu os descritores físico-químicos do RDKit [[landrum_rdkit]], os "
+        "descritores topológicos do Mordred [[moriwaki2018mordred]] e um conjunto de "
+        "aproximações (“proxies”) de absorção, distribuição, metabolismo, excreção e "
+        "toxicidade [ADMET] com regras de semelhança a fármacos (“druglikeness”). O grupo "
+        "tridimensional dependeu de confôrmeros e reuniu descritores de forma, o USRCAT "
+        "[[schreyer2012usrcat]], descritores Mordred que exigem coordenadas e a impressão "
+        "digital molecular (“fingerprint”) tridimensional E3FP [[axen2017e3fp]]. O grupo "
+        "de fingerprints reuniu oito vetores binários de presença de subestrutura. Entre "
+        "eles estavam o de conectividade estendida de diâmetro quatro [ECFP4] "
+        f"[[rogers2010ecfp]] com {_count(context.representation_features('ecfp4'))} bits, "
+        "as chaves MACCS [[durant2002maccs]], a fingerprint Avalon [[gedeck2006avalon]], "
+        "pares de átomos [[carhart1985atompairs]] e torções topológicas [[nilakantan1987torsions]]."
     )
     document.body(
         "Os confôrmeros foram gerados por ETKDGv3 [[riniker2015etkdg;wang2020etkdgv3]] e "
         "minimizados pelo campo de força MMFF94s [[halgren1996mmff94;halgren1999mmff94s]] na "
         "implementação do RDKit [[tosco2014rdkitmmff]], retendo-se o confôrmero de menor "
-        "energia. Descritores contínuos passaram por limpeza — remoção de colunas com "
+        "energia. Descritores contínuos passaram por limpeza (remoção de colunas com "
         "excesso de ausentes, imputação pela mediana, remoção de variância nula e de "
-        "redundância por correlação — executada dentro do pipeline de validação cruzada, de "
-        "modo que as estatísticas de limpeza foram aprendidas apenas no fold de treino. "
+        "redundância por correlação). A limpeza foi executada dentro do fluxo de validação "
+        "cruzada, e suas estatísticas foram aprendidas apenas na partição de treino. "
         "Fingerprints binários não receberam limpeza nem escalonamento."
     )
 
     document.subsection("Modelagem e validação")
     document.body(
-        "O desempenho foi estimado por validação cruzada aninhada com cinco partições "
-        "externas, que separa a seleção de hiperparâmetros da estimativa de erro. Sem essa "
+        "O desempenho foi estimado por validação cruzada aninhada, que separou a seleção "
+        "de hiperparâmetros da estimativa de erro. Sem essa "
         "separação, a métrica reportada é a do melhor hiperparâmetro medido no mesmo "
         "conjunto em que foi escolhido, e o viés resultante é da ordem das diferenças entre "
-        "algoritmos [[varma2006nested;cawley2010overfitting]]. A busca interna usou halving "
-        "sucessivo [[jamieson2016halving;li2018hyperband]], derivado do algoritmo de "
-        "eliminação sequencial [[karnin2013halving]], com amostragem aleatória do espaço de "
-        "hiperparâmetros [[bergstra2012random]]; o orçamento de candidatos foi o mesmo para "
-        "todos os algoritmos, que é a condição para a comparação ser justa."
+        "algoritmos [[varma2006nested;cawley2010overfitting]]. A busca interna usou "
+        "“halving” sucessivo [[jamieson2016halving;li2018hyperband]], derivado do algoritmo "
+        "de eliminação sequencial [[karnin2013halving]], com amostragem aleatória do espaço "
+        "de hiperparâmetros [[bergstra2012random]]. O orçamento de candidatos foi o mesmo "
+        "para todos os algoritmos clássicos, condição para a comparação ser justa. "
+        f"{context.search_budget_sentence()}"
     )
     document.body(
         "Duas referências triviais entraram na comparação em pé de igualdade: um preditor da "
-        "classe maioritária ou da média, e o vizinho mais próximo. A justificativa é "
+        "classe maioritária ou da média, e o vizinho mais próximo. A justificativa foi "
         "empírica: métodos de vizinhança alcançam desempenho próximo ao do estado da arte em "
         "predição de bioatividade [[janela2022simple;sheridan2004similarity]], e sem essa "
-        "régua um ganho de arquitetura é indistinguível de um ganho que qualquer método "
-        "obteria. O delineamento previsto cobre floresta aleatória, árvores extremamente "
-        "aleatorizadas, três implementações de boosting por gradiente "
+        "referência um ganho de arquitetura não se distinguiria do que qualquer método "
+        "obteria. O delineamento previsto cobriu floresta aleatória, árvores extremamente "
+        "aleatorizadas, três implementações de impulsionamento por gradiente (“boosting”) "
         "[[chen2016xgboost;ke2017lightgbm;prokhorenkova2018catboost]], máquina de vetores de "
         "suporte, vizinhos mais próximos, Naive Bayes, modelos lineares regularizados, "
-        "mínimos quadrados parciais e perceptron multicamadas, todos na implementação do "
-        "scikit-learn [[pedregosa2011sklearn;buitinck2013sklearnapi]]; e, no eixo profundo, "
-        "perceptron sobre fingerprint, rede convolucional e transformador pré-treinado sobre "
-        "a representação linear da molécula [[chithrananda2020chemberta]], redes de passagem "
-        "de mensagens em grafo [[yang2019dmpnn;xu2019gin;xiong2020attentivefp]] e rede de "
-        "filtros contínuos sobre coordenadas [[schutt2018schnet]], em PyTorch "
+        "mínimos quadrados parciais e perceptron multicamadas. Todos usaram a implementação "
+        "do scikit-learn [[pedregosa2011sklearn;buitinck2013sklearnapi]]. No eixo "
+        "profundo, o delineamento incluiu perceptron sobre fingerprint, rede convolucional "
+        "e transformador pré-treinado sobre a representação linear da molécula "
+        "[[chithrananda2020chemberta]], redes de passagem de mensagens em grafo "
+        "[[yang2019dmpnn;xu2019gin;xiong2020attentivefp]] e rede de filtros contínuos "
+        "sobre coordenadas [[schutt2018schnet]]. Essas redes usaram PyTorch "
         "[[paszke2019pytorch]] e PyTorch Geometric [[fey2019pyg]]."
     )
     document.body(
-        f"{_executed_sentence(context)} A distinção entre o delineamento previsto e o "
-        "conjunto efetivamente executado é declarada aqui porque uma seção de métodos "
-        f"descreve o que foi feito, e não o que o código é capaz de fazer: "
+        f"{_executed_sentence(context)} Quanto à completude da varredura, "
         f"{context.sweep_completeness_sentence()}."
     )
     document.body(
-        "Dois esquemas de partição foram executados e são reportados lado a lado. No esquema "
+        "Dois esquemas de partição foram executados e reportados lado a lado. No esquema "
         "aleatório, os compostos foram distribuídos ao acaso mantendo a proporção de classes. "
         "No esquema por esqueleto, todo composto que compartilha o mesmo esqueleto "
         "molecular [[bemis1996frameworks]] foi para a mesma partição, tanto no laço "
         "externo quanto no interno. Respeitar o "
         "grupo apenas no laço externo deixaria a seleção de hiperparâmetros ser feita com "
-        "análogos vazando entre treino e validação interna, o que reintroduziria o viés que o "
-        "esquema existe para eliminar [[krstajic2014pitfalls]]."
+        "análogos vazando entre treino e validação interna, e reintroduziria o viés que o "
+        "esquema visava eliminar [[krstajic2014pitfalls]]."
     )
     document.body(
-        "As métricas de classificação foram área sob a curva ROC, precisão média, coeficiente "
-        "de correlação de Matthews [[matthews1975mcc]], F1 ponderado e acurácia balanceada. O "
-        "coeficiente de Matthews e a precisão média entraram por decisão explícita: em "
-        "conjunto desbalanceado, ambos são mais informativos que a acurácia e que a área sob "
-        "a curva ROC [[chicco2020mcc;saito2015prcurve]]. As métricas de regressão foram "
-        "coeficiente de determinação, raiz do erro quadrático médio, erro absoluto médio e "
-        "correlação de Spearman, esta última porque a ordenação — e não o valor absoluto — é "
-        "o que importa para priorizar compostos em triagem."
+        "As métricas de classificação foram área sob a curva característica de operação do "
+        "receptor [AUC-ROC], precisão média, coeficiente de correlação de Matthews [MCC] "
+        "[[matthews1975mcc]], F1 ponderado e acurácia balanceada. O coeficiente de "
+        "Matthews e a precisão média foram incluídos porque, em conjunto desbalanceado, "
+        "ambos são mais informativos que a acurácia e que a área sob a curva "
+        "[[chicco2020mcc;saito2015prcurve]]. As métricas de regressão foram coeficiente de "
+        "determinação [R²], raiz do erro quadrático médio [RMSE], erro absoluto médio [MAE] "
+        "e correlação de Spearman, esta última porque a ordenação dos compostos, mais que o "
+        "valor absoluto, orienta a priorização em triagem."
     )
     document.body(
         "A comparação entre modelos usou o teste de Friedman sobre os escores por partição "
@@ -446,10 +515,10 @@ def write_implementation(document: TccDocument, context: ResultsContext) -> None
 
     document.body(
         f"Sobre a proveniência dos dados, {context.chembl_release_sentence()}. A "
-        "unidade de composto é a chave InChI completa, que preserva estereoquímica: "
-        "enantiômeros e diastereoisômeros contam como compostos distintos, e não houve "
-        "canonização de tautômeros além da que o pipeline de padronização aplica. A "
-        "contagem de compostos únicos não é, portanto, uma contagem de constituições "
+        "unidade de composto foi a chave InChI completa, que preserva estereoquímica: "
+        "enantiômeros e diastereoisômeros contaram como compostos distintos, e não houve "
+        "canonização de tautômeros além da que a rotina de padronização aplicou. A "
+        "contagem de compostos únicos não foi, portanto, uma contagem de constituições "
         "distintas."
     )
 
@@ -458,8 +527,8 @@ def write_implementation(document: TccDocument, context: ResultsContext) -> None
         "Três estados do domínio quinase do EGFR foram preparados: a conformação ativa do "
         "receptor selvagem [[stamos2002]], a conformação inativa [[wood2004]] e o duplo "
         "mutante resistente [[sogabe2013]]. Para cada estrutura, reteve-se a cadeia que contém o "
-        "ligante cristalográfico, removeram-se águas e aditivos de cristalização, e a caixa "
-        "de grade foi centrada no centroide do ligante, com "
+        "ligante cristalográfico, removeram-se águas e aditivos de cristalização, e a "
+        "grade foi centrada no centroide do ligante, com "
         f"{context.grid_box_sentence()}. Os ligantes foram protonados a pH "
         "7,4 [[ropp2019dimorphite]], embutidos em três dimensões e convertidos ao formato "
         "PDBQT [[holcomb2022macrocycle]]. A ancoragem usou a função de escore do AutoDock 4.2 "
@@ -468,42 +537,44 @@ def write_implementation(document: TccDocument, context: ResultsContext) -> None
     )
     document.body(
         "Nenhuma energia entrou como variável-alvo antes da validação do protocolo. A "
-        "reancoragem do ligante cristalográfico de cada estrutura precisou reproduzir a pose "
-        "experimental com desvio quadrático médio abaixo de dois ångström, critério "
-        "convencional na área, e as poses retidas foram submetidas à verificação de "
+        "reancoragem do ligante cristalográfico de cada estrutura devia reproduzir a pose "
+        "experimental com desvio quadrático médio [RMSD] abaixo de dois ångström, critério "
+        "convencional na área. As poses retidas foram submetidas à verificação de "
         "plausibilidade física do PoseBusters [[buttenschoen2024posebusters]], que detecta "
-        "geometrias impossíveis que o desvio quadrático médio sozinho não detecta."
+        "geometrias impossíveis que o RMSD sozinho não revela."
     )
 
     document.subsection("Domínio de aplicabilidade e triagem prospectiva")
     document.body(
-        "Um modelo prevê dentro do espaço químico em que foi treinado; fora dele continua "
-        "produzindo números sem base empírica. Declarar o domínio de aplicabilidade é um dos "
+        "Fora do espaço químico em que foi treinado, um modelo continua produzindo números "
+        "sem base empírica. Declarar o domínio de aplicabilidade é um dos "
         "princípios de validação de modelos de estrutura e atividade "
         "[[oecd2014guidance;tropsha2010best]]. O domínio foi definido pela similaridade média "
         "aos cinco vizinhos mais próximos do conjunto de treino [[sahigara2012ad]], com "
-        "limiar calibrado no percentil cinco da distribuição interna ao próprio treino, de "
-        "modo que a fração de compostos de treino considerada atípica é conhecida e "
+        "limiar calibrado no percentil cinco da distribuição interna ao próprio treino. "
+        "Assim, a fração de compostos de treino considerada atípica foi conhecida e "
         "declarada."
     )
     document.body(
         "A triagem prospectiva foi aplicada a uma biblioteca externa de diversidade, com "
-        "remoção prévia de compostos já ensaiados contra EGFR. Os filtros de druglikeness "
-        "foram calibrados medindo as propriedades dos inibidores de EGFR aprovados, e não "
-        "importados como regra genérica "
+        "remoção prévia de compostos já ensaiados contra EGFR. Os filtros de semelhança a "
+        "fármacos foram calibrados pelas propriedades medidas nos inibidores de EGFR "
+        "aprovados, sem importar regra genérica "
         "[[lipinski2001rule;veber2002oral;bickerton2012qed;ertl2009sascore]]. "
-        "O catálogo PAINS [[baell2010pains]] é aplicado; o de Brenk "
-        "[[brenk2008lessons]] passou a ser reportado e não aplicado, pelo motivo medido na "
-        "seção de resultados. O funil verifica, a cada execução, que os fármacos de "
-        "referência sobrevivem aos critérios."
+        "O catálogo de compostos de interferência em ensaios, “pan-assay interference "
+        "compounds” [PAINS] [[baell2010pains]], foi aplicado. O de Brenk "
+        "[[brenk2008lessons]] foi apenas reportado, pelo motivo medido na "
+        "seção de resultados. O funil verificou, a cada execução, que os fármacos de "
+        "referência sobreviviam aos critérios."
     )
 
+    document.mute(_GENERIC)
     document.subsection("O algoritmo")
     document.body(
-        "As três rotinas abaixo são o núcleo do que foi executado, extraídas por "
-        "introspecção do código-fonte que produziu os resultados — e não transcritas, de "
-        "modo que não podem divergir dele. A primeira decide quais alvos de predição "
-        "existem; a segunda monta a partição; a terceira é o laço de validação cruzada "
+        "As três rotinas abaixo constituíram o núcleo do que foi executado, extraídas por "
+        "introspecção do código-fonte que produziu os resultados, sem transcrição, e por "
+        "isso idênticas a ele. A primeira decidiu quais alvos de predição "
+        "existiam; a segunda montou a partição; a terceira foi o laço de validação cruzada "
         "aninhada propriamente dito."
     )
     document.code_listing(
@@ -518,8 +589,8 @@ def write_implementation(document: TccDocument, context: ResultsContext) -> None
     )
     document.code_listing(
         "Listagem 3. Laço de validação cruzada aninhada, com a busca interna orçada. O "
-        "orçamento de candidatos é o mesmo para todos os algoritmos, que é a condição "
-        "para a comparação ser justa.",
+        "orçamento de candidatos foi o mesmo para todos os algoritmos clássicos, que é a "
+        "condição para a comparação ser justa.",
         _source_of(nested_cross_validate, keep=95),
     )
 
@@ -527,45 +598,52 @@ def write_implementation(document: TccDocument, context: ResultsContext) -> None
     document.body(
         "A contribuição de cada atributo para as predições foi quantificada por valores de "
         "Shapley [[lundberg2017shap]], pelo estimador exato para modelos baseados em árvore "
-        "[[lundberg2020treeshap]], no modo interventional e com distribuição de referência "
-        "explícita — que devolve valores de Shapley em relação a uma referência declarada, "
-        "ao contrário do modo dependente de caminho, cujas esperanças condicionais não são "
-        "valores de Shapley no sentido usual. A soma das atribuições é conferida contra a "
-        "predição a cada braço; quando a conferência reprova, o braço recua para um "
-        "explicador por permutação, agnóstico ao modelo, e o explicador efetivamente usado "
-        "é reportado junto do resultado. Toda a parametrização vive em um único arquivo de "
-        "configuração e a semente global é 42. Cada figura grava, ao lado de si, um registro "
-        "de proveniência com o resumo criptográfico do arquivo de origem, o número de "
-        "observações plotadas e as versões das bibliotecas, listadas no Apêndice A. A "
-        "geração dos documentos recalcula esse resumo e reprova a entrega se alguma "
-        "figura embutida tiver vindo de uma versão anterior da sua fonte. "
-        "As referências bibliográficas passaram por resolução de identificador digital "
-        "contra registros externos, com exceção das obras que não emitem identificador "
-        "— atas de conferência e periódicos como o JMLR —, conferidas na página oficial "
-        "e declaradas como tais no relatório de verificação. Esse portão confere que a "
-        "obra citada existe e é a que se supunha; ele não confere que ela sustente a "
-        "afirmação onde está, o que permanece responsabilidade do autor. "
+        "[[lundberg2020treeshap]], no modo “interventional” e com distribuição de referência "
+        "explícita. Esse modo devolve valores de Shapley em relação a uma referência "
+        "declarada, ao contrário do modo dependente de caminho, cujas esperanças "
+        "condicionais não são valores de Shapley no sentido usual. A soma das atribuições "
+        "foi conferida contra a predição em cada braço. Quando a conferência reprovava, o "
+        "braço recuava para um explicador por permutação, agnóstico ao modelo, e o "
+        "explicador efetivamente usado foi reportado junto do resultado. Toda a "
+        "parametrização ficou em um único arquivo de configuração, e a semente global foi "
+        "42. Cada figura gravou, ao lado de si, um registro de proveniência com o resumo "
+        "criptográfico do arquivo de origem, o número de observações plotadas e as versões "
+        "das bibliotecas, listadas no Apêndice A. A geração dos documentos recalculou esse "
+        "resumo e reprovaria a entrega se alguma figura embutida viesse de versão anterior "
+        "da fonte. As referências bibliográficas passaram por resolução de identificador "
+        "digital contra registros externos. As obras sem identificador, como atas de "
+        "conferência e periódicos como o Journal of Machine Learning Research [JMLR], foram "
+        "conferidas na página oficial e declaradas no relatório de verificação. Esse "
+        "portão conferiu que a obra citada existe e é a pretendida, mas não que sustente a "
+        "afirmação onde aparece, o que permaneceu responsabilidade do autor. "
         "O processamento numérico usou NumPy [[harris2020numpy]], pandas "
         "[[mckinney2010pandas]] e SciPy [[virtanen2020scipy]], e as figuras, Matplotlib "
         "[[hunter2007matplotlib]]."
     )
-    document.page_break()
+    document.mute(False)
+    document.body(
+        "As declarações de disponibilidade de dados e de código, de conflito de interesse, "
+        "de financiamento e de uso de inteligência artificial generativa constam no Apêndice"
+        + ("." if _GENERIC else " C.")
+    )
+    if not _GENERIC:  # a versão condensada segue direto para os Resultados
+        document.page_break()
 
 
 def write_results(document: TccDocument, context: ResultsContext) -> None:
     """Escreve Resultados e Discussão (item 16.5)."""
     document.section("Resultados e Discussão")
 
-    document.subsection("Curadoria e composição do conjunto")
+    document.subsection("Origem e curadoria dos dados")
     document.body(
         f"O funil de curadoria partiu de {_count(context.n_raw_records())} registros e produziu "
         f"{_count(context.n_curated())} compostos únicos (Figura {document.figure_count + 1}). "
         "As duas etapas de maior "
         "perda foram a deduplicação por identificador estrutural, esperada porque o mesmo "
         "composto costuma ser ensaiado em vários trabalhos, e a exigência de concordância "
-        "entre réplicas. Esta última é a que mais separa este conjunto de uma extração "
-        "direta do repositório: descartar medidas irreconciliáveis reduz o tamanho da "
-        "amostra, mas remove ruído que nenhum descritor poderia explicar "
+        "entre réplicas. Esta última foi a que mais separou este conjunto de uma extração "
+        "direta do repositório: descartar medidas irreconciliáveis reduziu o tamanho da "
+        "amostra, mas removeu ruído que nenhum descritor poderia explicar "
         "[[landrum2024noise]]."
     )
     figure = context.figure("fig01_funil_curadoria")
@@ -575,7 +653,7 @@ def write_results(document: TccDocument, context: ResultsContext) -> None:
             "Funil de curadoria das bioatividades de EGFR, com a quantidade remanescente "
             "após cada critério. As barras em cor distinta marcam a mudança da unidade de "
             "contagem, de registros de bioatividade para compostos únicos",
-            source="Dados originais da pesquisa",
+            source="Resultados originais da pesquisa",
             width_cm=13.5,
         )
 
@@ -586,24 +664,22 @@ def write_results(document: TccDocument, context: ResultsContext) -> None:
         detalhe = ""
         if isinstance(mediana, (int, float)) and isinstance(fracao, (int, float)):
             detalhe = (
-                f" A mediana de pIC50 é {context.number(float(mediana), 1)} e "
-                f"{context.number(100 * float(fracao), 1)}% dos compostos ficam acima do "
-                "limiar de atividade, de modo que o conjunto é desbalanceado a favor dos "
-                "ativos — consequência de os dados virem de programas de otimização, que "
-                "publicam mais o que funciona."
+                f" A mediana de pIC50 foi {context.number(float(mediana), 1)} e "
+                f"{context.number(100 * float(fracao), 1)}% dos compostos ficaram acima do "
+                "limiar de atividade. O conjunto foi desbalanceado a favor dos ativos, o que "
+                "refletiu a origem dos dados em programas de otimização, que publicam mais o "
+                "que funciona."
             )
         document.body(
-            f"A distribuição de potência do conjunto curado aparece na Figura "
+            f"A distribuição de potência do conjunto curado foi apresentada na Figura "
             f"{document.figure_count + 1}, com o "
-            f"limiar de binarização marcado.{detalhe} É esse desbalanceamento que motiva "
-            "reportar o coeficiente de correlação de Matthews e a precisão média ao lado "
-            "da área sob a curva ROC [[chicco2020mcc;saito2015prcurve]]."
+            f"limiar de binarização marcado.{detalhe}"
         )
         document.figure(
             figure,
             "Distribuição de pIC50 no conjunto curado, com o limiar de binarização da "
             "atividade assinalado",
-            source="Dados originais da pesquisa",
+            source="Resultados originais da pesquisa",
             width_cm=12.5,
         )
 
@@ -614,15 +690,15 @@ def write_results(document: TccDocument, context: ResultsContext) -> None:
         if isinstance(variancia, (int, float)):
             percentual = context.number(100 * float(variancia), 1)
             ressalva = (
-                f" As duas primeiras componentes explicam {percentual}% "
-                "da variância, o que é pouco e precisa ser dito: a projeção serve para ver "
-                "que ativos e inativos ocupam a mesma região, e não para medir distância "
-                "entre compostos — a fração de variância retida não sustenta leitura "
-                "métrica. A separabilidade real está nos modelos, não neste plano."
+                f" As duas primeiras componentes explicaram {percentual}% "
+                "da variância, fração pequena. A projeção serviu para mostrar que ativos e "
+                "inativos ocupavam a mesma região, sem sustentar leitura métrica da distância "
+                "entre compostos. A separabilidade esteve nos modelos, e não nesse plano."
             )
         document.body(
             "A projeção do espaço químico sobre as duas primeiras componentes principais "
-            f"dos fingerprints ECFP4 aparece na Figura {document.figure_count + 1}.{ressalva}"
+            f"dos fingerprints ECFP4 foi apresentada na Figura {document.figure_count + 1}."
+            f"{ressalva}"
         )
         document.figure(
             figure,
@@ -635,39 +711,38 @@ def write_results(document: TccDocument, context: ResultsContext) -> None:
     figure = context.figure("fig04_series_analogas")
     if figure:
         document.body(
-            "A estrutura de séries de análogos do conjunto é pronunciada e fundamenta o "
+            "A estrutura de séries de análogos do conjunto foi pronunciada e fundamentou o "
             f"esquema de partição por esqueleto (Figura {document.figure_count + 1}): "
             f"{context.scaffold_concentration_sentence()}. A "
             "similaridade mediana de um "
-            "composto aos seus cinco vizinhos mais próximos é alta, o que significa que, sob "
-            "partição aleatória, praticamente todo composto de teste tem análogos próximos "
-            "no treino — exatamente a condição em que métodos de vizinhança são difíceis de "
-            "superar [[janela2022simple]]."
+            "composto aos seus cinco vizinhos mais próximos foi alta. Sob partição "
+            "aleatória, praticamente todo composto de teste tinha análogos próximos no "
+            "treino, condição em que métodos de vizinhança são difíceis de superar "
+            "[[janela2022simple]]."
         )
         document.figure(
             figure,
-            "Estrutura de séries de análogos do conjunto curado. (a) distribuição do número "
+            "Estrutura de séries de análogos do conjunto curado. A, distribuição do número "
             "de compostos por esqueleto molecular, em escala logarítmica nos dois eixos; "
-            "(b) distribuição da similaridade de Tanimoto de cada composto aos seus cinco "
+            "B, distribuição da similaridade de Tanimoto de cada composto aos seus cinco "
             "vizinhos mais próximos, calculada sobre ECFP4",
             source="Resultados originais da pesquisa",
             width_cm=15.5,
         )
 
-    document.subsection("Validação do protocolo de ancoragem")
+    document.subsection("Ancoragem molecular")
     table = context.docking_rmsd_table()
     if table is not None:
         document.body(
             "Os três estados conformacionais reproduziram a pose cristalográfica dentro do "
             "critério de dois ångström, e todas as poses retidas passaram na verificação de "
-            "plausibilidade física (Tabela 1). Dois ajustes foram necessários e ficam "
-            "registrados como parte do protocolo: a caixa de grade inicial, de 22,5 ångström "
-            "de aresta, era pequena para o maior dos ligantes cristalográficos, cujo raio "
-            "máximo a partir do próprio centroide é de 11,2 ångström; e o número de corridas "
-            "independentes precisou subir de vinte para cinquenta para que a amostragem "
-            "convergisse nesse mesmo caso. Sem a exigência de reancoragem, nenhum dos dois "
-            "problemas teria aparecido — o programa produz um valor de energia de qualquer "
-            "forma."
+            "plausibilidade física (Tabela 1). Dois ajustes foram incorporados ao protocolo. "
+            "A caixa de grade inicial, de 22,5 ångström de aresta, era pequena para o maior "
+            "dos ligantes cristalográficos, cujo raio máximo a partir do próprio centroide "
+            "foi de 11,2 ångström. O número de corridas independentes subiu de vinte para "
+            "cinquenta para que a amostragem convergisse nesse mesmo caso. Sem a exigência "
+            "de reancoragem, nenhum dos dois problemas teria aparecido, pois o programa "
+            "produz um valor de energia em qualquer circunstância."
         )
         document.table(
             table,
@@ -676,10 +751,9 @@ def write_results(document: TccDocument, context: ResultsContext) -> None:
             note="RMSD: desvio quadrático médio da pose de menor energia em relação à pose "
             "cristalográfica, com correção de simetria; o critério de aprovação é RMSD "
             "inferior a 2,0 Å",
-            numeric_columns={"ΔG (kcal mol-1)", "RMSD do redocking (Å)"},
         )
 
-    document.subsection("Efeito da representação e do algoritmo")
+    document.subsection("Representações moleculares e modelagem")
     document.body(
         f"Foram avaliadas {_count(context.n_combinations())} combinações de representação, "
         "algoritmo, tarefa e esquema de partição. A melhor combinação para classificação sob "
@@ -687,13 +761,14 @@ def write_results(document: TccDocument, context: ResultsContext) -> None:
         f"{context.describe_best('classification', 'random', 'roc_auc', 'AUC-ROC')}; sob "
         "partição por esqueleto, "
         f"{context.describe_best('classification', 'scaffold', 'roc_auc', 'AUC-ROC')}. A "
-        "comparação com trabalhos anteriores sobre o mesmo alvo precisa levar em conta o "
-        "esquema de partição: sob partição por esqueleto, valores de coeficiente de "
+        "comparação com trabalhos anteriores sobre o mesmo alvo exigiu considerar o "
+        "esquema de partição. Sob partição por esqueleto, valores de coeficiente de "
         "determinação entre 0,40 e 0,59 já foram reportados para EGFR "
         "[[alshehade2026]], e grades amplas de representação contra algoritmo sobre alvos "
-        "oncológicos convergem para desempenho da mesma ordem [[acosta2026]]. As "
-        f"Figuras {document.figure_count + 1} e {document.figure_count + 2} trazem o "
-        "desempenho por representação e por combinação."
+        "oncológicos convergiram para desempenho da mesma ordem [[acosta2026]]. O "
+        "desempenho por representação foi apresentado na Figura "
+        f"{document.figure_count + 1} e o desempenho por combinação, na Figura "
+        f"{document.figure_count + 2}."
     )
     for name, caption in (
         (
@@ -710,7 +785,8 @@ def write_results(document: TccDocument, context: ResultsContext) -> None:
         figure = context.figure(name)
         if figure:
             plotted = context.figure_n_plotted(name)
-            quantidade = f" ({plotted} combinações)" if plotted else ""
+            unidade = "representações" if name.startswith("representacoes") else "combinações"
+            quantidade = f" ({plotted} {unidade})" if plotted else ""
             document.figure(
                 figure,
                 caption
@@ -725,25 +801,28 @@ def write_results(document: TccDocument, context: ResultsContext) -> None:
 
     document.body(
         f"{context.secondary_metrics_sentence('classification', 'scaffold')}. O "
-        "coeficiente de correlação de Matthews e a precisão média são reportados porque "
-        "o conjunto é desbalanceado, e nesse regime a acurácia e a própria AUC-ROC "
+        "coeficiente de correlação de Matthews e a precisão média foram reportados pelo "
+        "desbalanceamento do conjunto, regime em que a acurácia e a própria AUC-ROC "
         "sobrestimam o desempenho [[chicco2020mcc;chicco2023mccauc;saito2015prcurve]]."
     )
     document.body(f"{context.secondary_metrics_sentence('regression', 'scaffold')}.")
 
     figura_cd = context.figure("cd__classification__scaffold__model")
     if figura_cd:
+        n_combinacoes = _count(context.posthoc_n_items("classification", "scaffold"))
+        n_algoritmos = _count(
+            context.posthoc_n_items("classification", "scaffold", "model")
+        )
         document.body(
-            "Agregando por algoritmo, em vez de por combinação, o quadro muda e vale "
-            "registrar: "
+            "Ao agregar por algoritmo, em vez de por combinação, o quadro mudou. "
             f"{context.posthoc_sentence('classification', 'scaffold', 'model')} O contraste "
-            "entre os dois níveis não é contradição, e sim consequência do número de "
-            "comparações: a diferença crítica cresce com a quantidade de itens comparados, "
-            "de modo que 187 combinações produzem uma faixa larga o bastante para conter "
-            "referências triviais, ao passo que 19 algoritmos produzem uma faixa em que "
-            f"elas não cabem. O diagrama de diferença crítica (Figura "
-            f"{document.figure_count + 1}) mostra a faixa: "
-            "algoritmos ligados pela barra horizontal não são distinguíveis entre si ao "
+            "entre os dois níveis decorreu do número de comparações. A diferença crítica "
+            f"cresce com a quantidade de itens comparados: {n_combinacoes} combinações "
+            f"produziram uma faixa larga o bastante para conter referências triviais, "
+            f"enquanto {n_algoritmos} algoritmos "
+            "produziram uma faixa em que elas não couberam. O diagrama de diferença crítica "
+            f"(Figura {document.figure_count + 1}) mostrou a faixa, e "
+            "algoritmos ligados pela barra horizontal não foram distinguíveis entre si ao "
             "nível declarado."
         )
         document.figure(
@@ -754,25 +833,31 @@ def write_results(document: TccDocument, context: ResultsContext) -> None:
             source="Resultados originais da pesquisa",
             note=(
                 "A diferença crítica do pós-hoc de Nemenyi cresce com o número de itens "
-                "comparados; o mesmo teste sobre as 187 combinações produz uma faixa muito "
-                "mais larga"
+                f"comparados; o mesmo teste sobre as {n_combinacoes} combinações produz uma "
+                "faixa muito mais larga"
             ),
             width_cm=13.0,
         )
 
     document.subsection("Aprendizado profundo contra algoritmos clássicos")
     document.body(
-        "O eixo profundo foi avaliado sobre as duas tarefas de bioatividade, nos mesmos "
-        "folds e sob os mesmos dois esquemas de partição das combinações clássicas. O "
-        "resultado é uniforme: "
+        "O eixo profundo foi avaliado sobre as duas tarefas de bioatividade, nas mesmas "
+        "partições externas e sob os mesmos dois esquemas de partição das combinações "
+        "clássicas. O protocolo, porém, não foi idêntico: as redes usaram hiperparâmetros "
+        "de referência fixos, sem busca, e semente única, enquanto cada combinação "
+        "clássica passou por busca com validação cruzada interna. O confronto pôs a "
+        "melhor de muitas combinações ajustadas contra poucas redes sem ajuste e "
+        "mediu a vantagem desse arranjo, não o teto das arquiteturas profundas. O "
+        "resultado foi uniforme: "
         f"{context.deep_vs_classic_sentence()}. A "
-        "arquitetura que lidera o eixo profundo não é uma rede de grafo nem um "
-        "transformador pré-treinado, e sim o perceptron sobre fingerprint de subestrutura "
-        "— isto é, a arquitetura profunda que menos aprende representação e mais se apoia "
-        "na representação fornecida. A rede de filtros contínuos sobre coordenadas e o "
+        "arquitetura líder é o perceptron sobre fingerprint de subestrutura, e não uma "
+        "rede de grafo ou um transformador pré-treinado, e é a arquitetura profunda que "
+        "menos aprende representação e mais se apoia na representação fornecida. A rede "
+        "de filtros contínuos sobre coordenadas e o "
         "transformador pré-treinado sobre a representação linear ficaram nas últimas "
-        f"posições. A Tabela {document.table_count + 1} traz o confronto por alvo e "
-        f"esquema; a Figura {document.figure_count + 1}, o mesmo quadro em gráfico."
+        f"posições. O confronto por alvo e esquema foi apresentado na Tabela "
+        f"{document.table_count + 1}, e o mesmo quadro em gráfico, na Figura "
+        f"{document.figure_count + 1}."
     )
     tabela_profundo = context.deep_vs_classic_table()
     if tabela_profundo is not None:
@@ -784,13 +869,14 @@ def write_results(document: TccDocument, context: ResultsContext) -> None:
             note="Diferença positiva favorece a combinação clássica",
         )
     document.body(
-        "O achado é consistente com o que a literatura reporta para conjuntos desta ordem "
-        "de tamanho: a vantagem de arquiteturas profundas sobre descritores consolidados "
+        "O achado foi consistente com o que a literatura reporta para conjuntos desta ordem "
+        "de tamanho. A vantagem de arquiteturas profundas sobre descritores consolidados "
         "depende do volume de dados e não se manifesta em poucos milhares de compostos "
-        "[[jiang2021could;mayr2018large;robinson2020validating]]. Ele também não contradiz o "
-        "resto deste trabalho — contradiria se o eixo profundo tivesse sido avaliado sob "
-        "outro protocolo, e foi avaliado sob o mesmo. O eixo profundo não cobriu os alvos "
-        "de energia de ancoragem, e essa lacuna é escopo declarado, não resultado."
+        "[[jiang2021could;mayr2018large;robinson2020validating]]. O eixo profundo não "
+        "cobriu os alvos de energia de ancoragem, por escopo declarado. A conclusão valeu "
+        "apenas para a configuração de referência, sem ajuste de hiperparâmetros, e uma "
+        "busca dedicada poderia reduzir a diferença. O confronto por alvo e esquema de "
+        f"partição aparece em gráfico na Figura {document.figure_count + 1}."
     )
     figura_profundo = context.figure("classico_vs_profundo__classification")
     if figura_profundo:
@@ -805,16 +891,19 @@ def write_results(document: TccDocument, context: ResultsContext) -> None:
     document.subsection("Custo de generalizar para quimiotipos novos")
     document.body(
         "A troca da partição aleatória pela partição por esqueleto custou "
-        f"{context.split_penalty('classification', 'AUC-ROC')}. Essa diferença é a estimativa "
-        "direta de quanto do desempenho aparente decorre de interpolação dentro de séries de "
-        "análogos, e é o número que deveria acompanhar qualquer métrica reportada sobre "
-        "conjunto extraído de repositório público. Convém registrar que a partição por "
-        "esqueleto também não é isenta de otimismo: análises sobre dezenas de conjuntos "
-        "mostram que ela ainda superestima o desempenho prospectivo "
-        "[[guo2024scaffold;vantilborg2022exposing]], de modo que o valor sob partição por "
-        "esqueleto deve ser lido como um teto, não como uma estimativa não enviesada. "
-        f"A Figura {document.figure_count + 1} põe os dois esquemas um contra o outro, "
-        "combinação a combinação."
+        f"{context.split_penalty('classification', 'AUC-ROC')}. Essa diferença estimou "
+        "quanto do desempenho aparente decorreu de interpolação dentro de "
+        "séries de análogos. A partição por esqueleto também introduziu "
+        "deslocamento de domínio, e os pares de combinações comparados compartilharam "
+        "os mesmos compostos e partições, de modo que o valor-p do pareamento descreveu "
+        "consistência e não independência. Esse valor deve acompanhar qualquer "
+        "métrica reportada sobre conjunto extraído de repositório público. A partição por "
+        "esqueleto tampouco é isenta de otimismo: análises sobre "
+        "dezenas de conjuntos mostram que ela ainda superestima o desempenho prospectivo "
+        "[[guo2024scaffold;vantilborg2022exposing]]. O valor sob partição por "
+        "esqueleto deve ser lido como um teto, e não como uma estimativa não enviesada. "
+        "Os dois esquemas foram contrapostos, combinação a combinação, na Figura "
+        f"{document.figure_count + 1}."
     )
     figure = context.figure("esquema_particao__classification")
     if figure:
@@ -832,7 +921,7 @@ def write_results(document: TccDocument, context: ResultsContext) -> None:
     if alvos:
         document.body(
             "A energia livre de ligação estimada pela ancoragem entrou como terceiro tipo "
-            f"de alvo, um por conformação de receptor, somando {len(alvos)} alvos de "
+            f"de alvo, um por conformação de receptor, somando {_count(len(alvos))} alvos de "
             "regressão avaliados sob o mesmo delineamento das tarefas de bioatividade. "
             "Sob partição por esqueleto, "
             f"{context.docking_targets_sentence('scaffold')}."
@@ -840,12 +929,12 @@ def write_results(document: TccDocument, context: ResultsContext) -> None:
         # Três alvos separados não são três alvos independentes, e a diferença importa:
         # sem esta medida o leitor conta três resultados onde há substancialmente um.
         document.body(
-            "Os três valores são próximos, e a proximidade tem explicação: "
-            f"{context.receptor_agreement_sentence()}. Os alvos são, portanto, separados "
-            "mas não independentes — o que qualifica a leitura dos três R² lado a lado e "
-            "indica que a conformação do receptor altera a energia absoluta mais do que a "
+            "Os três valores foram próximos, e "
+            f"{context.receptor_agreement_sentence()}. Os alvos foram, portanto, separados "
+            "mas não independentes, o que qualificou a leitura dos três R² lado a lado e "
+            "indicou que a conformação do receptor alterou a energia absoluta mais do que a "
             "ordenação dos ligantes. Para efeito de triagem, que usa a ordenação, um "
-            f"receptor responde quase o mesmo que os três (Figura "
+            f"receptor respondeu quase o mesmo que os três (Figura "
             f"{document.figure_count + 1})."
         )
         figura_receptores = context.figure("concordancia_receptores")
@@ -858,25 +947,26 @@ def write_results(document: TccDocument, context: ResultsContext) -> None:
                 width_cm=11.0,
             )
         document.body(
-            "O contraste com a regressão de potência é o resultado que essa comparação "
-            "produz. A energia de ancoragem é predita com folga acima do que se obtém para "
-            "o pIC50, e a explicação não é que o modelo seja melhor: o escore de ancoragem "
-            "é uma função determinística da estrutura do ligante e da grade do receptor, "
-            "sem ruído experimental, enquanto a potência medida carrega a incerteza entre "
-            "ensaios que a literatura estima em torno de sete décimos de unidade "
-            "logarítmica [[kalliokoski2013ic50;landrum2024noise]]. A diferença entre as "
-            "duas alturas é, portanto, uma estimativa do teto que o ruído de rótulo impõe a "
-            "qualquer modelo de relação estrutura-atividade sobre dados de repositório."
+            "A energia de ancoragem foi predita com folga acima do que se obteve "
+            "para o pIC50. O escore de "
+            "ancoragem é uma função determinística da estrutura do ligante e da grade do "
+            "receptor, sem ruído experimental. A potência medida, ao contrário, carrega a "
+            "incerteza entre ensaios que a literatura estima em torno de sete décimos de "
+            "unidade logarítmica [[kalliokoski2013ic50;landrum2024noise]]. A diferença entre "
+            "as duas alturas foi compatível com o ruído de rótulo, mas não o isolou. A "
+            "heterogeneidade de variantes de EGFR entre ensaios e o tamanho molecular, que "
+            "se correlacionou mais com o ΔG do que com o pIC50, "
+            "contribuíram para a mesma diferença."
         )
         document.body(
-            "A separação entre famílias de representação também inverteu. Nos alvos de "
+            "A separação entre famílias de representação também se inverteu. Nos alvos de "
             "bioatividade venceram fingerprints de subestrutura; nos de ancoragem, os "
-            "descritores contínuos do bloco bidimensional. É coerente com o que cada "
-            "grandeza mede: o escore de ancoragem depende de volume, área de superfície e "
-            "flexibilidade, que são contínuas, ao passo que a atividade depende do "
-            "reconhecimento de motivos estruturais discretos. A Figura "
-            f"{document.figure_count + 1} compara a predizibilidade dos alvos de "
-            "regressão sob os dois esquemas."
+            "descritores contínuos do bloco bidimensional. O resultado foi coerente com o "
+            "que cada grandeza mede. O escore de ancoragem depende de volume, área de "
+            "superfície e flexibilidade, grandezas contínuas, enquanto a atividade "
+            "depende do reconhecimento de motivos estruturais discretos. A predizibilidade "
+            "dos alvos de regressão sob os dois esquemas foi comparada na Figura "
+            f"{document.figure_count + 1}."
         )
         figura = context.figure("predizibilidade_alvos")
         if figura:
@@ -895,29 +985,28 @@ def write_results(document: TccDocument, context: ResultsContext) -> None:
 
     document.subsection("A energia de ancoragem acrescenta informação?")
     document.body(
-        "Responder se o escore é predizível não responde se ele é útil. Para medir o ganho "
-        "incremental, o papel do ΔG foi invertido — de variável-resposta para atributo — e "
+        "A predizibilidade do escore não implica utilidade. Para medir o ganho "
+        "incremental, o ΔG passou de variável-resposta a atributo, e "
         "a predição de potência foi repetida com e sem as colunas de energia, sobre "
-        "exatamente o mesmo subconjunto de compostos, com o mesmo orçamento de busca e nos "
-        "mesmos folds. Os dois esquemas de partição foram executados: "
+        "exatamente o mesmo subconjunto de compostos, com o mesmo orçamento de busca e nas "
+        "mesmas partições. Os dois esquemas de partição foram executados: "
         f"{context.incremental_sentence()}."
     )
     document.body(
-        "O controle negativo é o que torna a leitura conclusiva. A energia real supera a "
-        "embaralhada nos dois esquemas, na significância reportada acima — ou seja, o "
-        "estimador distingue a energia real da permutada, e o ΔG não é ruído. O que o "
-        "resultado mostra é outra coisa: a informação que a energia carrega já está "
-        "inteiramente contida nos descritores do ligante. Isso é consistente com a própria "
-        "predizibilidade medida na seção anterior: um escore que se deixa reconstruir a "
-        "partir da estrutura não tem como acrescentar informação a um modelo que já a usa."
+        "No controle negativo, a energia real superou a embaralhada nos dois esquemas, na "
+        "significância reportada no incremento. O estimador distinguiu, portanto, a energia "
+        "real da permutada, e o ΔG não foi ruído. Ainda assim, a informação que a energia "
+        "carrega já estava contida nos descritores do ligante, no que o delineamento mede "
+        "(dois algoritmos de árvores de decisão). Isso foi consistente com a própria "
+        "predizibilidade medida na seção anterior: um escore que pode ser reconstruído a "
+        "partir da estrutura não acrescenta informação a um modelo que já a usa."
     )
     document.body(
-        "A consequência prática é direta e mensurável em tempo de máquina. A campanha de "
-        "ancoragem consumiu dias de processamento em unidade gráfica para produzir um ganho "
-        "nulo na predição de potência. Um pipeline de triagem que pretenda usar ancoragem "
-        "como atributo deveria medir esse ganho antes de pagá-lo. A Figura "
-        f"{document.figure_count + 1} contrasta o ganho real com o do controle "
-        "embaralhado."
+        "A campanha de ancoragem consumiu processamento substancial em unidade gráfica e "
+        "produziu ganho mediano negativo, da ordem de 10⁻³ em R², na predição de "
+        "potência. Um fluxo de triagem que pretenda usar ancoragem como atributo deve "
+        "medir esse ganho antes. O ganho real foi contrastado com o do controle "
+        f"embaralhado na Figura {document.figure_count + 1}."
     )
     figura = context.figure("incremento_ancoragem")
     if figura:
@@ -930,30 +1019,33 @@ def write_results(document: TccDocument, context: ResultsContext) -> None:
             width_cm=11.0,
         )
 
+    document.mute(_GENERIC)
     document.subsection("Controles e poder dos testes")
     document.body(
-        "Duas limitações de poder precisam ser declaradas antes de qualquer leitura "
-        "inferencial dos resultados acima, porque ambas restringem o que pode ser "
-        f"afirmado. A primeira é que {context.posthoc_power_sentence()}. A segunda é que "
-        f"{context.contrast_power_sentence('classification')}."
+        "Duas limitações de poder restringiram o que podia ser afirmado nos resultados "
+        f"acima. A primeira foi que {context.posthoc_power_sentence()}. A segunda foi "
+        f"que {context.contrast_power_sentence('classification')}."
     )
     document.body(
-        "Nenhuma das duas decorre de escolha metodológica corrigível: a primeira vem do "
-        "número de combinações comparadas, a segunda é consequência aritmética do número de "
-        "partições externas. Aumentar as partições mudaria o delineamento inteiro. O que "
-        "elas determinam é onde a inferência dirigida pode repousar — e a resposta é no "
-        "controle por embaralhamento de rótulos e no contraste entre esquemas de partição, "
-        f"que têm poder de sobra. A Tabela {document.table_count + 1} e a Figura "
-        f"{document.figure_count + 1} reportam o primeiro deles."
+        "Nenhuma das duas decorreu de escolha metodológica corrigível: a primeira veio do "
+        "número de combinações comparadas, e a segunda, por consequência aritmética, do "
+        "número de partições externas. Aumentar as partições mudaria o delineamento "
+        "inteiro. A inferência dirigida apoiou-se, por isso, no controle por "
+        "embaralhamento de rótulos e no contraste entre esquemas de partição, "
+        "que tiveram poder de sobra. O primeiro foi reportado na Tabela "
+        f"{document.table_count + 1}"
+        + ("." if _GENERIC else f" e na Figura {document.figure_count + 1}.")
     )
     tabela = context.scrambling_table()
     if tabela is not None:
         document.body(
             "No controle por embaralhamento, o modelo de melhor desempenho de cada braço foi "
             "reajustado sobre rótulos permutados globalmente, mantendo o agrupamento apenas "
-            "para montar as partições. A permutação global é o que destrói a associação "
-            f"entre estrutura e rótulo, inclusive a que vem do esqueleto. O resultado: "
-            f"{context.scrambling_sentence()}."
+            "para montar as partições. A permutação global destruiu a associação "
+            f"entre estrutura e rótulo, inclusive a que veio do esqueleto. O resultado "
+            f"está na Tabela {document.table_count + 1}"
+            + ("" if _GENERIC else f" e na Figura {document.figure_count + 1}")
+            + f": {context.scrambling_sentence()}."
         )
         document.table(
             tabela,
@@ -961,8 +1053,11 @@ def write_results(document: TccDocument, context: ResultsContext) -> None:
             "nula obtida por permutação",
             source="Resultados originais da pesquisa",
             note="O valor-p reportado é o piso alcançável com o número de permutações "
-            "executadas; nenhuma permutação igualou ou superou o observado",
+            "executadas; nenhuma permutação igualou ou superou o observado. O escore observado "
+            "vem do reajuste do melhor modelo sobre os rótulos reais e pode diferir "
+            "ligeiramente do desempenho da validação aninhada",
         )
+    document.mute(_GENERIC)
     figura = context.figure("controle_embaralhamento")
     if figura:
         document.figure(
@@ -976,13 +1071,13 @@ def write_results(document: TccDocument, context: ResultsContext) -> None:
 
     document.subsection("Controle de viés de tamanho molecular")
     document.body(
-        "Propriedades de tamanho e lipofilicidade correlacionam-se com a potência "
-        f"experimental: {context.size_bias_sentence()}. Reportar essa correlação é o controle "
-        "que impede interpretar como reconhecimento molecular específico aquilo que é, em "
-        "parte, efeito de tamanho, e é também a razão de o descritor constitucional entrar na "
-        "comparação como piso explícito. A magnitude observada indica que a propriedade "
-        "isolada não substitui um modelo, mas que qualquer ganho abaixo dessa ordem de "
-        "grandeza precisa ser interpretado com cautela."
+        "Propriedades de tamanho e lipofilicidade se correlacionaram com a potência "
+        f"experimental: {context.size_bias_sentence()}. Essa correlação serviu de "
+        "controle contra a leitura, como reconhecimento molecular específico, de um efeito "
+        "que era em parte de tamanho, e justificou a entrada do descritor "
+        "constitucional na comparação como piso explícito. A propriedade isolada não "
+        "substituiu um modelo, mas qualquer ganho abaixo dessa ordem de grandeza exigiu "
+        "cautela na interpretação."
     )
 
     document.subsection("Interpretabilidade")
@@ -995,14 +1090,14 @@ def write_results(document: TccDocument, context: ResultsContext) -> None:
         )
         document.body(
             f"{context.interpretability_sentence('classification', scheme)} A ordenação "
-            f"aparece na Figura {document.figure_count + 1}. A leitura tem três limites que "
-            "precisam ser explicitados: os valores de Shapley explicam o modelo, não a "
-            "natureza — se o modelo aprendeu um atalho, a atribuição descreve fielmente o "
-            "atalho —; descritores correlacionados dividem crédito entre si, de modo que o "
-            "ranking deve ser lido por famílias de descritor e não por posições individuais; "
-            "e um índice topológico agregado é compatível com muitos sistemas de anel ao "
-            "mesmo tempo, de modo que traduzi-lo em um núcleo químico específico seria "
-            "hipótese do autor, não resultado da análise."
+            f"foi apresentada na Figura {document.figure_count + 1}. A leitura teve três "
+            "limites. Os valores de Shapley explicam o modelo e não a natureza: se o modelo "
+            "aprendeu um atalho, a atribuição descreve fielmente o atalho. Descritores "
+            "correlacionados dividem crédito entre si, e a ordenação deve ser lida por "
+            "famílias de descritor e não por posições individuais. Um índice topológico "
+            "agregado é compatível com muitos sistemas de anel ao mesmo tempo, e traduzi-lo "
+            "em um núcleo químico específico seria hipótese do autor, e não resultado da "
+            "análise."
         )
         document.figure(
             figure,
@@ -1017,8 +1112,10 @@ def write_results(document: TccDocument, context: ResultsContext) -> None:
     if tabela_shap is not None:
         document.body(
             "A atribuição foi calculada para todos os alvos, e não apenas para a "
-            "classificação: cada braço tem o seu próprio modelo de melhor desempenho e, "
-            "portanto, a sua própria decomposição. Quanto ao método, "
+            "classificação. Cada braço teve o seu próprio modelo e a sua própria "
+            "decomposição, e esse modelo nem sempre foi o de melhor desempenho do alvo, "
+            "porque o explicador de árvores não se aplica a todas as combinações. Quanto "
+            "ao método, "
             f"{context.explainer_sentence()} (Tabela {document.table_count + 1})."
         )
         document.table(
@@ -1028,45 +1125,45 @@ def write_results(document: TccDocument, context: ResultsContext) -> None:
             source="Resultados originais da pesquisa",
             note=(
                 "A checagem de aditividade confere se a soma das atribuições reproduz a "
-                "predição; quando ela reprova, o braço recua para um explicador exato e "
-                "agnóstico ao modelo"
+                "predição; quando ela reprova, o braço recua para um explicador por permutação, "
+                "agnóstico ao modelo e aproximado"
             ),
         )
         document.body(
-            "Nos três alvos de energia de ancoragem a atribuição recai sobre descritores "
-            "contínuos do bloco bidimensional, o que é coerente com a inversão de famílias "
-            "de representação já reportada: o escore que o modelo reconstrói depende de "
-            "grandezas contínuas, e são elas que a decomposição destaca."
+            "Nos três alvos de energia de ancoragem a atribuição recaiu sobre descritores "
+            "contínuos do bloco bidimensional, o que foi coerente com a inversão de famílias "
+            "de representação já reportada, pois o escore que o modelo reconstrói depende de "
+            "grandezas contínuas."
         )
 
+    document.mute(False)
     document.subsection("Triagem prospectiva")
     funnel = context.screening_funnel_table()
     if funnel is not None:
         document.body(
             f"{context.screening_models_sentence()}. O esquema de partição sob o qual "
-            "o modelo implantado foi escolhido é parte do resultado, e não um detalhe "
-            "de execução: priorizar compostos com um modelo selecionado sob partição "
-            "aleatória contrariaria a própria recomendação deste trabalho."
+            "o modelo implantado foi escolhido fez parte do resultado: priorizar "
+            "compostos com um modelo selecionado sob partição "
+            "aleatória contrariaria a recomendação deste trabalho."
         )
         document.body(
-            f"Sobre os controles positivos, {context.brenk_sentence()}, e "
-            f"{context.brenk_alerts_sentence()}. As duas gerações são sinalizadas por "
-            "motivos diferentes, e o segundo é o que condena o filtro: os inibidores "
-            "reversíveis disparam o alerta de cadeia alifática, que casa com as suas "
-            "cadeias solubilizantes, ao passo que os covalentes disparam o alerta de "
-            "aceptor de Michael, que casa com a acrilamida pela qual eles agem. Um filtro "
-            "que remove um composto por ele carregar o próprio farmacóforo não está "
-            "medindo passivo. É por isso que o catálogo de Brenk entra como anotação e não "
-            "como critério de exclusão."
+            f"Sobre os controles positivos, {context.controls_pass_sentence()}. "
+            f"{_capitalize(context.brenk_sentence())}. "
+            f"{_capitalize(context.brenk_alerts_sentence())}. As duas gerações foram "
+            "sinalizadas por motivos diferentes. Os inibidores reversíveis dispararam o "
+            "alerta de cadeia alifática, que casa com as suas cadeias solubilizantes, e os "
+            "covalentes dispararam o alerta de aceptor de Michael, que casa com a acrilamida "
+            "pela qual agem. O segundo motivo inviabilizou o filtro: remover um composto "
+            "porque ele carrega o próprio farmacóforo não mede passivo. Por isso o catálogo "
+            "de Brenk entrou como anotação e não como critério de exclusão."
         )
         document.body(
-            "A aplicação dos modelos à biblioteca externa expôs uma tensão que é estrutural, "
-            "e não um artefato do procedimento: um composto só é quimiotipo novo por estar "
-            "distante do conjunto de treino, e é exatamente essa distância que o coloca fora "
-            "do domínio de aplicabilidade. As duas contagens do funil não se somam, e a "
-            "interseção entre elas é o conjunto realmente priorizável (Tabela "
-            f"{document.table_count + 1}). Reportar as duas separadamente, sem a interseção, "
-            "produziria a impressão de uma lista de candidatos muito maior do que a que "
+            "A aplicação dos modelos à biblioteca externa expôs uma tensão estrutural: um "
+            "composto só é quimiotipo novo por estar distante do conjunto de treino, e essa "
+            "mesma distância o coloca fora do domínio de aplicabilidade. As duas contagens "
+            "do funil não se somaram, e a interseção entre elas foi o conjunto realmente "
+            f"priorizável (Tabela {document.table_count + 1}). Reportá-las separadamente, "
+            "sem a interseção, sugeriria uma lista de candidatos muito maior do que a que "
             "sobrevive aos dois critérios."
         )
         document.table(
@@ -1082,35 +1179,55 @@ def write_results(document: TccDocument, context: ResultsContext) -> None:
         ancoragem = context.candidate_docking_sentence()
         document.body(
             f"A última etapa do funil foi executada: {ancoragem}. A concordância fraca "
-            "entre as duas ordenações não é um defeito de nenhuma das duas, e sim a "
-            "própria constatação: o modelo e a ancoragem enxergam coisas diferentes, e "
-            "priorizar por um deles não é o mesmo que priorizar pelo outro. Quem for "
-            "sintetizar precisa escolher qual critério está seguindo — ou exigir os dois, "
+            "entre as duas ordenações indicou que o modelo e a ancoragem capturaram aspectos "
+            "diferentes, e priorizar por um deles não equivaleu a priorizar pelo outro. "
+            "Quem for sintetizar deve escolher qual critério seguir ou exigir os dois, "
             "ao custo de uma lista bem menor."
         )
 
     document.subsection("Limitações")
     document.body(
-        "Cinco limitações delimitam o alcance dos resultados. A primeira é a heterogeneidade "
-        "de variante do alvo: o identificador do repositório agrega ensaios contra o receptor "
-        "selvagem e contra mutantes cuja afinidade por um mesmo ligante difere em ordens de "
-        "grandeza [[yun2008]], e essa variância não é explicável por nenhum descritor do "
-        "ligante. A segunda é o ruído experimental dos rótulos, que em medidas agregadas de "
-        "fontes distintas impõe um piso ao erro de qualquer regressão, independentemente do "
-        "modelo [[kalliokoski2013ic50;landrum2024noise]]. A terceira é conformacional: os "
-        "descritores tridimensionais partem de um único confôrmero de menor energia no vácuo, "
-        "que não é necessariamente a conformação bioativa. A quarta diz respeito à ancoragem: "
-        "apenas um estado de protonação por composto foi avaliado e o receptor foi tratado "
-        "como rígido, o que ignora a adaptação induzida pelo ligante. A quinta é estatística: "
-        "com cinco partições externas, o pós-hoc de Nemenyi tem pouco poder para separar "
-        "dezenas de modelos, de modo que a inferência dirigida repousa nos contrastes "
-        "declarados a priori, e não no procedimento de comparação múltipla."
+        "Cinco limitações delimitaram o alcance dos resultados. A primeira foi a "
+        "heterogeneidade de variante do alvo: o identificador do repositório agregou "
+        "ensaios contra o receptor selvagem e contra mutantes cuja afinidade por um mesmo "
+        "ligante difere em ordens de grandeza [[yun2008]]. Essa variância não foi "
+        "explicável por nenhum descritor do ligante. A segunda foi o ruído experimental "
+        "dos rótulos, que em medidas agregadas de fontes distintas impõe um piso ao erro de "
+        "qualquer regressão, independentemente do modelo "
+        "[[kalliokoski2013ic50;landrum2024noise]]. A terceira foi conformacional: os "
+        "descritores tridimensionais partiram de um único confôrmero de menor energia no "
+        "vácuo, que não é necessariamente a conformação bioativa. A quarta disse respeito à "
+        "ancoragem: apenas um estado de protonação por composto foi avaliado e o receptor "
+        "foi tratado como rígido, o que ignorou a adaptação induzida pelo ligante. A quinta "
+        "foi estatística: com cinco partições externas, o pós-hoc de Nemenyi teve pouco "
+        "poder para separar dezenas de modelos."
+    )
+    document.body(
+        "Houve ainda ressalvas de delineamento. A partição por esqueleto "
+        "agrupou pelo esqueleto de Murcko com estereoquímica, e a curadoria manteve "
+        "estereoisômeros como compostos distintos. Enantiômeros e diastereômeros podem, "
+        "portanto, ter caído em lados opostos da partição, e o valor sob esse "
+        "esquema fica ligeiramente otimista. O eixo profundo não passou por busca de "
+        "hiperparâmetros e usou validação interna aleatória para a parada antecipada, "
+        "mesmo sob partição por esqueleto. "
+        + (
+            "Os modelos usados na triagem prospectiva"
+            if _GENERIC
+            else "Os modelos explicados por valores de Shapley e os usados na triagem prospectiva"
+        )
+        + " foram ajustados com hiperparâmetros-padrão, e "
+        "não com os selecionados na validação aninhada. Quanto à ancoragem, o receptor "
+        "1XKK foi o que passou com menor margem sobre o critério de RMSD (Tabela 1). A "
+        "escala de energia difere entre receptores, e "
+        "a comparação do desempenho entre eles pode refletir a escala e não a biologia. "
+        "O tamanho molecular correlacionou-se mais fortemente com o ΔG do que com o pIC50, "
+        "e parte da alta predizibilidade do escore decorreu desse efeito."
     )
     document.page_break()
 
 
 def write_conclusion(document: TccDocument, context: ResultsContext) -> None:
-    """Escreve Conclusão e Agradecimentos (itens 16.6 e 16.7), sem citações.
+    """Escreve a Conclusão (item 16.6), sem citações.
 
     A Conclusão não introduz resultado que não tenha aparecido na seção de Resultados, e a
     afirmação sobre o custo da partição repete o número medido em vez de adjetivá-lo. Uma
@@ -1120,29 +1237,24 @@ def write_conclusion(document: TccDocument, context: ResultsContext) -> None:
     """
     document.section("Conclusão")
     document.body(
-        "A escolha da representação molecular e a escolha do esquema de partição têm efeitos "
-        "de magnitude comparável sobre o desempenho medido, e apenas a primeira costuma ser "
-        "reportada. Sob partição por esqueleto — a que mede generalização para quimiotipos "
-        f"não vistos — o custo medido foi de {context.split_penalty('classification', 'AUC-ROC')}, "
-        "o que delimita quanto do resultado aparente de um modelo treinado sobre dados de "
-        "repositório público decorre da estrutura de séries de análogos desses dados. "
-        "Referências triviais mantidas na comparação e um domínio de aplicabilidade "
-        "declarado mostraram-se indispensáveis para separar ganho real de ganho aparente, e "
-        "a própria varredura ilustra a necessidade delas."
+        "A escolha da representação molecular e a do esquema de partição afetaram o "
+        "desempenho medido. O efeito da partição raramente acompanha as métricas "
+        "reportadas. Sob partição por esqueleto, que mede generalização para quimiotipos "
+        "não vistos, o custo medido nos Resultados estimou quanto do desempenho aparente "
+        "de um modelo treinado sobre dados de repositório público decorreu das séries de "
+        "análogos desses dados. As referências triviais mantidas na comparação e o "
+        "domínio de aplicabilidade declarado foram necessários para separar ganho real de "
+        "ganho aparente. A própria varredura confirmou essa necessidade."
     )
     document.body(
         "A calibração dos filtros de triagem contra os fármacos aprovados do próprio alvo "
-        "evitou descartar justamente a classe química de interesse, conforme a contagem "
-        "reportada na seção de Resultados, e a exigência de reancoragem antes de qualquer "
+        "evitou descartar a classe química de interesse, conforme a contagem "
+        "reportada na seção de Resultados. A exigência de reancoragem antes de qualquer "
         "uso das energias reprovou duas configurações de protocolo que não se manifestariam "
-        "como erro em nenhuma outra etapa. O pipeline resultante é reprodutível, auditável e "
-        "transferível para outros alvos."
+        "como erro em nenhuma outra etapa. O fluxo foi reprodutível e auditável, e pode "
+        "ser transferido para outros alvos."
     )
-    document.section("Agradecimento")
-    document.body(
-        "Ao orientador, pela condução do trabalho, e à Universidade de São Paulo pelo acesso "
-        "à infraestrutura acadêmica que viabilizou esta pesquisa."
-    )
+    # Os Agradecimentos são opcionais nos dois templates e foram omitidos.
     document.page_break()
 
 
@@ -1154,28 +1266,29 @@ def write_appendices(document: TccDocument, context: ResultsContext) -> None:
     autor correspondente é sócio. Declarar isso no artigo e omiti-lo no TCC seria uma
     inconsistência difícil de justificar.
     """
-    document.section("Apêndice A — Versões de software")
+    document.mute(_GENERIC)
+    document.section("Apêndice A. Versões de software")
     software = context.software_table()
     if software is not None:
         document.body(
-            "As versões abaixo são as do ambiente que produziu os resultados, "
-            "registradas pela etapa 0 do pipeline. Elas também acompanham cada figura, "
-            "no registro de proveniência gravado ao lado dela. A Tabela "
-            f"{document.table_count + 1} lista as versões."
+            "As versões abaixo foram as do ambiente que produziu os resultados, "
+            "registradas pela etapa 0 do fluxo de processamento. Elas também acompanharam "
+            "cada figura, no registro de proveniência gravado ao lado dela. A Tabela "
+            f"{document.table_count + 1} do Apêndice A lista as versões."
         )
         document.table(
             software,
             "Versões das bibliotecas que participam do cálculo",
-            source="Registro de ambiente do pipeline",
+            source="Registro de ambiente do fluxo de processamento",
         )
     variants = context.variant_table()
     if variants is not None:
-        document.section("Apêndice B — Composição de variantes de EGFR")
+        document.section("Apêndice B. Composição de variantes de EGFR")
         document.body(
-            "A heterogeneidade de variante do alvo é a primeira limitação declarada "
-            f"deste trabalho. A Tabela {document.table_count + 1} traz a composição "
-            "completa, e não o recorte das três categorias mais frequentes que aparece "
-            "nos Resultados."
+            "A heterogeneidade de variante do alvo foi a primeira limitação declarada "
+            f"neste trabalho. A Tabela {document.table_count + 1} do Apêndice B traz a "
+            "composição completa, e não o recorte das três categorias mais frequentes "
+            "apresentado na seção de Implementação."
         )
         document.table(
             variants,
@@ -1185,7 +1298,8 @@ def write_appendices(document: TccDocument, context: ResultsContext) -> None:
         )
     document.page_break()
 
-    document.section("Apêndice C — Declarações")
+    document.mute(False)
+    document.section("Apêndice. Declarações" if _GENERIC else "Apêndice C. Declarações")
     document.body(
         "Disponibilidade de dados e de código. Os dados de bioatividade vêm do ChEMBL e "
         "seguem os termos daquele recurso. O conjunto curado, as matrizes de representação, "
@@ -1197,11 +1311,11 @@ def write_appendices(document: TccDocument, context: ResultsContext) -> None:
         "redistribuída."
     )
     document.body(
-        "Conflito de interesse. O autor é sócio da Alchemia Solutions, empresa que mantém a "
-        "coleção externa de compostos utilizada na triagem prospectiva, e é funcionário da "
-        "Onkos Diagnósticos Moleculares. A coleção entrou no trabalho como biblioteca de "
-        "triagem e não como objeto de avaliação; nenhum resultado de desempenho de modelo "
-        "depende dela. O orientador declara não haver conflito de interesse."
+        "Conflito de interesse. O autor é sócio da empresa que mantém a coleção externa de "
+        "compostos utilizada na triagem prospectiva. A coleção entrou no trabalho como "
+        "biblioteca de triagem e não como objeto de avaliação; nenhum resultado de "
+        "desempenho de modelo depende dela. O orientador declara não haver conflito de "
+        "interesse."
     )
     document.body(
         "Financiamento. Esta pesquisa não recebeu financiamento específico de nenhuma "
@@ -1220,24 +1334,21 @@ def write_appendices(document: TccDocument, context: ResultsContext) -> None:
         "bioatividade e estruturas cristalográficas depositadas, e não envolve sujeitos "
         "humanos, material biológico ou dados de pacientes."
     )
-    document.page_break()
 
 
 def write_references(document: TccDocument, resolver: CitationResolver) -> int:
     """Escreve as Referências (item 16.8): apenas as citadas, em ordem alfabética."""
     document.section("Referências")
 
+    metadata, overrides, verified = reference_inputs()
     entries = resolver.cited_entries()
     for item in entries:
-        authors = format_author_list(item.get("author", []), style="tcc")
-        parts = item.get("issued", {}).get("date-parts", [[]])
-        year = str(parts[0][0]) if parts and parts[0] else "n.d."
-        text = f"{authors} {year}. {item.get('title', '')}."
-        if item.get("container-title"):
-            text += f" {item['container-title']}."
-        if item.get("DOI"):
-            text += f" DOI: {item['DOI']}"
-        document.reference(text.strip())
+        doi = item.get("DOI", "")
+        document.reference(
+            format_reference_tcc(
+                item, metadata.get(doi), overrides.get(item.get("id", "")), verified.get(doi)
+            )
+        )
     return len(entries)
 
 
@@ -1251,10 +1362,20 @@ def main() -> int:
         action="store_true",
         help="Falha se alguma figura embutida estiver obsoleta em relação à fonte.",
     )
+    parser.add_argument(
+        "--template",
+        choices=("algoritmos", "generico"),
+        default="algoritmos",
+        help="Template do MBA: o de Machine Learning (padrão) ou o genérico, condensado.",
+    )
     args = parser.parse_args()
 
+    global _GENERIC, AUTHOR_EMAIL
+    _GENERIC = args.template == "generico"
+
     cfg = load_config(args.config)
-    tcc_cfg = cfg.reporting["tcc"].to_dict()
+    AUTHOR_EMAIL = os.environ.get("EGFR_AUTHOR_EMAIL") or cfg.reporting.get("author_email", "")
+    tcc_cfg = cfg.reporting["tcc_generic" if _GENERIC else "tcc"].to_dict()
     bibliography = cfg.reporting["bibliography"].to_dict()
     output = Path(args.output or tcc_cfg["output"])
 
@@ -1264,8 +1385,19 @@ def main() -> int:
     context = ResultsContext(
         cfg, Path(cfg.reporting["tables_dir"]), Path(cfg.reporting["figures_dir"])
     )
-    document = TccDocument("Data Science e Analytics", 2026, resolver=resolver)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    logo = _extract_template_logo(tcc_cfg.get("template"), output.parent)
+    document = TccDocument(
+        "Data Science e Analytics",
+        2026,
+        logo=logo,
+        resolver=resolver,
+        author=AUTHOR,
+        title=TITLE,
+    )
 
+    if _GENERIC:
+        document.figure_scale = 0.55
     write_title_page(document)
     write_abstract(document, context)
     write_initial_considerations(document)
@@ -1285,7 +1417,9 @@ def main() -> int:
     report_path.write_text(json.dumps(integrity, indent=2, ensure_ascii=False), encoding="utf-8")
 
     print(f"\n=== TCC gerado: {path} ===")
-    print(f"  figuras: {document.figure_count} | tabelas: {document.table_count}")
+    print(
+        f"  figuras: {document.total_figure_count} | tabelas: {document.total_table_count}"
+    )
     print(
         f"  citações: {integrity['citadas']} obras citadas de "
         f"{integrity['disponiveis']} verificadas; {n_references} entram nas Referências"

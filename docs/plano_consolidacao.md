@@ -8,7 +8,7 @@ contra EGFR
 Este documento é o plano executivo da consolidação final do TCC. Ele estende
 `docs/methodology.md` (que descreve o escopo original, já parcialmente executado) com as
 três frentes novas acordadas: **deep learning**, **docking com AutoDock-GPU** e **screening
-prospectivo sobre o AURORA**. É documentação permanente do projeto, não log de sessão.
+prospectivo sobre a biblioteca externa de diversidade**. É documentação permanente do projeto, não log de sessão.
 
 ---
 
@@ -24,7 +24,7 @@ notebook ↔ pacote).
 | **Representação** | 5 famílias (ECFP4, MACCS, RDKit, Mordred, ADMET) | 4 dimensionalidades: **1D** (SMILES/constitucional), **2D** (descritores + grafo molecular), **3D** (confôrmeros ETKDGv3/MMFF94s), **fingerprints** (8 famílias) |
 | **Algoritmo** | 6 clássicos | ~11 clássicos + **5 famílias de deep learning** (MLP, CNN-1D/transformer sobre SMILES, D-MPNN, GIN/AttentiveFP, SchNet 3D) |
 | **Alvo** | pIC50 (regressão) + ativo/inativo (classificação) | + **ΔG de docking** (regressão) em 3 conformações de EGFR |
-| **Aplicação** | retrospectiva | + **screening prospectivo** de 84.913 compostos do AURORA |
+| **Aplicação** | retrospectiva | + **screening prospectivo** de 84.913 compostos da biblioteca externa |
 
 ### Decisões metodológicas novas, com justificativa
 
@@ -34,7 +34,7 @@ notebook ↔ pacote).
    a pergunta real de um modelo de triagem. Ambos são reportados — a diferença entre eles é
    um resultado do trabalho, não um detalhe técnico.
 2. **Domínio de aplicabilidade** explícito (distância de Tanimoto ao conjunto de treino +
-   *leverage* para descritores contínuos). Sem isso, a predição sobre o AURORA é uma
+   *leverage* para descritores contínuos). Sem isso, a predição sobre a biblioteca externa é uma
    extrapolação não declarada.
 3. **Faixa de atividade plausível.** O conjunto curado atual tem pIC50 entre 1,56 e 17,30 —
    IC50 de 27 mM a 5 aM. Valores fora de [4, 11] são erro de unidade ou de anotação na
@@ -48,7 +48,7 @@ notebook ↔ pacote).
    **pós-hoc de Nemenyi** com diagrama de diferença crítica, mantendo Wilcoxon-Holm para os
    contrastes dirigidos declarados a priori.
 6. **Protonação dependente de pH** (Dimorphite-DL, pH 7,4) antes de gerar PDBQT. É a lacuna
-   G1 documentada em `docking-readiness-qc` do harness da Alchemia: sem ela, um ácido
+   conhecida do preparo de ligantes: sem ela, um ácido
    carboxílico é dockado protonado e o escore está errado sem aviso.
 
 ---
@@ -91,7 +91,8 @@ nunca antes do split — caso contrário há vazamento.
 
 Algoritmos: Random Forest, Extra Trees, XGBoost, LightGBM, CatBoost, SVM/SVR, KNN,
 Naive Bayes, Ridge, Lasso/ElasticNet, PLS, MLP raso.
-Validação: **nested CV 5×5** com busca aleatória orçada (`n_iter` por família, registrado),
+Validação: **nested CV 5×3** (5 partições externas, 3 internas) com *halving* sucessivo
+(18 candidatos iniciais, o mesmo para todos os algoritmos clássicos; ver `config.yaml`),
 nos dois esquemas de split. Métricas: classificação — AUC-ROC, AUC-PR, MCC, F1, acurácia
 balanceada; regressão — R², RMSE, MAE, Spearman.
 
@@ -147,7 +148,7 @@ SHAP (TreeExplainer/KernelExplainer) para os clássicos; atribuição atômica p
 Mapeamento dos descritores/subestruturas de maior peso sobre a farmacologia conhecida do
 sítio ATP do EGFR (dobradiça Met793, *gatekeeper* T790, bolso hidrofóbico).
 
-### Fase 8 — Screening prospectivo (AURORA)
+### Fase 8 — Screening prospectivo (biblioteca externa)
 
 84.913 compostos do *diversity/screening set*. Predição por consenso dos melhores modelos →
 filtro de domínio de aplicabilidade → filtro ADMET/PAINS/Brenk → novidade química
@@ -166,7 +167,7 @@ as duas são independentes, de modo que a correlação entre elas é achado.
 Deep research (PubMed, bioRxiv, Consensus, ChEMBL, Open Targets, busca web) sobre: QSAR de
 EGFR, benchmarks representação × algoritmo, GNN vs. descritores, limites do escore de
 docking, deep docking. **Gate de citação** do harness `citation-integrity`: nenhuma
-referência entra sem DOI resolvido no Crossref ou PDF presente na `alchemia-library`;
+referência entra sem DOI resolvido no Crossref ou PDF presente na biblioteca local de artigos;
 verificador reprova o build se houver chave órfã, DOI não resolvido ou divergência
 CSL-JSON ↔ BibTeX.
 

@@ -33,7 +33,9 @@ Uso
 from __future__ import annotations
 
 import argparse
+import re
 from pathlib import Path
+from typing import Any
 
 import nbformat as nbf
 
@@ -87,7 +89,7 @@ import plotly.io as pio
 
 pio.renderers.default = "plotly_mimetype"
 
-print(f"raiz do projeto: {ROOT}")
+print(f"raiz do projeto: {ROOT.name}")
 """
 
 #: Nota que abre cada notebook, para quem abrir um deles isoladamente.
@@ -1236,6 +1238,30 @@ NOTEBOOKS: dict[str, tuple[str, str, list[tuple[str, str]]]] = {
 }
 
 
+#: Caminho de usuário do Windows ou do WSL, com as barras simples, duplas ou invertidas
+#: que a serialização do Jupyter produz.
+_USER_PATH = re.compile(r"(?:[A-Za-z]:|/mnt/[a-z])[\\/]+Users[\\/]+[^\\/\s\"']+", re.IGNORECASE)
+
+
+def _scrub_local_paths(notebook: Any) -> None:  # noqa: ANN401
+    """Troca caminhos de usuário nas saídas por um marcador.
+
+    Saídas gravadas num notebook versionado não podem publicar o nome de usuário da
+    máquina nem o caminho do ambiente virtual, que aparecem em avisos de biblioteca.
+    """
+    for cell in notebook.cells:
+        for output in cell.get("outputs", []):
+            for campo in ("text", "evalue"):
+                if isinstance(output.get(campo), str):
+                    output[campo] = _USER_PATH.sub("<usuario>", output[campo])
+            output["traceback"] = [
+                _USER_PATH.sub("<usuario>", t) for t in output.get("traceback", [])
+            ]
+            for chave, valor in list(output.get("data", {}).items()):
+                if chave.startswith("text/") and isinstance(valor, str):
+                    output["data"][chave] = _USER_PATH.sub("<usuario>", valor)
+
+
 def main() -> None:
     """Gera todos os notebooks."""
     parser = argparse.ArgumentParser(description="Geração dos notebooks de análise.")
@@ -1281,6 +1307,7 @@ def main() -> None:
             except CellExecutionError as exc:
                 falhas.append((path.name, str(exc).splitlines()[-1][:160]))
                 logger.error("Falha ao executar %s: %s", path.name, exc)
+            _scrub_local_paths(notebook)
             if not args.strip_outputs:
                 # Grava de volta **com** as saídas: é o que permite ler o notebook como
                 # documento. Gravar também quando houve falha é deliberado — a mensagem de

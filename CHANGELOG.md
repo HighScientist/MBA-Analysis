@@ -1,5 +1,46 @@
 # Changelog
 
+## [Consolidação para entrega] — 2026-10-04
+
+Auditoria completa do TCC contra o Manual e contra as tabelas do pipeline, e fechamento dos
+achados. 176 testes; `ruff` e `mypy` limpos.
+
+### TCC
+- Título reduzido a 15 palavras (limite do Manual); logo do programa no cabeçalho, extraída
+  do template oficial; metadados do documento com o nome do autor, e não o do `python-docx`.
+- Referências no padrão do item 19.1 (volume, número, páginas, periódico por extenso,
+  título em caixa de frase), a partir de `docs/bibliography/crossref-metadata.json`, gerado
+  por `scripts/bibliography/enrich_crossref.py`.
+- Texto em pretérito perfeito e forma impessoal; siglas definidas; numeração de tabelas dos
+  apêndices reiniciada; decimais com vírgula; Resumo com a conclusão.
+- Afirmação corrigida: o eixo profundo **não** foi avaliado sob o mesmo protocolo (sem busca
+  de hiperparâmetros). Contagem de esqueletos: 3.397, e não 3.398 (o `NaN` era contado).
+- Limitações ampliadas: estereoisômeros na partição por esqueleto, parada antecipada do eixo
+  profundo, hiperparâmetros-padrão em SHAP e triagem, margem do 1XKK, escala de ΔG e tamanho.
+- Nova versão sobre o template genérico, condensada (30 páginas): `make tcc-generic`.
+
+### Correções do relatório de formatação do MBA
+- Referências no modelo do Manual: periódico sem sufixo de DOI, preprints e software com "Disponível em" e data de acesso, trabalhos de eventos no modelo de Anais, todos os autores sem "et al." e título em caixa de frase. Dados que o Crossref não traz ficam em `docs/bibliography/reference-overrides.json`.
+- Título sem sigla em inglês, "Agradecimentos", resumo sem "concluiu-se que", "fator três", OECD por extenso na primeira citação, painéis de figura em maiúscula, apêndice único sem letra e citado no texto.
+- Novo gate `scripts/reporting/check_float_calls.py`: toda figura e tabela é chamada no parágrafo anterior.
+
+### Estilo
+- Prosa do TCC, do manuscrito e da apresentação reescrita em registro acadêmico: sem travessões como recurso de estilo (zero nos documentos de entrega), sem construções retóricas e com frases curtas. Ressalvas de metodologia declaradas uma vez, em tom factual. O manuscrito passou a declarar as mesmas ressalvas do TCC.
+- Referências do manuscrito com título em caixa de frase, volume e páginas.
+
+### Identidade
+- Nenhum documento de entrega, tabela derivada, notebook ou código cita nome de empresa ou CPF. A biblioteca externa de triagem é chamada de "biblioteca externa de diversidade", o identificador dela vira `library_id` (a coluna de origem vem de `EGFR_SCREENING_ID_COL`), e o e-mail do autor vem de `EGFR_AUTHOR_EMAIL`, fora do repositório. O conflito de interesse segue declarado, sem nomear a empresa.
+- Relato corrigido onde divergia dos dados: legenda da Figura 5 (representações, não combinações), maior diferença dos contrastes (é a da classificação), nota da tabela de controles, contagem dos controles positivos e redação de duas frases do deck e do artigo.
+
+### Código e repositório
+- `egfr_qsar.docking.gate`: a reancoragem passa a ser verificada pelo **conteúdo** de
+  `docking_validation.json`, e não pela existência do arquivo, nas etapas 7 e 13 e na
+  construção dos alvos de ΔG. A etapa 5 sai com código 1 se algum receptor reprovar.
+- Notebooks: saídas sem o nome de usuário nem o caminho do ambiente.
+- CI reescrito para `uv`; removidos `requirements.txt` e `scripts/setup_env.sh`, que
+  apontavam para o `environment.yml` extinto. `.gitattributes` fixa LF.
+- E-mail de contato do Crossref vem de `CROSSREF_MAILTO`, não do código.
+
 ## [Documentação alinhada ao estado real] — 2026-09-17
 
 Auditoria de todos os markdown contra o que o repositório faz hoje. Quatro arquivos
@@ -41,8 +82,16 @@ estavam desatualizados, um deles de forma perigosa.
 - `config/README.md`: acrescentada a variável de ambiente, a nota sobre os templates não
   versionados e a restrição de orçamento de busca.
 - `data/README.md`: `make data` não existe; os confôrmeros estão em
-  `data/interim/conformers.sdf` e não numa pasta de `processed/`. Registrados os dois
-  resíduos de execuções antigas (`_legacy_10372`, 50 MB, e `docking/_smoke`).
+  `data/interim/conformers.sdf` e não numa pasta de `processed/`.
+- **Resíduos removidos** a pedido do autor: `data/processed/_legacy_10372/` (50 MB, as
+  matrizes do conjunto de 10.372 compostos anterior à curadoria atual, com o
+  `mordred.parquet` único que hoje é `mordred2d`/`mordred3d`) e
+  `data/processed/docking/_smoke/` (saída do teste de fumaça do AQ4). Nada no código os
+  referenciava. Não são regeneráveis por `make descriptors`: foram calculados sobre um
+  conjunto que já não existe como artefato — o que é consistente com vir de um orçamento
+  descartado.
+- **`environment.yml` removido** do disco e do índice (`git rm`). Era resíduo rastreado da
+  fase conda, referenciado por nada, e contradizia o `make env` documentado.
 - `README.md`: pré-requisitos externos, variável de ambiente, nota sobre `utils/`, e a
   contagem de notebooks.
 - `reports/README.md`: declarado explicitamente que **nada** em `reports/` é versionado

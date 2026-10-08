@@ -144,11 +144,14 @@ def nested_cross_validate(
     ValueError
         Se ``task`` ou ``scheme`` for inválido, ou se ``scheme='scaffold'`` sem grupos.
     """
+    # Passo 1: validar a tarefa e o esquema antes de qualquer custo computacional.
     if task not in {"classification", "regression"}:
         raise ValueError("task deve ser 'classification' ou 'regression'.")
     if scheme == "scaffold" and groups is None:
         raise ValueError("O esquema 'scaffold' exige o argumento 'groups'.")
 
+    # Passo 2: criar os dois particionadores, o externo (estimativa de erro) e o interno
+    # (seleção de hiperparâmetros), ambos respeitando o agrupamento quando há esqueleto.
     scoring = scoring or ("roc_auc" if task == "classification" else "r2")
     outer = make_cv_splitter(scheme=scheme, task=task, n_splits=outer_folds, seed=seed)
     inner = make_cv_splitter(scheme=scheme, task=task, n_splits=inner_folds, seed=seed)
@@ -165,11 +168,14 @@ def nested_cross_validate(
     oof_proba = np.full(len(X_values), np.nan, dtype=float)
     started = time.perf_counter()
 
+    # Passo 3: para cada partição externa, separar treino e teste. O teste não é visto pela
+    # busca de hiperparâmetros.
     for k, (tr_idx, te_idx) in enumerate(outer.split(X_values, y, groups=groups_arr), start=1):
         X_tr, X_te = X_values.iloc[tr_idx], X_values.iloc[te_idx]
         y_tr, y_te = y[tr_idx], y[te_idx]
         groups_tr = groups_arr[tr_idx] if groups_arr is not None else None
 
+        # Passo 4: escolher o hiperparâmetro só com validação cruzada interna sobre o treino.
         if param_distributions:
             if search == "grid":
                 searcher: Any = GridSearchCV(
@@ -184,7 +190,7 @@ def nested_cross_validate(
                 # Halving sucessivo: muitos candidatos avaliados em uma fração dos
                 # dados, e só os melhores promovidos para a amostra completa
                 # (Jamieson e Talwalkar, 2016; Li et al., 2018). Para um estimador de
-                # custo quadrático em n — o SVM de kernel — a primeira rodada custa
+                # custo quadrático em n (o SVM de kernel), a primeira rodada custa
                 # 1/81 de um ajuste completo, o que é a diferença entre horas e
                 # minutos por combinação. O orçamento continua igual para todos os
                 # algoritmos, que é o que a comparação exige.
@@ -217,18 +223,21 @@ def nested_cross_validate(
             best = clone(estimator).fit(X_tr, y_tr)
             best_params.append({})
 
+        # Passo 5: reajustar o melhor modelo no treino externo e predizer o teste externo.
         y_hat, proba = _predict(best, X_te, task)
         oof[te_idx] = y_hat
         if proba is not None:
             oof_proba[te_idx] = proba
 
+        # Passo 6: registrar as métricas do fold; a média e o desvio entre folds é o
+        # desempenho reportado.
         fold_metrics.append(
             classification_metrics(y_te, y_hat, proba)
             if task == "classification"
             else regression_metrics(y_te, y_hat)
         )
         logger.info(
-            "  fold %d/%d concluído — %s",
+            "  fold %d/%d concluído: %s",
             k,
             outer_folds,
             ", ".join(f"{m}={v:.4f}" for m, v in fold_metrics[-1].items()),

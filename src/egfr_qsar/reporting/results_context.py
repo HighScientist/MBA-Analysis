@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -23,7 +24,7 @@ import numpy as np
 import pandas as pd
 
 from egfr_qsar.modeling.models import BASELINES
-from egfr_qsar.reporting.docx_norms import format_number
+from egfr_qsar.reporting.docx_norms import format_date_pt, format_number, spell_number
 from egfr_qsar.utils.environment import load_environment
 from egfr_qsar.utils.logging import get_logger
 
@@ -31,6 +32,7 @@ logger = get_logger(__name__)
 
 __all__ = [
     "FILTER_LABELS_EN",
+    "FILTER_LABELS_PT",
     "FUNNEL_CRITERIA_EN",
     "FUNNEL_LABELS_EN",
     "PENDING_PREFIX",
@@ -84,7 +86,8 @@ FUNNEL_CRITERIA_EN: dict[str, str] = {
     "padronizacao": "same routine as the training set",
     "remocao_conhecidos": "InChIKey present in the curated ChEMBL set",
     "aprovados_todos": "conjunction",
-    "dominio_e_novidade": "intersection — novelty and reliability are antagonistic",
+    "biblioteca": "third-party file, not redistributed",
+    "dominio_e_novidade": "intersection of the two preceding criteria",
     "priorizaveis": "ranked by predicted probability of activity",
 }
 
@@ -98,6 +101,19 @@ FILTER_LABELS_EN: dict[str, str] = {
     "peso_molecular": "molecular weight",
     "sem_pains": "no PAINS alert",
     "sem_brenk": "no Brenk alert",
+}
+
+#: Nomes dos filtros em português. Os identificadores do CSV são chaves de código
+#: (``estrutura_valida``, ``sem_pains``) e não devem chegar ao corpo de um documento.
+FILTER_LABELS_PT: dict[str, str] = {
+    "estrutura_valida": "estrutura válida",
+    "lipinski": "Lipinski",
+    "veber": "Veber",
+    "qed": "QED",
+    "sascore": "SAscore",
+    "peso_molecular": "peso molecular",
+    "sem_pains": "sem alerta PAINS",
+    "sem_brenk": "sem alerta de Brenk",
 }
 
 #: Rótulos de estado conformacional dos receptores em inglês.
@@ -290,13 +306,13 @@ class ResultsContext:
         if len(sizes) == 1:
             size = self.number(sizes[0], 0)
             return (
-                f"a cubic grid box of {size} Å per edge in all three receptors"
+                f"a cubic box of {size} Å per edge in all three receptors"
                 if self.is_english
                 else f"uma caixa cúbica de {size} Å de aresta nos três receptores"
             )
         listed = ", ".join(self.number(s, 0) for s in sizes)
         return (
-            f"grid boxes of {listed} Å per edge"
+            f"boxes of {listed} Å per edge"
             if self.is_english
             else f"caixas de grade de {listed} Å de aresta"
         )
@@ -437,6 +453,20 @@ class ResultsContext:
             return self.missing(f"referência trivial em {task}/{scheme}")
         return float(subset["mean"].max())
 
+    def search_budget_sentence(self) -> str:
+        """Frase com o orçamento de busca e o limiar de atividade, lidos do ``config``."""
+        nested = self.config.modeling["nested_cv"]
+        threshold = self.config.curation["pic50_active_threshold"]
+        return (
+            "A validação aninhada usou "
+            f"{spell_number(int(nested['outer_folds']), feminine=True)} partições externas e "
+            f"{spell_number(int(nested['inner_folds']), feminine=True)} internas, com "
+            f"{spell_number(int(nested['n_iter']))} candidatos iniciais no halving (fator três) "
+            "e semente fixa. O rótulo de atividade foi definido por "
+            f"pIC50 maior ou igual a {self.number(threshold, 1)}, equivalente a IC50 menor "
+            "ou igual a 1 µM."
+        )
+
     def split_penalty(self, task: str, metric: str) -> str:
         """Queda mediana de desempenho da partição aleatória para a por esqueleto.
 
@@ -542,11 +572,11 @@ class ResultsContext:
                 "Estrutura (PDB)": frame["pdb_id"],
                 "Estado conformacional": frame["label"],
                 "Ligante cristalográfico": frame["ligand_resname"],
-                "Melhor ΔG (kcal mol-1)": frame["docking_energy"].map(
+                "Melhor ΔG (kcal mol⁻¹)": frame["docking_energy"].map(
                     lambda v: self.number(float(v), 2)
                 ),
                 "ΔG médio nas corridas": dispersion,
-                "RMSD do redocking (Å)": frame["rmsd_best_pose"].map(
+                "RMSD da reancoragem (Å)": frame["rmsd_best_pose"].map(
                     lambda v: self.number(float(v), 2)
                 ),
                 "Aprovado": frame["redock_passed"].map({True: "sim", False: "não"}),
@@ -617,12 +647,8 @@ class ResultsContext:
         # ficava sem antecedente.
         combinacao = f"{best['representacao']} × {best['modelo']}"
         if self.is_english:
-            return (
-                f"In {combinacao}, under {self.scheme_name(scheme)} partitioning, {joined}"
-            )
-        return (
-            f"Em {combinacao}, sob partição {self.scheme_name(scheme)}, {joined}"
-        )
+            return f"In {combinacao}, under {self.scheme_name(scheme)} partitioning, {joined}"
+        return f"Em {combinacao}, sob partição {self.scheme_name(scheme)}, {joined}"
 
     def software_table(self) -> pd.DataFrame | None:
         """Versões declaradas das bibliotecas que participam do cálculo.
@@ -661,13 +687,14 @@ class ResultsContext:
         if self.is_english:
             return (
                 f"the ChEMBL release current at {consulted} was {version_label} "
-                f"(published {release.get('publicada_em', '?')}); the raw extract predates "
+                f"(published {release.get('publicada_em', '?')}). The raw extract predates "
                 "that query, so it derives from that release or an earlier one"
             )
         return (
-            f"a release do ChEMBL corrente em {consulted} era a {version_label} "
-            f"(publicada em {release.get('publicada_em', '?')}); a extração bruta é anterior "
-            "a essa consulta, de modo que provém dessa release ou de uma anterior"
+            f"a versão do ChEMBL corrente em {format_date_pt(consulted)} era a "
+            f"{version_label} (publicada em "
+            f"{format_date_pt(str(release.get('publicada_em', '?')))}); a extração bruta "
+            "foi anterior a essa consulta e proveio dessa versão ou de uma anterior"
         )
 
     def posthoc_sentence(self, task: str, scheme: str, by: str = "combination") -> str:
@@ -727,36 +754,38 @@ class ResultsContext:
             if not block.get("posthoc_has_power", True):
                 return (
                     f"{head}, but the Nemenyi critical difference "
-                    f"({self.number(float(distance), 2)}) exceeds the observed rank span, so "
-                    "the post-hoc separates no pair in this block and directed inference "
-                    "rests on the a priori contrasts."
+                    f"({self.number(float(distance), 2)}) exceeds the observed rank span. "
+                    "The post hoc therefore separates no pair in this block, and directed "
+                    "inference rests on the a priori contrasts."
                 )
             if trivial_ties:
                 return (
-                    f"{head}; the post-hoc leaves {n_tied} combinations indistinguishable "
+                    f"{head}. The post hoc leaves {n_tied} combinations indistinguishable "
                     f"from the best, among them the trivial baselines {', '.join(trivial_ties)}, "
                     "so the leading result is not established as superior to them."
                 )
-            return f"{head}, and the post-hoc distinguishes the best from every trivial baseline."
+            return f"{head}, and the post hoc distinguishes the best from every trivial baseline."
 
+        itens = {"model": "algoritmos", "representation": "representações"}.get(by, "combinações")
+        n_blocos = spell_number(int(n_folds), feminine=True) if n_folds is not None else "?"
         head = (
-            f"O teste de Friedman sobre {n_models} combinações em {n_folds} partições foi "
+            f"O teste de Friedman sobre {n_models} {itens} em {n_blocos} partições foi "
             f"{'significativo' if block.get('significant') else 'não significativo'}"
         )
         if not block.get("posthoc_has_power", True):
             return (
                 f"{head}, mas a diferença crítica de Nemenyi "
-                f"({self.number(float(distance), 2)}) excede a amplitude de ranques observada, "
-                "de modo que o pós-hoc não separa nenhum par neste bloco e a inferência "
-                "dirigida fica com os contrastes declarados a priori."
+                f"({self.number(float(distance), 2)}) excedeu a amplitude de ranques observada, "
+                "e por isso o pós-hoc não separou nenhum par neste bloco e a inferência "
+                "dirigida se apoiou nos contrastes declarados a priori."
             )
         if trivial_ties:
             return (
-                f"{head}; o pós-hoc deixa {n_tied} combinações indistinguíveis da melhor, "
-                f"entre elas as referências triviais {', '.join(trivial_ties)}, de modo que o "
-                "resultado de manchete não está estabelecido como superior a elas."
+                f"{head}. O pós-hoc deixou {n_tied} {itens} indistinguíveis da melhor, "
+                f"entre elas as referências triviais {', '.join(trivial_ties)}, e o "
+                "melhor resultado não ficou estabelecido como superior a elas."
             )
-        return f"{head}, e o pós-hoc distingue a melhor de todas as referências triviais."
+        return f"{head}, e o pós-hoc distinguiu a melhor de todas as referências triviais."
 
     def posthoc_pair_sentence(self, task: str, by: str = "combination") -> str:
         """Veredito do pós-hoc nos dois esquemas, em uma frase só.
@@ -790,23 +819,23 @@ class ResultsContext:
         if self.is_english:
             return (
                 f"The Friedman test was significant under both schemes. Its Nemenyi post hoc, "
-                f"however, leaves {esq.get('n_indistinguishable')} of "
+                f"however, left {esq.get('n_indistinguishable')} of "
                 f"{esq.get('n_models')} combinations indistinguishable from the best under "
                 f"scaffold partitioning and {ale.get('n_indistinguishable')} of "
                 f"{ale.get('n_models')} under random partitioning. In both, that band still "
-                f"contains trivial baselines — {n_triviais} of them under the scaffold scheme, "
-                f"including {exemplos} — so the leading combination is not established as "
-                "superior to a one-nearest-neighbour model on the same representation."
+                f"contained trivial baselines: {n_triviais} under the scaffold scheme, "
+                f"including {exemplos}. The leading combination was therefore not established "
+                "as superior to a one-nearest-neighbour model on the same representation."
             )
         return (
             "O teste de Friedman foi significativo nos dois esquemas. O pós-hoc de Nemenyi, "
-            f"porém, deixa {esq.get('n_indistinguishable')} das {esq.get('n_models')} "
+            f"porém, deixou {esq.get('n_indistinguishable')} das {esq.get('n_models')} "
             "combinações indistinguíveis da melhor sob partição por esqueleto, e "
             f"{ale.get('n_indistinguishable')} das {ale.get('n_models')} sob partição "
-            f"aleatória. Nos dois casos essa faixa ainda contém referências triviais — "
-            f"{n_triviais} delas no esquema por esqueleto, entre as quais {exemplos} —, de "
-            "modo que a combinação de manchete não está estabelecida como superior ao "
-            "vizinho mais próximo sobre a mesma representação."
+            f"aleatória. Nos dois casos essa faixa ainda continha referências triviais: "
+            f"{spell_number(n_triviais, feminine=True)} delas no esquema por esqueleto, entre "
+            f"as quais {exemplos}. A combinação líder não ficou "
+            "estabelecida como superior ao vizinho mais próximo sobre a mesma representação."
         )
 
     def docking_targets(self) -> list[str]:
@@ -840,8 +869,9 @@ class ResultsContext:
                     "listed with their cause and are not counted in any comparison"
                 )
             return (
-                f"{n_ok} combinações concluíram e {n_falhas} falharam; as falhas ficam "
-                "registradas com a sua causa e não entram em comparação nenhuma"
+                f"{self.number(n_ok, 0)} combinações concluíram e {self.number(n_falhas, 0)} "
+                "falharam, e as falhas ficaram registradas com a sua causa e fora de "
+                "qualquer comparação"
             )
         if self.is_english:
             return (
@@ -849,8 +879,8 @@ class ResultsContext:
                 "no failures"
             )
         return (
-            f"a varredura fechou: todas as {n_ok} combinações enfileiradas produziram "
-            "resultado, sem falha alguma"
+            f"todas as {self.number(n_ok, 0)} combinações enfileiradas "
+            "produziram resultado, sem falha"
         )
 
     def docking_targets_sentence(self, scheme: str = "scaffold") -> str:
@@ -903,14 +933,13 @@ class ResultsContext:
         n = int(frame["n_ligantes"].max())
         if self.is_english:
             return (
-                f"the three docking targets rank the ligands consistently with one another: "
-                f"Spearman ρ between pairs of receptors runs from "
+                f"Spearman ρ between pairs of receptors ranged from "
                 f"{self.number(minimo, 3)} to {self.number(maximo, 3)} over "
                 f"{self.number(n, 0)} shared ligands"
             )
         return (
-            "os três alvos de ancoragem ordenam os ligantes de forma concordante entre si: "
-            f"o ρ de Spearman entre pares de receptores vai de {self.number(minimo, 3)} a "
+            "os três alvos de ancoragem ordenaram os ligantes de forma concordante: "
+            f"o ρ de Spearman entre pares de receptores foi de {self.number(minimo, 3)} a "
             f"{self.number(maximo, 3)} sobre {self.number(n, 0)} ligantes em comum"
         )
 
@@ -938,17 +967,17 @@ class ResultsContext:
         maior = int(frame["maior_serie"].iloc[0])
         if self.is_english:
             return (
-                f"half of the compounds fall into {self.number(necessarios, 0)} scaffolds — "
-                f"{self.number(100 * fracao_esq, 1)}% of the "
-                f"{self.number(totais, 0)} present — while "
+                f"half of the compounds fall into {self.number(necessarios, 0)} scaffolds "
+                f"({self.number(100 * fracao_esq, 1)}% of the "
+                f"{self.number(totais, 0)} present), "
                 f"{self.number(100 * unitarios / totais, 1)}% of scaffolds carry a single "
-                f"compound, and the largest series holds {self.number(maior, 0)}"
+                f"compound, and the largest series holds {self.number(maior, 0)} compounds"
             )
         return (
-            f"metade dos compostos cabe em {self.number(necessarios, 0)} esqueletos — "
-            f"{self.number(100 * fracao_esq, 1)}% dos {self.number(totais, 0)} presentes —, "
-            f"ao passo que {self.number(100 * unitarios / totais, 1)}% dos esqueletos têm um "
-            f"único composto e a maior série reúne {self.number(maior, 0)}"
+            f"metade dos compostos coube em {self.number(necessarios, 0)} esqueletos "
+            f"({self.number(100 * fracao_esq, 1)}% dos {self.number(totais, 0)} presentes), "
+            f"enquanto {self.number(100 * unitarios / totais, 1)}% dos esqueletos tiveram "
+            f"um único composto e a maior série reuniu {self.number(maior, 0)}"
         )
 
     def scrambling_table(self) -> pd.DataFrame | None:
@@ -1026,14 +1055,15 @@ class ResultsContext:
         margem = float((frame["escore_observado"] - frame["escore_permutado_maximo"]).min())
         if self.is_english:
             return (
-                f"across all {n} arms the observed score exceeded every one of the "
-                f"{permutacoes} permutations (p = {self.scientific(p_max, 2)} throughout, the "
-                f"floor attainable with that many permutations), with the narrowest margin "
-                f"over the permuted maximum being {self.number(margem, 3)}"
+                f"Across all {n} arms, the observed score exceeded every one of the "
+                f"{permutacoes} permutations (p = {self.scientific(p_max, 2)} in every arm, "
+                f"the floor attainable with that many permutations), and the narrowest "
+                f"margin over the permuted maximum was {self.number(margem, 3)}"
             )
         return (
-            f"nos {n} braços o escore observado superou todas as {permutacoes} permutações "
-            f"(p = {self.scientific(p_max, 2)} em todos, que é o piso alcançável com esse "
+            f"nos {spell_number(n)} braços o escore observado superou todas as "
+            f"{self.number(permutacoes, 0)} permutações "
+            f"(p = {self.scientific(p_max, 2)} em todos, o piso alcançável com esse "
             f"número de permutações), e a menor margem sobre o máximo permutado foi "
             f"{self.number(margem, 3)}"
         )
@@ -1068,7 +1098,7 @@ class ResultsContext:
             nome = self.scheme_name(esquema)
             if self.is_english:
                 partes.append(
-                    f"under {nome} partitioning the median gain was {mediana} in R² over "
+                    f"Under {nome} partitioning, the median gain in R² was {mediana} over "
                     f"{n} representation-by-algorithm combinations, with {positivos} "
                     f"improving, against {mediana_emb} for the same columns shuffled across "
                     f"compounds (Wilcoxon p = {valor_p})"
@@ -1076,7 +1106,8 @@ class ResultsContext:
             else:
                 partes.append(
                     f"sob partição {nome} o ganho mediano foi de {mediana} em R² sobre "
-                    f"{n} combinações de representação e algoritmo, com {positivos} delas "
+                    f"{spell_number(n, feminine=True)} combinações de representação e "
+                    f"algoritmo, com {spell_number(positivos, feminine=True)} delas "
                     f"melhorando, contra {mediana_emb} das mesmas colunas embaralhadas "
                     f"entre compostos (Wilcoxon p = {valor_p})"
                 )
@@ -1086,7 +1117,9 @@ class ResultsContext:
                 if self.is_english
                 else "ganho incremental da energia de ancoragem"
             )
-        return "; ".join(partes)
+        if self.is_english:
+            return ". ".join(partes)
+        return ". ".join(p[:1].upper() + p[1:] if i else p for i, p in enumerate(partes))
 
     def contrast_power_sentence(self, task: str = "classification") -> str:
         """Frase que declara o teto de significância dos contrastes declarados a priori.
@@ -1109,14 +1142,16 @@ class ResultsContext:
             return (
                 f"with {pares} folds the smallest attainable corrected p-value is "
                 f"{self.number(piso, 4)}, above the 0.05 threshold, so the a priori "
-                f"contrasts cannot reject regardless of effect size — the largest observed "
-                f"difference among them was {self.number(maior, 3)}"
+                f"contrasts cannot reject regardless of effect size. The largest observed "
+                f"difference among them, for {task}, was {self.number(maior, 3)}"
             )
         return (
-            f"com {pares} partições externas o menor valor-p corrigido alcançável é "
-            f"{self.number(piso, 4)}, acima do limiar de 0,05, de modo que os contrastes "
-            f"declarados a priori não podem rejeitar qualquer que seja o tamanho do efeito — "
-            f"a maior diferença observada entre eles foi de {self.number(maior, 3)}"
+            f"com {spell_number(pares, feminine=True)} partições externas o menor valor-p "
+            f"corrigido alcançável foi {self.number(piso, 4)}, acima do limiar de 0,05, e "
+            f"por isso os contrastes declarados a priori não puderam rejeitar, qualquer que "
+            f"fosse o tamanho do efeito (a maior diferença observada entre eles, "
+            f"{'na classificação' if task == 'classification' else 'em ' + task}, foi de "
+            f"{self.number(maior, 3)})"
         )
 
     def posthoc_power_sentence(self) -> str:
@@ -1140,16 +1175,21 @@ class ResultsContext:
         universo = f"{min(modelos)}–{max(modelos)}"
         if self.is_english:
             return (
-                f"the Nemenyi post hoc leaves {faixa} of the {universo} compared "
+                f"the Nemenyi post hoc left {faixa} of the {universo} compared "
                 f"combinations indistinguishable from the best, and in "
                 f"{len(com_trivial_empatada)} of the {len(blocos)} blocks that band still "
-                "contains trivial baselines — it separates the extremes, not the podium"
+                "contained trivial baselines, so the test separated the extremes but not the "
+                "leading positions"
             )
+        em_n = (
+            f"em todos os {spell_number(len(blocos))}"
+            if len(com_trivial_empatada) == len(blocos)
+            else f"em {spell_number(len(com_trivial_empatada))} dos {spell_number(len(blocos))}"
+        )
         return (
-            f"o pós-hoc de Nemenyi deixa de {faixa} das {universo} combinações comparadas "
-            f"indistinguíveis da melhor, e em {len(com_trivial_empatada)} dos {len(blocos)} "
-            "blocos essa faixa ainda contém referências triviais — ele separa os extremos, "
-            "não o pódio"
+            f"o pós-hoc de Nemenyi deixou de {faixa} das {universo} combinações comparadas "
+            f"indistinguíveis da melhor, e {em_n} blocos essa faixa ainda continha "
+            "referências triviais. O teste separou os extremos, mas não as primeiras colocações"
         )
 
     #: Etapas do funil que decidem o resultado. O recorte existe para a apresentação, em
@@ -1182,9 +1222,9 @@ class ResultsContext:
         if not self.is_english:
             return pd.DataFrame(
                 {
-                    "Etapa": frame["etapa"],
+                    "Etapa": [self._funnel_step_pt(str(v)) for v in frame["etapa"]],
                     "Compostos": contagens,
-                    "Critério": frame["criterio"],
+                    "Critério": [self._funnel_criterion_pt(str(v)) for v in frame["criterio"]],
                 }
             )
         if "chave" not in frame.columns:
@@ -1223,6 +1263,43 @@ class ResultsContext:
             )
         return pd.DataFrame({"Step": steps, "Compounds": contagens, "Criterion": criteria})
 
+    @staticmethod
+    def _funnel_step_pt(etapa: str) -> str:
+        """Rótulo de etapa do funil em português, sem identificadores de código."""
+        prefixo = "Filtro: "
+        if etapa.startswith(prefixo):
+            nome = etapa.removeprefix(prefixo)
+            return prefixo + FILTER_LABELS_PT.get(nome, nome)
+        return etapa
+
+    @staticmethod
+    def _funnel_criterion_pt(criterio: str) -> str:
+        """Critério do funil em português: vírgula decimal e sem termos em inglês.
+
+        O CSV da etapa 12 grava ``cumulativo não`` para os filtros avaliados um a um,
+        ``top 500`` para o corte final e limiares com ponto decimal. Os três chegavam à
+        tabela do documento em português como estavam.
+        """
+        texto = criterio.replace("cumulativo não", "avaliado isoladamente")
+        texto = re.sub(r"\btop\s+(\d+)\b", r"\1 melhores", texto)
+        return re.sub(r"(?<=\d)\.(?=\d)", ",", texto)
+
+    def posthoc_n_items(self, task: str, scheme: str, by: str = "combination") -> int | None:
+        """Quantidade de itens comparados num bloco do pós-hoc.
+
+        Existe para que a prosa cite o número de combinações e de algoritmos lidos do
+        artefato, e não digitados no texto.
+        """
+        for bloco in (self.statistics or {}).get("blocos", []):
+            if (
+                bloco.get("task") == task
+                and bloco.get("scheme") == scheme
+                and bloco.get("by") == by
+                and bloco.get("status") == "ok"
+            ):
+                return int(bloco["n_models"])
+        return None
+
     def screening_models_sentence(self) -> str:
         """Frase que declara quais modelos foram implantados na triagem, e sob que esquema.
 
@@ -1237,20 +1314,30 @@ class ResultsContext:
             )
         parts = []
         for task, entry in models.items():
-            metric = "ROC-AUC" if task == "classification" else "R²"
+            if self.is_english:
+                metric = "ROC-AUC" if task == "classification" else "R²"
+            else:
+                metric = "AUC-ROC" if task == "classification" else "R²"
             value = entry.get("roc_auc_cv", entry.get("r2_cv"))
             scheme = str(entry.get("esquema", "?"))
+            if not self.is_english:
+                task = self._nome_alvo(task)
+                scheme = f"partição {self.scheme_name(scheme)}"
             label = (
                 f"{entry['representacao']} with {entry['modelo']}"
                 if self.is_english
                 else f"{entry['representacao']} com {entry['modelo']}"
             )
             score = self.number(float(value), 3) if isinstance(value, (int, float)) else "—"
-            parts.append(f"{task}: {label} ({metric} = {score}; {scheme})")
+            if self.is_english:
+                parts.append(f"{label} for {task} ({metric} = {score}, {scheme} partitioning)")
+            else:
+                parts.append(f"para {task}, {label} ({metric} = {score}; {scheme})")
         joined = "; ".join(parts)
         if self.is_english:
-            return f"The deployed models were {joined}"
-        return f"Os modelos implantados foram {joined}"
+            listed = ", ".join(parts[:-1]) + " and " + parts[-1] if len(parts) > 1 else parts[0]
+            return f"The deployed models were {listed}"
+        return f"Os modelos implantados foram, {joined}"
 
     def deep_architectures(self) -> list[str]:
         """Arquiteturas profundas que produziram resultado, da melhor para a pior."""
@@ -1352,16 +1439,17 @@ class ResultsContext:
         menor = self.number(min(diferencas), 3)
         if self.is_english:
             return (
-                f"across the {total} target-by-scheme cells in which both axes ran, the best "
+                f"Across the {total} target-by-scheme cells in which both axes ran, the best "
                 f"classical combination beat the best of the {n_arq} deep architectures in "
-                f"{favoraveis}, by margins between {menor} and {maior}; {melhor_profunda} led "
-                f"the deep axis in every cell"
+                f"{favoraveis}, by margins between {menor} and {maior}. {melhor_profunda} "
+                f"led the deep axis in every cell"
             )
         return (
-            f"nos {total} recortes de alvo e esquema em que os dois eixos rodaram, a melhor "
-            f"combinação clássica superou a melhor das {n_arq} arquiteturas profundas em "
-            f"{favoraveis}, por margens entre {menor} e {maior}; {melhor_profunda} liderou o "
-            f"eixo profundo em todos eles"
+            f"nos {spell_number(total)} recortes de alvo e esquema em que os dois eixos foram "
+            "executados, a melhor combinação clássica superou a melhor das "
+            f"{spell_number(n_arq, feminine=True)} arquiteturas profundas em "
+            f"{spell_number(favoraveis)}, por margens entre {menor} e {maior}, e "
+            f"{melhor_profunda} liderou o eixo profundo em todos eles"
         )
 
     def brenk_sentence(self) -> str:
@@ -1392,9 +1480,13 @@ class ResultsContext:
                 if self.is_english
                 else "alerta de Brenk sobre os inibidores aprovados"
             )
-        names = ", ".join(names_list)
-        quantifier_en = "every one of" if flagged == total else f"{flagged} of the"
-        quantifier_pt = "todos os" if flagged == total else f"{flagged} dos"
+        names = (
+            ", ".join(self._inn_en(n) for n in names_list)
+            if self.is_english
+            else ", ".join(names_list)
+        )
+        quantifier_en = "all" if flagged == total else f"{flagged} of the"
+        quantifier_pt = "todos os" if flagged == total else f"{spell_number(int(flagged))} dos"
         if self.is_english:
             sentence = (
                 f"the Brenk structural alert catalogue flags {quantifier_en} "
@@ -1402,10 +1494,31 @@ class ResultsContext:
             )
             return f"{sentence} ({names})" if names else sentence
         sentence = (
-            f"o catálogo de alertas estruturais de Brenk sinaliza {quantifier_pt} "
-            f"{total} inibidores aprovados do alvo"
+            f"o catálogo de alertas estruturais de Brenk sinalizou {quantifier_pt} "
+            f"{spell_number(int(total))} inibidores aprovados do alvo"
         )
         return f"{sentence} ({names})" if names else sentence
+
+    @staticmethod
+    def _inn_en(name: str) -> str:
+        """Nome do inibidor na grafia inglesa (``erlotinibe`` vira ``erlotinib``)."""
+        return name[:-1] if name.endswith("inibe") else name
+
+    def controls_pass_sentence(self) -> str:
+        """Quantos inibidores aprovados atenderam a todos os filtros calibrados."""
+        controls = self._read_table(
+            Path(self.config.screening["output_dir"]) / "controles_positivos.csv"
+        )
+        if controls is None or "aprovado" not in controls:
+            return self.missing("filtros sobre os inibidores aprovados")
+        total = int(len(controls))
+        passed = int(controls["aprovado"].astype(bool).sum())
+        quantifier = "todos os" if passed == total else f"{spell_number(passed)} dos"
+        return (
+            f"{quantifier} {spell_number(total)} inibidores aprovados do alvo atenderam aos "
+            "filtros de semelhança a fármacos e de interferência em ensaios calibrados neste "
+            "trabalho"
+        )
 
     def has_candidate_docking(self) -> bool:
         """Diz se a ancoragem dos candidatos já produziu resultado.
@@ -1441,12 +1554,13 @@ class ResultsContext:
         n = int(resumo.get("n_candidatos", 0))
         por_receptor = resumo.get("por_receptor", {}) or {}
         faixas = []
+        faixas_en = []
         for coluna, dados in por_receptor.items():
             pdb = str(coluna).removeprefix("dG_")
-            faixas.append(
-                f"{pdb}: {self.number(float(dados['mediana']), 2)} "
-                f"(mínimo {self.number(float(dados['minimo']), 2)})"
-            )
+            mediana = self.number(float(dados["mediana"]), 2)
+            minimo = self.number(float(dados["minimo"]), 2)
+            faixas.append(f"{pdb}: {mediana} (mínimo {minimo})")
+            faixas_en.append(f"{pdb}: {mediana} (minimum {minimo})")
         concordancia = resumo.get("concordancia_modelo_ancoragem", {}) or {}
         rhos = [
             float(medida["rho"])
@@ -1457,24 +1571,24 @@ class ResultsContext:
         if self.is_english:
             frase = (
                 f"the {n} prioritised candidates were docked against the same three "
-                f"receptors under the validated protocol; median ΔG per receptor, in "
-                f"kcal mol⁻¹, was {'; '.join(faixas)}"
+                f"receptors under the validated protocol. Median ΔG per receptor, in "
+                f"kcal mol⁻¹, was {'; '.join(faixas_en)}"
             )
             if rhos:
                 frase += (
-                    f". Model ranking and physical estimate agree only weakly: Spearman ρ "
+                    f". Model ranking and docking energy agreed only weakly: Spearman ρ "
                     f"between predicted probability of activity and ΔG ranged from "
                     f"{self.number(min(rhos), 3)} to {self.number(max(rhos), 3)}"
                 )
             return frase
         frase = (
             f"os {n} candidatos priorizados foram ancorados contra os mesmos três "
-            f"receptores sob o protocolo validado; a mediana de ΔG por receptor, em "
+            f"receptores sob o protocolo validado. A mediana de ΔG por receptor, em "
             f"kcal mol⁻¹, foi {'; '.join(faixas)}"
         )
         if rhos:
             frase += (
-                f". A ordenação por modelo e a estimativa física concordam pouco: o ρ de "
+                f". A ordenação por modelo e a estimativa física concordaram pouco: o ρ de "
                 f"Spearman entre a probabilidade prevista de atividade e o ΔG ficou entre "
                 f"{self.number(min(rhos), 3)} e {self.number(max(rhos), 3)}"
             )
@@ -1511,8 +1625,19 @@ class ResultsContext:
             for alerta, compostos in ordenados
         ]
         if self.is_english:
+            partes = [
+                f"{alerta.replace('_', ' ')} ({len(compostos)}: "
+                f"{', '.join(self._inn_en(c) for c in sorted(compostos))})"
+                for alerta, compostos in ordenados
+            ]
             return "the alerts that fire are " + "; ".join(partes)
-        return "os alertas que disparam são " + "; ".join(partes)
+        partes_pt = [
+            f"{alerta} ({spell_number(len(compostos))} "
+            f"{'composto' if len(compostos) == 1 else 'compostos'}: "
+            f"{', '.join(sorted(compostos))})"
+            for alerta, compostos in ordenados
+        ]
+        return "os alertas que dispararam foram " + "; ".join(partes_pt)
 
     def interpretability_table(self) -> pd.DataFrame | None:
         """Um braço de interpretabilidade por linha, com o explicador efetivamente usado.
@@ -1569,9 +1694,7 @@ class ResultsContext:
         """Frase que declara quais explicadores foram usados e por que houve troca."""
         dados = self.interpretability or {}
         if not dados:
-            return self.missing(
-                "explainers used" if self.is_english else "explicadores utilizados"
-            )
+            return self.missing("explainers used" if self.is_english else "explicadores utilizados")
         usados: dict[str, int] = {}
         for entrada in dados.values():
             nome = str(entrada.get("explicador", "—"))
@@ -1582,27 +1705,32 @@ class ResultsContext:
         if not recuos:
             if self.is_english:
                 return (
-                    f"all {total} arms were decomposed by {principal}, with the additivity "
+                    f"All {total} arms were decomposed by {principal}, with the additivity "
                     "check active"
                 )
             return (
-                f"os {total} braços foram decompostos por {principal}, com a checagem de "
-                "aditividade ativa"
+                f"os {spell_number(total)} braços foram decompostos por "
+                f"{self._explainer_pt(principal)}, com a checagem de aditividade ativa"
             )
         n_recuo = sum(recuos.values())
         if self.is_english:
             return (
-                f"{total - n_recuo} of the {total} arms were decomposed by {principal}; in "
-                f"{n_recuo} the additivity check rejected the tree decomposition and the "
-                "analysis fell back to a model-agnostic permutation explainer, which is "
-                "reported per arm rather than silently substituted"
+                f"Of the {total} arms, {total - n_recuo} were decomposed by {principal}. In "
+                f"{n_recuo}, the additivity check rejected the tree decomposition, and the "
+                "analysis fell back to a model-agnostic permutation explainer"
             )
         return (
-            f"{total - n_recuo} dos {total} braços foram decompostos por {principal}; em "
-            f"{n_recuo} a checagem de aditividade reprovou a decomposição por árvore e a "
-            "análise recuou para um explicador por permutação, agnóstico ao modelo, o que "
-            "é declarado braço a braço em vez de substituído em silêncio"
+            f"{spell_number(total - n_recuo)} dos {spell_number(total)} braços foram "
+            f"decompostos por {self._explainer_pt(principal)}, e em {spell_number(n_recuo)} a "
+            "checagem de aditividade reprovou a decomposição por árvore e a análise recuou "
+            "para um explicador por permutação, agnóstico ao modelo, declarado "
+            "braço a braço"
         )
+
+    @staticmethod
+    def _explainer_pt(nome: str) -> str:
+        """Nome do explicador no texto em português, com o modo entre aspas."""
+        return nome.replace("(interventional)", "(modo “interventional”)")
 
     def interpretability_sentence(self, task: str, scheme: str) -> str:
         """Frase que descreve o modelo efetivamente explicado por valores de Shapley.
@@ -1659,17 +1787,17 @@ class ResultsContext:
             ]
             if best and (best["representacao"], best["modelo"]) != (representation, model):
                 parts.append(
-                    f", which is not the top-ranked combination — that is "
-                    f"{best['representacao']} with {best['modelo']} "
-                    f"({self.number(best['media'], 3)}) — because the exact tree explainer "
+                    f", which is not the top-ranked combination (that is "
+                    f"{best['representacao']} with {best['modelo']}, "
+                    f"{self.number(best['media'], 3)}) because the exact tree explainer "
                     "does not apply to it"
                 )
             parts.append(f". The highest-attribution features were {', '.join(top)}")
             parts.append(
-                "; these are substructure-resolved fingerprint bits and are reported as such"
+                ". These are substructure-resolved fingerprint bits and are reported as such"
                 if has_substructure
                 else (
-                    "; these are aggregated topological indices, which do not name a "
+                    ". These are aggregated topological indices, which do not name a "
                     "substructure, so no structural motif is claimed from them"
                 )
             )
@@ -1682,18 +1810,19 @@ class ResultsContext:
         ]
         if best and (best["representacao"], best["modelo"]) != (representation, model):
             parts.append(
-                f", que não é a combinação de melhor desempenho — essa é "
-                f"{best['representacao']} com {best['modelo']} "
-                f"({self.number(best['media'], 3)}) —, porque o explicador exato de árvores "
+                f", que não é a combinação de melhor desempenho (essa é "
+                f"{best['representacao']} com {best['modelo']}, "
+                f"{self.number(best['media'], 3)}), porque o explicador exato de árvores "
                 "não se aplica a ela"
             )
         parts.append(f". Os atributos de maior atribuição foram {', '.join(top)}")
         parts.append(
-            "; são bits de fingerprint traduzidos em subestrutura, e é assim que aparecem"
+            ". Eram bits de fingerprint traduzidos em subestrutura, e foram reportados " "como tais"
             if has_substructure
             else (
-                "; são índices topológicos agregados, que não nomeiam subestrutura, de modo "
-                "que nenhum motivo estrutural é afirmado a partir deles"
+                ". Eram atributos que não nomeiam subestrutura (índices topológicos "
+                "agregados ou bits de fingerprint sem tradução), e nenhum motivo estrutural "
+                "foi afirmado a partir deles"
             )
         )
         return "".join(parts) + "."
@@ -1716,8 +1845,9 @@ class ResultsContext:
                 for _, r in rows.iterrows()
             ]
             return " and ".join(parts) + f" (n = {self.number(rows.iloc[0]['n'], 0)})"
+        lipofilicidade = "lipofilicidade (logaritmo do coeficiente de partição [LogP])"
         parts = [
-            f"{'peso molecular' if r['propriedade'] == 'mw' else 'lipofilicidade (LogP)'} "
+            f"{'peso molecular' if r['propriedade'] == 'mw' else lipofilicidade} "
             f"com ρ = {self.number(r['spearman'], 3)}"
             for _, r in rows.iterrows()
         ]
@@ -1729,7 +1859,7 @@ class ResultsContext:
         table = VARIANT_LABELS_EN if self.is_english else VARIANT_LABELS_PT
         return table.get(name, name)
 
-    def variant_sentence(self, top_n: int = 3) -> str:
+    def variant_sentence(self, top_n: int = 3, *, appendix: bool = True) -> str:
         """Frase com a composição de variantes de EGFR do conjunto.
 
         Reporta as ``top_n`` categorias mais frequentes e **fecha a conta**: a fração
@@ -1753,12 +1883,13 @@ class ResultsContext:
             return listed
         if self.is_english:
             return (
-                f"{listed}; the remaining {self.number(remainder, 1)}% is spread over "
+                f"{listed}. The remaining {self.number(remainder, 1)}% is spread over "
                 f"{n_others} further categories, listed in full in the supplementary table"
             )
         return (
-            f"{listed}; os {self.number(remainder, 1)}% restantes distribuem-se por "
-            f"{n_others} outras categorias, listadas na íntegra na tabela suplementar"
+            f"{listed}; os {self.number(remainder, 1)}% restantes distribuíram-se por "
+            f"{spell_number(n_others, feminine=True)} outras categorias"
+            + (", listadas na íntegra no Apêndice B" if appendix else "")
         )
 
     def variant_table(self) -> pd.DataFrame | None:
@@ -1766,7 +1897,7 @@ class ResultsContext:
         if self.variants is None or self.variants.empty:
             return None
         labels = self.variants["variante"].map(self.variant_label)
-        counts = self.variants["compostos"]
+        counts = self.variants["compostos"].map(lambda v: self.number(int(v), 0))
         shares = self.variants["percentual"].map(lambda v: self.number(float(v), 2))
         if self.is_english:
             return pd.DataFrame({"EGFR variant": labels, "Compounds": counts, "Share (%)": shares})

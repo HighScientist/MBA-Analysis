@@ -19,7 +19,7 @@
 # =============================================================================
 set -eo pipefail
 
-PREFIX="${HOME}/alchemia-dock"
+PREFIX="${HOME}/egfr-dock"
 MAMBA_ROOT="${PREFIX}/micromamba"
 ENV_NAME="adgpu"
 BIN="${PREFIX}/bin"

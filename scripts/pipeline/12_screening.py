@@ -1,4 +1,4 @@
-"""Etapa 12 — triagem virtual prospectiva sobre a biblioteca AURORA.
+"""Etapa 12 — triagem virtual prospectiva sobre a biblioteca externa de diversidade.
 
 Aplica os melhores modelos a uma biblioteca externa de compostos que **não** têm
 atividade conhecida contra EGFR, produzindo uma lista priorizada de candidatos com toda
@@ -101,7 +101,9 @@ def check_positive_controls(controls: dict[str, str], criteria: FilterCriteria) 
 
 def main() -> None:
     """Executa a triagem prospectiva de ponta a ponta."""
-    parser = argparse.ArgumentParser(description="Triagem virtual sobre a biblioteca AURORA.")
+    parser = argparse.ArgumentParser(
+        description="Triagem virtual sobre a biblioteca externa de diversidade."
+    )
     parser.add_argument("--config", default="config/config.yaml")
     parser.add_argument("--limit", type=int, default=None, help="Limita o nº de compostos (teste).")
     parser.add_argument("--top-n", type=int, default=None)
@@ -170,15 +172,19 @@ def main() -> None:
     library = pd.read_csv(source)
     if args.limit:
         library = library.head(args.limit)
-    smiles_col, id_col = screening["smiles_col"], screening["id_col"]
+    smiles_col, source_id_col = screening["smiles_col"], screening["id_col"]
+    # O identificador do arquivo externo ganha um nome neutro, de modo que nenhuma tabela
+    # derivada carregue o nome da coluna de origem.
+    id_col = "library_id"
+    library = library.rename(columns={source_id_col: id_col})
     logger.info("Biblioteca carregada: %d compostos de %s.", len(library), source.name)
 
     funnel: list[dict[str, object]] = [
         {
             "chave": "biblioteca",
-            "etapa": "Biblioteca AURORA",
+            "etapa": "Biblioteca externa de diversidade",
             "n": int(len(library)),
-            "criterio": source.name,
+            "criterio": "arquivo de terceiros não redistribuído",
         }
     ]
 
@@ -308,6 +314,15 @@ def main() -> None:
         )
         estimator.fit(X_train, y_train)
 
+        absent = X_train.columns.difference(X_library.columns)
+        if len(absent):
+            # Preencher com zero é correto para bits de fingerprint e arbitrário para
+            # descritor contínuo; a contagem fica no log para não passar em silêncio.
+            logger.warning(
+                "%d de %d colunas do treino ausentes na biblioteca; preenchidas com zero.",
+                len(absent),
+                X_train.shape[1],
+            )
         aligned = X_library.reindex(columns=X_train.columns, fill_value=0)
         if task == "classification":
             predictions["prob_ativo"] = estimator.predict_proba(aligned)[:, 1]
@@ -390,7 +405,7 @@ def main() -> None:
             "chave": "dominio_e_novidade",
             "etapa": "No domínio E quimiotipo novo",
             "n": both,
-            "criterio": "interseção — novidade e confiabilidade são antagônicas",
+            "criterio": "interseção; novidade e confiabilidade são antagônicas",
         }
     )
     if "prob_ativo" in candidates:
@@ -456,7 +471,7 @@ def main() -> None:
         columns = [
             c
             for c in (
-                "alchemia_id",
+                "library_id",
                 "prob_ativo",
                 "pic50_previsto",
                 "tanimoto_max_ao_treino",

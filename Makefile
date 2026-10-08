@@ -13,7 +13,7 @@
         model deep dock analysis interpret screening \
         figures bibliography tcc article notebooks docs docs-strict \
         scramble increment environment dock-toolchain \
-        tcc-latex figures-controls pagination dock-candidates pdf deck \
+        tcc-latex tcc-generic figures-controls pagination dock-candidates pdf deck \
         notebooks-audit \
         pipeline clean clean-results
 
@@ -112,6 +112,11 @@ scramble:  ## Controle negativo por embaralhamento de rótulos
 
 bibliography:  ## Gate de bibliografia: resolve cada DOI e reprova se algum falhar
 	$(PY) scripts/bibliography/build_bibliography.py
+	$(PY) scripts/bibliography/enrich_crossref.py
+
+tcc-generic:  ## Gera o TCC sobre o template genérico (30 páginas) e confere o limite
+	$(PY) scripts/reporting/build_tcc.py --template generico
+	$(PY) scripts/reporting/check_pagination.py --template generico --skip-if-unavailable
 
 tcc-latex:  ## Gera o TCC em LaTeX e valida a estrutura
 	$(PY) scripts/reporting/build_tcc_latex.py

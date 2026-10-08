@@ -811,7 +811,7 @@ def screening_landscape(
         x="tanimoto_max_ao_treino",
         y="similaridade_ao_treino",
         color="prob_ativo",
-        hover_data=["alchemia_id", "qed", "sascore"],
+        hover_data=["library_id", "qed", "sascore"],
         color_continuous_scale=_SEQUENTIAL,
         opacity=0.5,
         labels={

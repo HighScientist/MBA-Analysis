@@ -92,7 +92,7 @@ def run_autodock_gpu(
     nrun: int = 20,
     heuristics: bool = True,
     wsl_distro: str = "Ubuntu-24.04",
-    binary: str = "~/alchemia-dock/bin/autodock_gpu_128wi",
+    binary: str = "~/egfr-dock/bin/autodock_gpu_128wi",
     timeout: int = 21600,
 ) -> subprocess.CompletedProcess[str]:
     """Executa o AutoDock-GPU sobre um arquivo de lista.

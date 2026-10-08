@@ -1,0 +1,112 @@
+{
+  "_nota": "Dados que o Crossref não devolve e que o Manual (itens 19.1, 19.2 e 19.6) exige: evento, cidade e páginas dos anais, e títulos completos. Cada entrada foi conferida contra a página oficial da obra.",
+  "chen2016xgboost": {
+    "kind": "event",
+    "title": "XGBoost: a scalable tree boosting system",
+    "event": "ACM SIGKDD International Conference on Knowledge Discovery and Data Mining",
+    "year": 2016,
+    "place": "San Francisco, CA, EUA",
+    "pages": "785-794"
+  },
+  "mckinney2010pandas": {
+    "kind": "event",
+    "event": "Python in Science Conference",
+    "year": 2010,
+    "place": "Austin, TX, EUA",
+    "pages": "56-61"
+  },
+  "karnin2013halving": {
+    "kind": "event",
+    "event": "International Conference on Machine Learning",
+    "year": 2013,
+    "place": "Atlanta, GA, EUA",
+    "pages": "1238-1246"
+  },
+  "ke2017lightgbm": {
+    "kind": "event",
+    "event": "Conference on Neural Information Processing Systems",
+    "year": 2017,
+    "place": "Long Beach, CA, EUA",
+    "pages": "3146-3154"
+  },
+  "lundberg2017shap": {
+    "kind": "event",
+    "event": "Conference on Neural Information Processing Systems",
+    "year": 2017,
+    "place": "Long Beach, CA, EUA",
+    "pages": "4765-4774"
+  },
+  "paszke2019pytorch": {
+    "kind": "event",
+    "event": "Conference on Neural Information Processing Systems",
+    "year": 2019,
+    "place": "Vancouver, BC, Canadá",
+    "pages": "8024-8035"
+  },
+  "jamieson2016halving": {
+    "kind": "event",
+    "event": "International Conference on Artificial Intelligence and Statistics",
+    "year": 2016,
+    "place": "Cádiz, Espanha",
+    "pages": "240-248"
+  },
+  "buitinck2013sklearnapi": {
+    "kind": "event",
+    "event": "ECML PKDD Workshop: Languages for Data Mining and Machine Learning",
+    "year": 2013,
+    "place": "Praga, República Tcheca",
+    "pages": "108-122"
+  },
+  "guo2024scaffold": {
+    "kind": "event",
+    "event": "International Conference on Artificial Neural Networks",
+    "year": 2024,
+    "place": "Lugano, Suíça",
+    "pages": "58-72"
+  },
+  "pedregosa2011sklearn": {
+    "kind": "journal",
+    "container": "Journal of Machine Learning Research",
+    "volume": "12",
+    "pages": "2825-2830"
+  },
+  "landrum_rdkit": {
+    "kind": "online",
+    "title": "RDKit: open-source cheminformatics software"
+  },
+  "prokhorenkova2018catboost": {
+    "kind": "online",
+    "title": "CatBoost: unbiased boosting with categorical features"
+  },
+  "chithrananda2020chemberta": {
+    "kind": "online",
+    "title": "ChemBERTa: large-scale self-supervised pretraining for molecular property prediction"
+  },
+  "li2018hyperband": {
+    "kind": "journal",
+    "container": "Journal of Machine Learning Research",
+    "volume": "18",
+    "issue": "185",
+    "pages": "1-52"
+  },
+  "lipinski2001rule": {
+    "kind": "journal",
+    "title": "Experimental and computational approaches to estimate solubility and permeability in drug discovery and development settings"
+  },
+  "janne2015": {
+    "kind": "journal",
+    "title": "AZD9291 in EGFR inhibitor-resistant non-small-cell lung cancer"
+  },
+  "lynch2004": {
+    "kind": "journal",
+    "title": "Activating mutations in the epidermal growth factor receptor underlying responsiveness of non-small-cell lung cancer to gefitinib"
+  },
+  "sogabe2013": {
+    "kind": "journal",
+    "title": "Structure-based approach for the discovery of pyrrolo[3,2-d]pyrimidine-based EGFR T790M/L858R mutant inhibitors"
+  },
+  "oecd2014guidance": {
+    "kind": "online",
+    "title": "Guidance document on the validation of (quantitative) structure-activity relationship [(Q)SAR] models"
+  }
+}

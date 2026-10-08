@@ -1,4 +1,6 @@
-# Integração contínua — lint, type-check e testes do pacote egfr_qsar.
+# Integração contínua — lint, tipos e testes do pacote egfr_qsar.
+# O ambiente segue o do projeto (venv gerenciado por uv, Python 3.11); o PyTorch entra na
+# variante de CPU, porque o runner não tem GPU e os testes não exigem uma.
 name: CI
 
 on:
@@ -9,27 +11,23 @@ on:
 jobs:
   quality:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        shell: bash -l {0}
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up Miniconda
-        uses: conda-incubator/setup-miniconda@v3
-        with:
-          environment-file: environment.yml
-          activate-environment: egfr-qsar
-          auto-activate-base: false
+      - uses: astral-sh/setup-uv@v5
 
-      - name: Install package
-        run: pip install -e .
+      - name: Create environment
+        run: |
+          uv venv --python 3.11 .venv
+          uv pip install --python .venv/bin/python torch --index-url https://download.pytorch.org/whl/cpu
+          uv pip install --python .venv/bin/python -r requirements-lock.in
+          uv pip install --python .venv/bin/python -e .
 
       - name: Lint (ruff)
-        run: ruff check src tests
+        run: .venv/bin/python -m ruff check src scripts tests
 
       - name: Type-check (mypy)
-        run: mypy src || true   # informativo; não bloqueia o build inicial
+        run: .venv/bin/python -m mypy src
 
       - name: Run tests
-        run: pytest -m "not network and not slow"
+        run: .venv/bin/python -m pytest

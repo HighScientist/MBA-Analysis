@@ -25,6 +25,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from egfr_qsar.docking.gate import require_redocking_passed
 from egfr_qsar.utils.logging import get_logger
 
 logger = get_logger(__name__)
@@ -80,6 +81,10 @@ def build_targets(
         )
         return targets, kinds
 
+    # Nenhum ΔG entra como alvo antes de a reancoragem passar.
+    require_redocking_passed(
+        Path(cfg.reporting["tables_dir"]) / "docking_validation.json"
+    )
     wide = pd.read_parquet(wide_path)
     merged = curated[["inchikey"]].merge(wide, on="inchikey", how="left")
     for column in wide.columns:
@@ -90,7 +95,7 @@ def build_targets(
         name = f"docking_{column[len('dG_') :]}"
         if coverage < MIN_DOCKING_COVERAGE:
             logger.warning(
-                "Alvo '%s' com %.1f%% de cobertura, abaixo do mínimo de %.0f%% — fica de fora.",
+                "Alvo '%s' com %.1f%% de cobertura, abaixo do mínimo de %.0f%%; fica de fora.",
                 name,
                 100 * coverage,
                 100 * MIN_DOCKING_COVERAGE,

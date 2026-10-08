@@ -177,6 +177,61 @@ def test_small_numbers_are_spelled_out(value: int, with_unit: bool, expected: st
     assert spell_number(value, followed_by_unit=with_unit) == expected
 
 
+def test_small_numbers_agree_in_gender() -> None:
+    """Uma e duas variam em gênero; os demais numerais, não."""
+    assert spell_number(2, feminine=True) == "duas"
+    assert spell_number(1, feminine=True) == "uma"
+    assert spell_number(5, feminine=True) == "cinco"
+
+
+def test_dates_follow_the_manual_pattern() -> None:
+    """Item 15, Tabela 6: dia, mês abreviado em três letras (maio por extenso) e ano."""
+    from egfr_qsar.reporting.docx_norms import format_date_pt
+
+    assert format_date_pt("2026-09-10") == "10 set. 2026"
+    assert format_date_pt("2026-05-01") == "01 maio 2026"
+    assert format_date_pt("não é data") == "não é data"
+
+
+def test_numeric_columns_are_inferred_from_formatted_text() -> None:
+    """Valores já formatados como texto também alinham à direita."""
+    from egfr_qsar.reporting.docx_norms import infer_numeric_columns
+
+    frame = pd.DataFrame(
+        {
+            "Etapa": ["a", "b"],
+            "Compostos": ["6.634", "82"],
+            "Escore": ["0,942 ± 0,004", "-0,226 ± 0,013"],
+            "Critério": ["≥ 0,449", "mesma rotina"],
+        }
+    )
+    assert infer_numeric_columns(frame) == {"Compostos", "Escore"}
+
+
+def test_appendices_restart_figure_and_table_numbering(tmp_path: Path) -> None:
+    """Item 16.9: figuras e tabelas recomeçam em 1 a cada apêndice."""
+    document = TccDocument("Data Science e Analytics", 2026)
+    quadro = pd.DataFrame({"a": ["1"], "b": ["2"]})
+    document.section("Resultados e Discussão")
+    document.table(quadro, "Primeira")
+    document.table(quadro, "Segunda")
+    document.section("Apêndice A. Primeiro")
+    assert document.table_count == 0
+    document.table(quadro, "Do apêndice A")
+    document.section("Apêndice B. Segundo")
+    document.table(quadro, "Do apêndice B")
+
+    textos = [p.text for p in Document(str(document.save(tmp_path / "ap.docx"))).paragraphs]
+    legendas = [t for t in textos if t.startswith("Tabela ")]
+    assert legendas == [
+        "Tabela 1. Primeira",
+        "Tabela 2. Segunda",
+        "Tabela 1. Do apêndice A",
+        "Tabela 1. Do apêndice B",
+    ]
+    assert document.total_table_count == 4
+
+
 #: Sequência de seções do template oficial de Implementação de Algoritmo(s) de Machine
 #: Learning do MBA USP/Esalq. Difere do template genérico em três pontos: a primeira
 #: seção chama-se "Considerações Iniciais" e não "Introdução"; a segunda chama-se
@@ -191,7 +246,6 @@ TEMPLATE_SECTIONS: tuple[str, ...] = (
     "Implementação de Algoritmo(s) de Machine Learning",
     "Resultados e Discussão",
     "Conclusão",
-    "Agradecimento",
     "Referências",
 )
 
@@ -244,7 +298,7 @@ def test_conclusion_has_no_table_or_figure_and_at_most_two_paragraphs() -> None:
     paragraphs = list(document.paragraphs)
     inicio = next(i for i, p in enumerate(paragraphs) if p.text.strip() == "Conclusão")
     fim = next(
-        i for i, p in enumerate(paragraphs) if i > inicio and p.text.strip() == "Agradecimento"
+        i for i, p in enumerate(paragraphs) if i > inicio and p.text.strip() == "Referências"
     )
     corpo = [p for p in paragraphs[inicio + 1 : fim] if p.text.strip()]
 
@@ -325,6 +379,7 @@ def test_latex_document_mirrors_the_docx_interface() -> None:
         "title_page_field",
         "_paragraph",
         "abstract",
+        "keywords",
         "page_break",
         "section",
         "subsection",
@@ -525,9 +580,11 @@ def test_crossrefs_flags_orphan_caption(tmp_path: Path) -> None:
     from egfr_qsar.reporting import PT, check_cross_references
 
     caminho = _document_with(
-        ["O funil produziu 9.074 compostos (Figura 1).",
-         "Figura 1. Funil de curadoria",
-         "Figura 2. Espaço químico"],
+        [
+            "O funil produziu 9.074 compostos (Figura 1).",
+            "Figura 1. Funil de curadoria",
+            "Figura 2. Espaço químico",
+        ],
         tmp_path / "orfa.docx",
     )
     problemas = check_cross_references(caminho, PT)
@@ -536,7 +593,7 @@ def test_crossrefs_flags_orphan_caption(tmp_path: Path) -> None:
 
 
 def test_crossrefs_accepts_plural_citation(tmp_path: Path) -> None:
-    """"As Figuras 1 e 2" cita as duas.
+    """A expressão "As Figuras 1 e 2" cita as duas.
 
     Um padrão que exigisse singular seguido de dígito não veria nenhuma das duas e
     acusaria ambas de órfãs — que foi exatamente o que aconteceu.
@@ -544,9 +601,11 @@ def test_crossrefs_accepts_plural_citation(tmp_path: Path) -> None:
     from egfr_qsar.reporting import PT, check_cross_references
 
     caminho = _document_with(
-        ["As Figuras 1 e 2 trazem o desempenho.",
-         "Figura 1. Desempenho por representação",
-         "Figura 2. Desempenho por combinação"],
+        [
+            "As Figuras 1 e 2 trazem o desempenho.",
+            "Figura 1. Desempenho por representação",
+            "Figura 2. Desempenho por combinação",
+        ],
         tmp_path / "plural.docx",
     )
     assert check_cross_references(caminho, PT) == []
@@ -557,9 +616,11 @@ def test_crossrefs_accepts_english_labels(tmp_path: Path) -> None:
     from egfr_qsar.reporting import EN, check_cross_references
 
     caminho = _document_with(
-        ["Tables 1 and 2 report the contest.",
-         "Table 1. Redocking validation",
-         "Table 2. Deep against classical"],
+        [
+            "Tables 1 and 2 report the contest.",
+            "Table 1. Redocking validation",
+            "Table 2. Deep against classical",
+        ],
         tmp_path / "en.docx",
     )
     assert check_cross_references(caminho, EN) == []
@@ -574,8 +635,79 @@ def test_crossrefs_ignores_supplementary_labels(tmp_path: Path) -> None:
     from egfr_qsar.reporting import EN, check_cross_references
 
     caminho = _document_with(
-        ["Versions are listed in Supplementary Table S1.",
-         "Table S1. Software versions"],
+        ["Versions are listed in Supplementary Table S1.", "Table S1. Software versions"],
         tmp_path / "supp.docx",
     )
     assert check_cross_references(caminho, EN) == []
+
+
+def test_muted_document_discards_content_and_keeps_numbering() -> None:
+    """No modo mudo nada é escrito e os contadores de figura e tabela não avançam."""
+    import pandas as pd
+
+    from egfr_qsar.reporting import TccDocument
+
+    documento = TccDocument("Data Science e Analytics", 2026)
+    documento.mute(True)
+    documento.section("Omitida")
+    documento.body("Texto omitido.")
+    tabela = documento.table(pd.DataFrame({"a": [1]}), "Tabela omitida")
+    documento.mute(False)
+    assert tabela == 0
+    assert documento.table_count == 0
+    assert documento.figure_count == 0
+    textos = [p.text for p in documento.document.paragraphs]
+    assert "Omitida" not in textos
+
+
+def test_reference_formats_follow_the_manual() -> None:
+    """Periódico sem DOI, online com acesso e evento com Anais, todos com autores completos."""
+    from egfr_qsar.reporting import format_reference_tcc
+
+    autores = [{"family": f"Autor{i}", "given": "Ana Maria"} for i in range(12)]
+    item = {"author": autores, "issued": {"date-parts": [[2020]]}, "DOI": "10.1000/x", "title": "T"}
+    meta = {
+        "container": "Revista X",
+        "volume": "3",
+        "issue": "2",
+        "page": "10-20",
+        "title": "Um Título: Longo",
+    }
+    texto = format_reference_tcc(item, meta)
+    assert texto.endswith("Revista X 3(2): 10-20.")
+    assert "DOI" not in texto and "et al" not in texto and "Autor11, A.M." in texto
+    assert "Um título: longo." in texto
+
+    online = format_reference_tcc({**item, "DOI": "10.48550/arXiv.1"}, None, None, "2026-09-10")
+    assert "Disponível em: <https://doi.org/10.48550/arXiv.1>. Acesso em: 10 set. 2026." in online
+
+    evento = format_reference_tcc(
+        item,
+        meta,
+        {"kind": "event", "event": "Congresso", "year": 2020, "place": "X, Y", "pages": "1-2"},
+    )
+    assert "In: Congresso, 2020, X, Y. Anais... p. 1-2." in evento
+
+
+def test_float_calls_checker_flags_a_figure_cited_elsewhere(tmp_path: Path) -> None:
+    """Uma figura só passa se o parágrafo imediatamente anterior a chama pelo número."""
+    import importlib.util
+
+    import docx
+
+    spec = importlib.util.spec_from_file_location(
+        "check_float_calls", Path("scripts/reporting/check_float_calls.py")
+    )
+    assert spec and spec.loader
+    modulo = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(modulo)
+
+    documento = docx.Document()
+    documento.add_paragraph("Texto que chama a Figura 1.")
+    documento.add_paragraph("Figura 1. Legenda")
+    documento.add_paragraph("Outro texto sem chamada.")
+    documento.add_paragraph("Figura 2. Legenda")
+    caminho = tmp_path / "t.docx"
+    documento.save(str(caminho))
+    problemas = modulo.audit(caminho)
+    assert len(problemas) == 1 and "Figura 2" in problemas[0]

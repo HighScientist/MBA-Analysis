@@ -1,7 +1,7 @@
 # Metodologia
 
-**Projeto:** Representações moleculares e algoritmos supervisionados na predição de
-bioatividade e de energia de ligação em inibidores de EGFR
+**Projeto:** Representações moleculares e algoritmos para predizer a inibição do receptor
+do fator de crescimento epidérmico
 **Autor:** Aryel José Alves Bezerra · **Orientador:** Edilson José Rodrigues
 **Curso:** MBA em Data Science & Analytics (USP/Esalq)
 

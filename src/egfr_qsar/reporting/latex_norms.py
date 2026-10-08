@@ -31,6 +31,8 @@ from typing import Any
 
 import pandas as pd
 
+from egfr_qsar.reporting.docx_norms import infer_numeric_columns, split_latin_runs
+
 __all__ = ["LatexDocument", "escape_latex"]
 
 #: Sequências que precisam de escape no corpo do texto LaTeX.
@@ -136,6 +138,8 @@ class LatexDocument:
         self._corpo: list[str] = []
         self._figure_count = 0
         self._table_count = 0
+        self._figure_total = 0
+        self._table_total = 0
         self._listings = 0
 
     # -- utilitários internos ---------------------------------------------------------
@@ -144,7 +148,11 @@ class LatexDocument:
         """Resolve marcadores de citação e escapa o resultado."""
         if self.resolver is not None and "[[" in texto:
             texto = self.resolver.resolve(texto)
-        return escape_latex(texto)
+        # Expressões em latim vão em itálico, como no documento em ``.docx``.
+        return "".join(
+            r"\textit{" + escape_latex(trecho) + "}" if latim else escape_latex(trecho)
+            for trecho, latim in split_latin_runs(texto)
+        )
 
     def _caminho_figura(self, caminho: str | Path) -> str:
         """Caminho da figura, relativo à raiz do documento quando possível."""
@@ -193,6 +201,15 @@ class LatexDocument:
             conteudo = r"\raggedright " + conteudo
         self._corpo.append(f"\\begin{{{ambiente}}}\n{recuo}{conteudo}\n\\end{{{ambiente}}}")
 
+    def mute(self, on: bool = True) -> None:
+        """Mantém a interface do ``TccDocument``; a versão condensada só existe em ``.docx``."""
+        if on:
+            raise NotImplementedError("O modo mudo só existe no gerador de .docx.")
+
+    def keywords(self, label: str, text: str) -> None:
+        """Escreve as palavras-chave: rótulo em negrito, termos em texto corrido."""
+        self._paragraph(f"{label} {text}", indent=0.0, spacing=1.0)
+
     def abstract(self, text: str, *, max_words: int = 250) -> None:
         """Escreve o resumo em parágrafo único, sem recuo e em espaçamento simples.
 
@@ -214,7 +231,13 @@ class LatexDocument:
         self._corpo.append(r"\newpage")
 
     def section(self, title: str) -> None:
-        """Título de seção: negrito, à esquerda, sem numeração."""
+        """Título de seção: negrito, à esquerda, sem numeração.
+
+        Apêndices e anexos reiniciam a numeração de figuras e tabelas (item 16.9).
+        """
+        if title.startswith(("Apêndice ", "Anexo ")):
+            self._figure_count = 0
+            self._table_count = 0
         self._corpo.append(
             "\\vspace{0.6\\baselineskip}\n\\noindent\\textbf{"
             + self._resolver_texto(title)
@@ -254,6 +277,7 @@ class LatexDocument:
         o que aconteceu quando o diagrama de diferença crítica entrou com nota.
         """
         self._figure_count += 1
+        self._figure_total += 1
         legenda = self._resolver_texto(caption)
         fonte = f"\n\\par\\noindent\\small Fonte: {escape_latex(source)}" if source else ""
         nota = (
@@ -278,7 +302,8 @@ class LatexDocument:
     ) -> None:
         """Insere uma tabela com três linhas horizontais, sem bordas verticais."""
         self._table_count += 1
-        numericas = numeric_columns or set()
+        self._table_total += 1
+        numericas = infer_numeric_columns(frame, numeric_columns)
         alinhamentos = "".join("r" if c in numericas else "l" for c in frame.columns)
         cabecalho = " & ".join(escape_latex(str(c)) for c in frame.columns) + r" \\"
         linhas = [
@@ -303,6 +328,9 @@ class LatexDocument:
     def code_listing(self, caption: str, code: str, *, size: int = 8) -> None:
         """Insere uma listagem de código em fonte monoespaçada."""
         self._listings += 1
+        # Letras gregas dentro de `lstlisting` não têm tabela de impressão e quebram o
+        # pdfLaTeX; no código elas só aparecem em comentários, e `Delta` as substitui.
+        code = code.replace("Δ", "Delta ")
         self._corpo.append(
             "\\begin{singlespace}\n\\small\n"
             f"\\par\\noindent {self._resolver_texto(caption)}\n"
@@ -313,13 +341,23 @@ class LatexDocument:
 
     @property
     def figure_count(self) -> int:
-        """Figuras inseridas até aqui."""
+        """Número da última figura da seção corrente (recomeça em cada apêndice)."""
         return self._figure_count
 
     @property
     def table_count(self) -> int:
-        """Tabelas inseridas até aqui."""
+        """Número da última tabela da seção corrente (recomeça em cada apêndice)."""
         return self._table_count
+
+    @property
+    def total_figure_count(self) -> int:
+        """Figuras inseridas no documento inteiro."""
+        return self._figure_total
+
+    @property
+    def total_table_count(self) -> int:
+        """Tabelas inseridas no documento inteiro."""
+        return self._table_total
 
     @property
     def listing_count(self) -> int:

@@ -316,7 +316,7 @@ Lista fechada — cada software/método que aparece nos Métodos com sua referê
 | mckinney2010pandas | McKinney W | 2010 | Data Structures for Statistical Computing in Python | Proc. SciPy | 10.25080/majora-92bf1922-00a | verified | pandas |
 | virtanen2020scipy | Virtanen P et al. (112 autores) | 2020 | SciPy 1.0: fundamental algorithms for scientific computing in Python | Nat Methods | 10.1038/s41592-019-0686-2 | verified | SciPy (testes de Friedman/Wilcoxon) |
 | hunter2007matplotlib | Hunter JD | 2007 | Matplotlib: A 2D Graphics Environment | Comput Sci Eng | 10.1109/mcse.2007.55 | verified | Matplotlib |
-| landrum_rdkit | Landrum G, Tosco P, Kelley B et al. | — | rdkit/rdkit (software) | Zenodo | 10.5281/zenodo.591637 (DOI de conceito) | verified (Zenodo API) | RDKit — toda a camada de quimioinformática |
+| landrum_rdkit | Landrum G, Tosco P, Kelley B et al. | 2025 | rdkit/rdkit (software) | Zenodo | 10.5281/zenodo.591637 (DOI de conceito) | verified (Zenodo API) | RDKit — toda a camada de quimioinformática |
 | terpilowski2019posthocs | Terpilowski M | 2019 | scikit-posthocs: Pairwise multiple comparison tests in Python | J Open Source Softw | 10.21105/joss.01169 | verified | Implementação de Nemenyi/Holm usada |
 | herbold2020autorank | Herbold S | 2020 | Autorank: A Python package for automated ranking of classifiers | J Open Source Softw | 10.21105/joss.02173 | verified | Geração do diagrama de diferença crítica |
 | bemis1996frameworks | Bemis GW, Murcko MA | 1996 | The Properties of Known Drugs. 1. Molecular Frameworks | J Med Chem 39:2887–2893 | 10.1021/jm9602928 | pendente | Definição do esqueleto molecular usado como unidade da partição por esqueleto |

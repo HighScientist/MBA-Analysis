@@ -9,7 +9,7 @@ description = "Modelos QSAR supervisionados para predição de bioatividade de i
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
-authors = [{ name = "Aryel José Alves Bezerra", email = "aryel.bezerra@onkos.com.br" }]
+authors = [{ name = "Aryel José Alves Bezerra" }]
 keywords = ["QSAR", "EGFR", "cheminformatics", "drug-design", "machine-learning", "NSCLC"]
 
 [tool.setuptools.packages.find]

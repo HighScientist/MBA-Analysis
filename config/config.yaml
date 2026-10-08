@@ -236,8 +236,8 @@ docking:
   # Binários compilados sem privilégio de root no WSL2 (ver
   # scripts/setup/wsl_autodock_gpu.sh). AutoDock-GPU alvo sm_120 (RTX 5070).
   wsl_distro: "Ubuntu-24.04"
-  autodock_gpu_bin: "~/alchemia-dock/bin/autodock_gpu_128wi"
-  autogrid_bin: "~/alchemia-dock/bin/autogrid4"
+  autodock_gpu_bin: "~/egfr-dock/bin/autodock_gpu_128wi"
+  autogrid_bin: "~/egfr-dock/bin/autogrid4"
   nrun: 50                            # corridas independentes de LGA por ligante
   heuristics: true                    # nº de avaliações definido pela heurística
   # Três estados do domínio quinase do EGFR. A comparação entre eles é um resultado.
@@ -289,10 +289,10 @@ applicability_domain:
   leverage_alpha: 3.0                 # h* = alpha(p+1)/n para descritores contínuos
 
 # ----------------------------------------------------------------------------
-# 8. Screening prospectivo (biblioteca AURORA)
+# 8. Screening prospectivo (biblioteca externa de diversidade)
 # ----------------------------------------------------------------------------
 screening:
-  library: "AURORA diversity/screening set"
+  library: "Biblioteca externa de diversidade"
   # Caminho da biblioteca externa. Fica FORA do arquivo versionado: o caminho absoluto
   # publicava o nome de usuário da máquina e a localização de uma coleção de terceiros
   # que o próprio artigo declara não redistribuir. Defina a variável de ambiente
@@ -300,7 +300,7 @@ screening:
   # comitá-lo (`git update-index --skip-worktree config/config.yaml`).
   source_csv: "${EGFR_SCREENING_CSV}"
   smiles_col: "canonical_smiles"
-  id_col: "alchemia_id"
+  id_col: "${EGFR_SCREENING_ID_COL}"   # nome da coluna de identificador no CSV externo
   # Os limiares abaixo foram CALIBRADOS medindo as propriedades dos seis inibidores de
   # EGFR aprovados (erlotinibe, gefitinibe, lapatinibe, afatinibe, osimertinibe,
   # dacomitinibe): MW 393-581, LogP 3,4-6,1, QED 0,18-0,52, rotáveis 7-11, TPSA 69-106,
@@ -373,6 +373,8 @@ interpretability:
 # 11. Figuras, tabelas e documentos
 # ----------------------------------------------------------------------------
 reporting:
+  # Autor correspondente, usado na folha de rosto do TCC e no manuscrito.
+  author_email: "aryelbezerra@usp.br"
   figures_dir: "reports/figures"
   tables_dir: "reports/tables"
   # Larguras de coluna de periódico, em milímetros (skill scientific-figures)
@@ -411,12 +413,26 @@ reporting:
       - "Implementação de Algoritmo(s) de Machine Learning"
       - "Resultados e Discussão"
       - "Conclusão"
-      - "Agradecimento"
       - "Referências"
     initial_considerations_max_pages: 2
     conclusion_max_paragraphs: 2      # o template proíbe tabela e figura aqui
     acknowledgement_max_lines: 3
     output: "reports/tcc/TCC_EGFR_QSAR.docx"
+  # Mesmo trabalho sobre o template genérico, que o Manual admite como alternativa ao de
+  # Machine Learning: títulos "Introdução" e "Metodologia" e limite de 30 páginas, o que
+  # leva uma versão condensada (sem as listagens de código, a interpretabilidade e os
+  # apêndices de apoio).
+  tcc_generic:
+    template: "reports/templates/Template TCC_PT (251, 252).docx"
+    sections:
+      - "Introdução"
+      - "Metodologia"
+      - "Resultados e Discussão"
+      - "Conclusão"
+      - "Referências"
+    max_pages: 30
+    initial_considerations_max_pages: 2     # a Introdução também tem duas páginas
+    output: "reports/tcc/TCC_EGFR_QSAR_template_generico.docx"
   # Apresentação da defesa. O Manual não impõe norma de formatação — impõe o uso do
   # template oficial, que por isso é entrada normativa como os templates do TCC.
   deck:

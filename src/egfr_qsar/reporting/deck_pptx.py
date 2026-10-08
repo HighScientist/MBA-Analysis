@@ -380,6 +380,12 @@ class Deck:
             self.presentation.part.drop_rel(elemento.rId)
             self._lista_de_slides.remove(elemento)
         self._descartaveis = []
+        # Os metadados herdados do template identificam outra pessoa como autora.
+        props = self.presentation.core_properties
+        props.author = self.author
+        props.last_modified_by = self.author
+        props.title = self.title
+        props.comments = ""
         destino = Path(path)
         destino.parent.mkdir(parents=True, exist_ok=True)
         self.presentation.save(str(destino))

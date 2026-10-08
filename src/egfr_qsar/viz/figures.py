@@ -174,7 +174,7 @@ def activity_distribution(
     )
     axes[0].set_xlabel("pIC50")
     axes[0].set_ylabel("Compostos")
-    axes[0].text(-0.14, 1.03, "a", transform=axes[0].transAxes, fontweight="bold", fontsize=9)
+    axes[0].text(-0.14, 1.03, "A", transform=axes[0].transAxes, fontweight="bold", fontsize=9)
 
     counts = curated["active"].value_counts().reindex([1, 0]).fillna(0)
     total = float(counts.sum())
@@ -196,7 +196,7 @@ def activity_distribution(
         )
     axes[1].set_ylabel("Compostos")
     axes[1].set_ylim(0, counts.max() * 1.25)
-    axes[1].text(-0.28, 1.03, "b", transform=axes[1].transAxes, fontweight="bold", fontsize=9)
+    axes[1].text(-0.28, 1.03, "B", transform=axes[1].transAxes, fontweight="bold", fontsize=9)
 
     figure.tight_layout()
     return figure

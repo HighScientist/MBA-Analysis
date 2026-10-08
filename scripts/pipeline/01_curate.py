@@ -68,7 +68,7 @@ def main() -> None:
         "actives": int(curated["active"].sum()),
         "inactives": int((curated["active"] == 0).sum()),
         "active_fraction": float(curated["active"].mean()),
-        "unique_scaffolds": int(curated["murcko_scaffold"].nunique()),
+        "unique_scaffolds": int(curated["murcko_scaffold"].dropna().nunique()),
         "pic50_min": float(curated["pIC50"].min()),
         "pic50_max": float(curated["pIC50"].max()),
         "pic50_median": float(curated["pIC50"].median()),

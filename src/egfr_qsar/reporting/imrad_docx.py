@@ -122,7 +122,7 @@ class ArticleDocument:
         for affiliation in affiliations:
             self._paragraph(affiliation, align=WD_ALIGN_PARAGRAPH.CENTER, spacing=1.0, size=10)
         self._paragraph(
-            f"Corresponding author: {corresponding}",
+            f"Corresponding author: {corresponding}" if corresponding else "",
             align=WD_ALIGN_PARAGRAPH.CENTER,
             spacing=1.0,
             size=10,

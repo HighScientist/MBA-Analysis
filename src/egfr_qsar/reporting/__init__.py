@@ -4,7 +4,10 @@ from egfr_qsar.reporting.citations import (
     CitationError,
     CitationResolver,
     format_author_list,
+    format_reference_tcc,
     normalise_author,
+    reference_inputs,
+    sentence_case,
 )
 from egfr_qsar.reporting.crossrefs import EN, PT, check_cross_references
 from egfr_qsar.reporting.docx_norms import TccDocument, format_number, spell_number
@@ -25,6 +28,9 @@ __all__ = [
     "assess",
     "escape_latex",
     "format_author_list",
+    "format_reference_tcc",
+    "reference_inputs",
+    "sentence_case",
     "format_number",
     "normalise_author",
     "spell_number",

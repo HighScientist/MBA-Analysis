@@ -239,6 +239,12 @@ def main() -> int:
     parser.add_argument("--config", default="config/config.yaml")
     parser.add_argument("--document", default=None)
     parser.add_argument(
+        "--template",
+        choices=("algoritmos", "generico"),
+        default="algoritmos",
+        help="Variante do template cujo limite de páginas conferir.",
+    )
+    parser.add_argument(
         "--skip-if-unavailable",
         action="store_true",
         help="não falhar quando nenhum renderizador estiver instalado",
@@ -246,7 +252,7 @@ def main() -> int:
     args = parser.parse_args()
 
     cfg = load_config(args.config)
-    tcc = cfg.reporting["tcc"]
+    tcc = cfg.reporting["tcc_generic" if args.template == "generico" else "tcc"]
     caminho = Path(args.document or tcc["output"])
     if not caminho.is_file():
         logger.error("Documento ausente: %s. Rode scripts/reporting/build_tcc.py.", caminho)

@@ -1,6 +1,6 @@
 # Relatório de verificação da bibliografia
 
-**Gerado em:** 2026-09-10 03:31  
+**Gerado em:** 2026-10-04 15:55  
 **Entradas:** 189  
 **Método:** cada DOI foi resolvido contra `api.crossref.org` (com recuo para `api.datacite.org`), conferindo título e primeiro autor. Entradas sem DOI registrado — periódicos como JMLR e PMLR não emitem — são marcadas `no_doi` e foram conferidas na página oficial da publicação.
 
@@ -103,7 +103,7 @@
 | `kroemer_2004_ibac` | 2004 | Kroemer | `10.1021/ci049970m` | 2026-09-10 |
 | `krstajic2014pitfalls` | 2014 | Krstajic | `10.1186/1758-2946-6-10` | 2026-09-10 |
 | `landrum2024noise` | 2024 | Landrum | `10.1021/acs.jcim.4c00049` | 2026-09-10 |
-| `landrum_rdkit` |  | Greg Landrum | `10.5281/zenodo.591637` | 2026-09-10 |
+| `landrum_rdkit` | 2025 | Greg Landrum | `10.5281/zenodo.591637` | 2026-09-10 |
 | `leonetti2019` | 2019 | Leonetti | `10.1038/s41416-019-0573-8` | 2026-09-10 |
 | `li2018hyperband` | 2018 | Li | `10.48550/arXiv.1603.06560` | 2026-09-10 |
 | `li_2014_casf2013` | 2014 | Li | `10.1021/ci500081m` | 2026-09-10 |

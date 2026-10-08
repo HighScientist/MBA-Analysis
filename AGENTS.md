@@ -28,7 +28,8 @@ Duas dependências externas ao Python, necessárias só para parte do pipeline:
 A biblioteca externa de triagem **não** tem caminho no arquivo versionado:
 
 ```bash
-export EGFR_SCREENING_CSV=/caminho/para/alchemia_database_diversity_sets_screenings.csv
+export EGFR_SCREENING_CSV=/caminho/para/biblioteca_externa.csv
+export EGFR_SCREENING_ID_COL=nome_da_coluna_de_identificador
 ```
 
 Sem ela, a etapa 12 para com erro dizendo exatamente isso. O caminho saiu do

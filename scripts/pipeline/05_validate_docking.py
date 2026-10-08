@@ -206,6 +206,7 @@ def main() -> None:
     print(summary[display].to_string(index=False))
     if not summary.empty and not summary["redock_passed"].all():
         print("\nATENÇÃO: ao menos um receptor não reproduziu a pose cristalográfica.")
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

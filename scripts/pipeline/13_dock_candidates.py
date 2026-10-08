@@ -28,6 +28,7 @@ from typing import Any
 
 import pandas as pd
 
+from egfr_qsar.docking.gate import require_redocking_passed
 from egfr_qsar.docking.ligands import prepare_ligands
 from egfr_qsar.docking.runner import collect_results, run_autodock_gpu, write_filelist
 from egfr_qsar.utils.config import load_config
@@ -123,6 +124,7 @@ def main() -> None:
     set_global_seed(int(cfg.seed))
     dock_cfg = cfg.docking.to_dict()
     tables_dir = Path(cfg.reporting["tables_dir"])
+    require_redocking_passed(tables_dir / "docking_validation.json")
 
     candidatos = load_candidates(tables_dir, args.limit)
     logger.info("Candidatos priorizados: %d.", len(candidatos))

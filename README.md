@@ -1,4 +1,4 @@
-# Representações moleculares e algoritmos supervisionados na predição de bioatividade e de energia de ligação em inibidores de EGFR
+# Representações moleculares e algoritmos para predizer a inibição do receptor do fator de crescimento epidérmico
 
 [![Python](https://img.shields.io/badge/python-3.11-blue.svg)](https://www.python.org/)
 [![RDKit](https://img.shields.io/badge/RDKit-2025.09-orange.svg)](https://www.rdkit.org/)
@@ -194,9 +194,9 @@ não perde trabalho.
   de página do Manual abrindo o documento num renderizador real.
 - A limpeza de descritores roda **dentro** do pipeline de validação cruzada; medianas de
   imputação e matrizes de correlação nunca veem o fold de teste.
-- As normas de formatação do TCC são verificadas por **48 testes automatizados** — de um
-  total de 121 —, e a
-  integridade de citação é checada nas duas direções antes de o documento ser gravado.
+- As normas de formatação do TCC são verificadas por testes automatizados
+  (`tests/test_reporting.py`), e a integridade de citação é checada nas duas direções
+  antes de o documento ser gravado.
 
 ## Documentação
 
@@ -208,5 +208,10 @@ não perde trabalho.
 
 ## Licença
 
-MIT (código). Os dados de bioatividade vêm do ChEMBL e seguem os termos daquele recurso;
-a biblioteca externa usada na triagem prospectiva não é redistribuída aqui.
+MIT (código). Os dados de terceiros mantêm as licenças de origem:
+
+- **ChEMBL** (bioatividade): CC BY-SA 3.0; cite Zdrazil et al. (2024).
+- **Protein Data Bank** (estruturas 1M17, 1XKK e 3W2O): dados de domínio aberto do wwPDB,
+  com atribuição aos autores de cada entrada.
+- A biblioteca externa usada na triagem prospectiva é de terceiros e não é redistribuída
+  aqui.

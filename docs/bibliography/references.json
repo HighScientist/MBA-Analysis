@@ -3484,7 +3484,13 @@
     "type": "article-journal",
     "title": "rdkit/rdkit (software)",
     "container-title": "Zenodo",
-    "issued": {},
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
     "author": [
       {
         "family": "Greg Landrum",

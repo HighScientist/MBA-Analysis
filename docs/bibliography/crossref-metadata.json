@@ -1,0 +1,1322 @@
+{
+  "10.1371/journal.pone.0343654": {
+    "type": "journal-article",
+    "container": "PLOS One",
+    "volume": "21",
+    "issue": "3",
+    "page": "e0343654",
+    "title": "Enhancing cancer drug discovery: QSAR modeling with machine learning and chemical representations"
+  },
+  "10.1145/3292500.3330701": {
+    "type": "proceedings-article",
+    "container": "Proceedings of the 25th ACM SIGKDD International Conference on Knowledge Discovery &amp; Data Mining",
+    "volume": null,
+    "issue": null,
+    "page": "2623-2631",
+    "title": "Optuna"
+  },
+  "10.1021/acs.jcim.6c01237": {
+    "type": "journal-article",
+    "container": "Journal of Chemical Information and Modeling",
+    "volume": "66",
+    "issue": "15",
+    "page": "8923-8941",
+    "title": "Systematic Multi-Target QSAR Benchmarking: Machine\nLearning Algorithms, Molecular Descriptors, and Validation"
+  },
+  "10.1016/j.bpj.2018.02.038": {
+    "type": "journal-article",
+    "container": "Biophysical Journal",
+    "volume": "114",
+    "issue": "10",
+    "page": "2271-2278",
+    "title": "Ensemble Docking in Drug Discovery"
+  },
+  "10.1073/pnas.102102699": {
+    "type": "journal-article",
+    "container": "Proceedings of the National Academy of Sciences",
+    "volume": "99",
+    "issue": "10",
+    "page": "6562-6566",
+    "title": "Selection bias in gene extraction on the basis of microarray gene-expression data"
+  },
+  "10.1145/3620665.3640366": {
+    "type": "proceedings-article",
+    "container": "Proceedings of the 29th ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 2",
+    "volume": null,
+    "issue": null,
+    "page": "929-947",
+    "title": "PyTorch 2: Faster Machine Learning Through Dynamic Python Bytecode Transformation and Graph Compilation"
+  },
+  "10.1021/acs.jmedchem.7b00696": {
+    "type": "journal-article",
+    "container": "Journal of Medicinal Chemistry",
+    "volume": "60",
+    "issue": "17",
+    "page": "7393-7409",
+    "title": "A Simple Representation of Three-Dimensional Molecular Structure"
+  },
+  "10.1021/jm901137j": {
+    "type": "journal-article",
+    "container": "Journal of Medicinal Chemistry",
+    "volume": "53",
+    "issue": "7",
+    "page": "2719-2740",
+    "title": "New Substructure Filters for Removal of Pan Assay Interference Compounds (PAINS) from Screening Libraries and for Their Exclusion in Bioassays"
+  },
+  "10.1002/minf.202200186": {
+    "type": "journal-article",
+    "container": "Molecular Informatics",
+    "volume": "42",
+    "issue": "4",
+    "page": "2200186",
+    "title": "A comparison between 2D and 3D descriptors in QSAR modeling based on bio‐active conformations"
+  },
+  "10.1021/jm9602928": {
+    "type": "journal-article",
+    "container": "Journal of Medicinal Chemistry",
+    "volume": "39",
+    "issue": "15",
+    "page": "2887-2893",
+    "title": "The Properties of Known Drugs. 1. Molecular Frameworks"
+  },
+  "10.1111/j.2517-6161.1995.tb02031.x": {
+    "type": "journal-article",
+    "container": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+    "volume": "57",
+    "issue": "1",
+    "page": "289-300",
+    "title": "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing"
+  },
+  "10.1186/s13321-020-00456-1": {
+    "type": "journal-article",
+    "container": "Journal of Cheminformatics",
+    "volume": "12",
+    "issue": "1",
+    "page": "51",
+    "title": "An open source chemical structure curation pipeline using RDKit"
+  },
+  "10.1038/nchem.1243": {
+    "type": "journal-article",
+    "container": "Nature Chemistry",
+    "volume": "4",
+    "issue": "2",
+    "page": "90-98",
+    "title": "Quantifying the chemical beauty of drugs"
+  },
+  "10.1371/journal.pone.0177678": {
+    "type": "journal-article",
+    "container": "PLOS ONE",
+    "volume": "12",
+    "issue": "6",
+    "page": "e0177678",
+    "title": "Optimal classifier for imbalanced data using Matthews Correlation Coefficient metric"
+  },
+  "10.1002/cmdc.200700139": {
+    "type": "journal-article",
+    "container": "ChemMedChem",
+    "volume": "3",
+    "issue": "3",
+    "page": "435-444",
+    "title": "Lessons Learnt from Assembling Screening Libraries for Drug Discovery for Neglected Diseases"
+  },
+  "10.1039/d3sc04185a": {
+    "type": "journal-article",
+    "container": "Chemical Science",
+    "volume": "15",
+    "issue": "9",
+    "page": "3130-3139",
+    "title": "PoseBusters: AI-based docking methods fail to generate physically valid poses or generalise to novel sequences"
+  },
+  "10.1093/bib/bbac408": {
+    "type": "journal-article",
+    "container": "Briefings in Bioinformatics",
+    "volume": "23",
+    "issue": "6",
+    "page": "bbac408",
+    "title": "FP-GNN: a versatile deep learning architecture for enhanced molecular property prediction"
+  },
+  "10.1021/ci00046a002": {
+    "type": "journal-article",
+    "container": "Journal of Chemical Information and Computer Sciences",
+    "volume": "25",
+    "issue": "2",
+    "page": "64-73",
+    "title": "Atom pairs as molecular features in structure-activity studies: definition and applications"
+  },
+  "10.1021/acsomega.3c06225": {
+    "type": "journal-article",
+    "container": "ACS Omega",
+    "volume": "9",
+    "issue": "2",
+    "page": "2314-2324",
+    "title": "Machine Learning-Based Virtual Screening and Identification of the Fourth-Generation EGFR Inhibitors"
+  },
+  "10.1145/2939672.2939785": {
+    "type": "proceedings-article",
+    "container": "Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining",
+    "volume": null,
+    "issue": null,
+    "page": "785-794",
+    "title": "XGBoost"
+  },
+  "10.1371/journal.pone.0220113": {
+    "type": "journal-article",
+    "container": "PLOS ONE",
+    "volume": "14",
+    "issue": "8",
+    "page": "e0220113",
+    "title": "Hidden bias in the DUD-E dataset leads to misleading performance of deep learning in structure-based virtual screening"
+  },
+  "10.1021/jm4004285": {
+    "type": "journal-article",
+    "container": "Journal of Medicinal Chemistry",
+    "volume": "57",
+    "issue": "12",
+    "page": "4977-5010",
+    "title": "QSAR Modeling: Where Have You Been? Where Are You Going To?"
+  },
+  "10.1186/s12864-019-6413-7": {
+    "type": "journal-article",
+    "container": "BMC Genomics",
+    "volume": "21",
+    "issue": "1",
+    "page": "6",
+    "title": "The advantages of the Matthews correlation coefficient (MCC) over F1 score and accuracy in binary classification evaluation"
+  },
+  "10.1186/s13040-021-00244-z": {
+    "type": "journal-article",
+    "container": "BioData Mining",
+    "volume": "14",
+    "issue": "1",
+    "page": "13",
+    "title": "The Matthews correlation coefficient (MCC) is more reliable than balanced accuracy, bookmaker informedness, and markedness in two-class confusion matrix evaluation"
+  },
+  "10.1186/s13040-023-00322-4": {
+    "type": "journal-article",
+    "container": "BioData Mining",
+    "volume": "16",
+    "issue": "1",
+    "page": "4",
+    "title": "The Matthews correlation coefficient (MCC) should replace the ROC AUC as the standard metric for assessing binary classification"
+  },
+  "10.1038/s41598-024-58122-7": {
+    "type": "journal-article",
+    "container": "Scientific Reports",
+    "volume": "14",
+    "issue": "1",
+    "page": "8228",
+    "title": "Machine learning accelerates pharmacophore-based virtual screening of MAO inhibitors"
+  },
+  "10.1002/prot.20497": {
+    "type": "journal-article",
+    "container": "Proteins: Structure, Function, and Bioinformatics",
+    "volume": "60",
+    "issue": "3",
+    "page": "325-332",
+    "title": "Comparing protein–ligand docking programs is difficult"
+  },
+  "10.1021/ci900407c": {
+    "type": "journal-article",
+    "container": "Journal of Chemical Information and Modeling",
+    "volume": "50",
+    "issue": "4",
+    "page": "511-524",
+    "title": "Ensemble Docking into Multiple Crystallographically Derived Protein Structures: An Evaluation Based on the Statistical Analysis of Enrichments"
+  },
+  "10.1145/1143844.1143874": {
+    "type": "proceedings-article",
+    "container": "Proceedings of the 23rd international conference on Machine learning  - ICML '06",
+    "volume": null,
+    "issue": null,
+    "page": "233-240",
+    "title": "The relationship between Precision-Recall and ROC curves"
+  },
+  "10.1038/s41467-023-41948-6": {
+    "type": "journal-article",
+    "container": "Nature Communications",
+    "volume": "14",
+    "issue": "1",
+    "page": "6395",
+    "title": "A systematic study of key elements underlying molecular property prediction"
+  },
+  "10.1038/s41467-023-41967-3": {
+    "type": "journal-article",
+    "container": "Nature Communications",
+    "volume": "14",
+    "issue": "1",
+    "page": "6394",
+    "title": "Limitations of representation learning in small molecule property prediction"
+  },
+  "10.1162/089976698300017197": {
+    "type": "journal-article",
+    "container": "Neural Computation",
+    "volume": "10",
+    "issue": "7",
+    "page": "1895-1923",
+    "title": "Approximate Statistical Tests for Comparing Supervised Classification Learning Algorithms"
+  },
+  "10.1021/ci010132r": {
+    "type": "journal-article",
+    "container": "Journal of Chemical Information and Computer Sciences",
+    "volume": "42",
+    "issue": "6",
+    "page": "1273-1280",
+    "title": "Reoptimization of MDL Keys for Use in Drug Discovery"
+  },
+  "10.1021/acs.jcim.1c00203": {
+    "type": "journal-article",
+    "container": "Journal of Chemical Information and Modeling",
+    "volume": "61",
+    "issue": "8",
+    "page": "3891-3898",
+    "title": "AutoDock Vina 1.2.0: New Docking Methods, Expanded Force Field, and Python Bindings"
+  },
+  "10.1126/science.1141478": {
+    "type": "journal-article",
+    "container": "Science",
+    "volume": "316",
+    "issue": "5827",
+    "page": "1039-1043",
+    "title": "<i>MET</i>\n                    Amplification Leads to Gefitinib Resistance in Lung Cancer by Activating ERBB3 Signaling"
+  },
+  "10.1007/s10822-007-9165-4": {
+    "type": "journal-article",
+    "container": "Journal of Computer-Aided Molecular Design",
+    "volume": "22",
+    "issue": "3-4",
+    "page": "161-168",
+    "title": "Can we use docking and scoring for hit-to-lead optimization?"
+  },
+  "10.1186/1758-2946-1-8": {
+    "type": "journal-article",
+    "container": "Journal of Cheminformatics",
+    "volume": "1",
+    "issue": "1",
+    "page": "8",
+    "title": "Estimation of synthetic accessibility score of drug-like molecules based on molecular complexity and fragment contributions"
+  },
+  "10.1021/ci100176x": {
+    "type": "journal-article",
+    "container": "Journal of Chemical Information and Modeling",
+    "volume": "50",
+    "issue": "7",
+    "page": "1189-1204",
+    "title": "Trust, But Verify: On the Importance of Chemical Structure Curation in Cheminformatics and QSAR Modeling Research"
+  },
+  "10.1038/nchembio.1881": {
+    "type": "journal-article",
+    "container": "Nature Chemical Biology",
+    "volume": "11",
+    "issue": "8",
+    "page": "535-535",
+    "title": "Curation of chemogenomics data"
+  },
+  "10.1021/acs.jcim.6b00129": {
+    "type": "journal-article",
+    "container": "Journal of Chemical Information and Modeling",
+    "volume": "56",
+    "issue": "7",
+    "page": "1243-1252",
+    "title": "Trust, but Verify II: A Practical Guide to Chemogenomics Data Curation"
+  },
+  "10.1080/01621459.1937.10503522": {
+    "type": "journal-article",
+    "container": "Journal of the American Statistical Association",
+    "volume": "32",
+    "issue": "200",
+    "page": "675-701",
+    "title": "The Use of Ranks to Avoid the Assumption of Normality Implicit in the Analysis of Variance"
+  },
+  "10.1016/j.ins.2009.12.010": {
+    "type": "journal-article",
+    "container": "Information Sciences",
+    "volume": "180",
+    "issue": "10",
+    "page": "2044-2064",
+    "title": "Advanced nonparametric tests for multiple comparisons in the design of experiments in computational intelligence and data mining: Experimental analysis of power"
+  },
+  "10.1093/nar/gkr777": {
+    "type": "journal-article",
+    "container": "Nucleic Acids Research",
+    "volume": "40",
+    "issue": "D1",
+    "page": "D1100-D1107",
+    "title": "ChEMBL: a large-scale bioactivity database for drug discovery"
+  },
+  "10.1021/ci050413p": {
+    "type": "journal-article",
+    "container": "Journal of Chemical Information and Modeling",
+    "volume": "46",
+    "issue": "5",
+    "page": "1924-1936",
+    "title": "QSAR − How Good Is It in Practice? Comparison of Descriptor Sets on an Unbiased Cross Section of Corporate Data Sets"
+  },
+  "10.1021/acscentsci.0c00229": {
+    "type": "journal-article",
+    "container": "ACS Central Science",
+    "volume": "6",
+    "issue": "6",
+    "page": "939-949",
+    "title": "Deep Docking: A Deep Learning Platform for Augmentation of Structure Based Drug Discovery"
+  },
+  "10.1038/s41596-021-00659-2": {
+    "type": "journal-article",
+    "container": "Nature Protocols",
+    "volume": "17",
+    "issue": "3",
+    "page": "672-697",
+    "title": "Artificial intelligence–enabled virtual screening of ultra-large chemical libraries with deep docking"
+  },
+  "10.1016/s1093-3263(01)00123-1": {
+    "type": "journal-article",
+    "container": "Journal of Molecular Graphics and Modelling",
+    "volume": "20",
+    "issue": "4",
+    "page": "269-276",
+    "title": "Beware of q2!"
+  },
+  "10.1002/qsar.200610151": {
+    "type": "journal-article",
+    "container": "QSAR &amp; Combinatorial Science",
+    "volume": "26",
+    "issue": "5",
+    "page": "694-701",
+    "title": "Principles of QSAR models validation: internal and external"
+  },
+  "10.1007/978-3-031-72359-9_5": {
+    "type": "book-chapter",
+    "container": "Lecture Notes in Computer Science",
+    "volume": null,
+    "issue": null,
+    "page": "58-72",
+    "title": "Scaffold Splits Overestimate Virtual Screening Performance"
+  },
+  "10.1039/d5md00361j": {
+    "type": "journal-article",
+    "container": "RSC Medicinal Chemistry",
+    "volume": "16",
+    "issue": "9",
+    "page": "4415-4426",
+    "title": "EGFR\n                    <sup>AP</sup>\n                    : a predictive machine learning model for assessing small molecule activity against the epidermal growth factor receptor"
+  },
+  "10.1002/(SICI)1096-987X(199604)17:5/6<490::AID-JCC1>3.0.CO;2-P": {
+    "type": "journal-article",
+    "container": "Journal of Computational Chemistry",
+    "volume": "17",
+    "issue": "5-6",
+    "page": "490-519",
+    "title": "Merck molecular force field. I. Basis, form, scope, parameterization, and performance of MMFF94"
+  },
+  "10.1002/(SICI)1096-987X(199905)20:7<720::AID-JCC7>3.0.CO;2-X": {
+    "type": "journal-article",
+    "container": "Journal of Computational Chemistry",
+    "volume": "20",
+    "issue": "7",
+    "page": "720-729",
+    "title": "MMFF VI. MMFF94s option for energy minimization studies"
+  },
+  "10.1038/s41586-020-2649-2": {
+    "type": "journal-article",
+    "container": "Nature",
+    "volume": "585",
+    "issue": "7825",
+    "page": "357-362",
+    "title": "Array programming with NumPy"
+  },
+  "10.1021/acs.jcim.3c01250": {
+    "type": "journal-article",
+    "container": "Journal of Chemical Information and Modeling",
+    "volume": "64",
+    "issue": "1",
+    "page": "9-17",
+    "title": "Chemprop: A Machine Learning Package for Chemical Property Prediction"
+  },
+  "10.1186/1758-2946-5-7": {
+    "type": "journal-article",
+    "container": "Journal of Cheminformatics",
+    "volume": "5",
+    "issue": "1",
+    "page": "7",
+    "title": "InChI - the worldwide chemical structure identifier standard"
+  },
+  "10.21105/joss.02173": {
+    "type": "journal-article",
+    "container": "Journal of Open Source Software",
+    "volume": "5",
+    "issue": "48",
+    "page": "2173",
+    "title": "Autorank: A Python package for automated ranking of classifiers"
+  },
+  "10.1017/qrd.2022.18": {
+    "type": "journal-article",
+    "container": "QRB Discovery",
+    "volume": "3",
+    "issue": null,
+    "page": "e18",
+    "title": "Performance evaluation of flexible macrocycle docking in AutoDock"
+  },
+  "10.1038/s41589-022-01131-2": {
+    "type": "journal-article",
+    "container": "Nature Chemical Biology",
+    "volume": "18",
+    "issue": "10",
+    "page": "1033-1036",
+    "title": "Artificial intelligence foundation for therapeutic science"
+  },
+  "10.1109/mcse.2007.55": {
+    "type": "journal-article",
+    "container": "Computing in Science &amp; Engineering",
+    "volume": "9",
+    "issue": "3",
+    "page": "90-95",
+    "title": "Matplotlib: A 2D Graphics Environment"
+  },
+  "10.1080/03610928008827904": {
+    "type": "journal-article",
+    "container": "Communications in Statistics - Theory and Methods",
+    "volume": "9",
+    "issue": "6",
+    "page": "571-595",
+    "title": "Approximations of the critical region of the fbietkan statistic"
+  },
+  "10.1038/s42256-022-00581-6": {
+    "type": "journal-article",
+    "container": "Nature Machine Intelligence",
+    "volume": "4",
+    "issue": "12",
+    "page": "1246-1255",
+    "title": "Simple nearest-neighbour analysis meets the accuracy of compound potency predictions using complex machine learning models"
+  },
+  "10.1056/NEJMoa1411817": {
+    "type": "journal-article",
+    "container": "New England Journal of Medicine",
+    "volume": "372",
+    "issue": "18",
+    "page": "1689-1699",
+    "title": "AZD9291 in EGFR Inhibitor–Resistant Non–Small-Cell Lung Cancer"
+  },
+  "10.1038/nature17960": {
+    "type": "journal-article",
+    "container": "Nature",
+    "volume": "534",
+    "issue": "7605",
+    "page": "129-132",
+    "title": "Overcoming EGFR(T790M) and EGFR(C797S) resistance with mutant-selective allosteric inhibitors"
+  },
+  "10.1186/s13321-020-00479-8": {
+    "type": "journal-article",
+    "container": "Journal of Cheminformatics",
+    "volume": "13",
+    "issue": "1",
+    "page": "12",
+    "title": "Could graph neural networks learn better molecular representation for drug discovery? A comparison study of descriptor-based and graph-based models"
+  },
+  "10.1006/jmbi.1996.0897": {
+    "type": "journal-article",
+    "container": "Journal of Molecular Biology",
+    "volume": "267",
+    "issue": "3",
+    "page": "727-748",
+    "title": "Development and validation of a genetic algorithm for flexible docking 1 1Edited by F. E. Cohen"
+  },
+  "10.1371/journal.pone.0061007": {
+    "type": "journal-article",
+    "container": "PLoS ONE",
+    "volume": "8",
+    "issue": "4",
+    "page": "e61007",
+    "title": "Comparability of Mixed IC50 Data – A Statistical Analysis"
+  },
+  "10.1093/bioinformatics/bts480": {
+    "type": "journal-article",
+    "container": "Bioinformatics",
+    "volume": "28",
+    "issue": "19",
+    "page": "2520-2522",
+    "title": "Snakemake—a scalable bioinformatics workflow engine"
+  },
+  "10.1021/jm300131x": {
+    "type": "journal-article",
+    "container": "Journal of Medicinal Chemistry",
+    "volume": "55",
+    "issue": "11",
+    "page": "5165-5173",
+    "title": "The Experimental Uncertainty of Heterogeneous Public <i>K</i><sub>i</sub> Data"
+  },
+  "10.1002/(SICI)1097-0134(19991101)37:2<228::AID-PROT8>3.0.CO;2-8": {
+    "type": "journal-article",
+    "container": "Proteins: Structure, Function, and Genetics",
+    "volume": "37",
+    "issue": "2",
+    "page": "228-241",
+    "title": "Evaluation of the FLEXX incremental construction algorithm for protein-ligand docking"
+  },
+  "10.1038/s41467-024-55462-w": {
+    "type": "journal-article",
+    "container": "Nature Communications",
+    "volume": "16",
+    "issue": "1",
+    "page": "554",
+    "title": "Coverage bias in small molecule machine learning"
+  },
+  "10.1021/ci049970m": {
+    "type": "journal-article",
+    "container": "Journal of Chemical Information and Computer Sciences",
+    "volume": "44",
+    "issue": "3",
+    "page": "871-881",
+    "title": "Assessment of Docking Poses:  Interactions-Based Accuracy Classification (IBAC) versus Crystal Structure Deviations"
+  },
+  "10.1186/1758-2946-6-10": {
+    "type": "journal-article",
+    "container": "Journal of Cheminformatics",
+    "volume": "6",
+    "issue": "1",
+    "page": "10",
+    "title": "Cross-validation pitfalls when selecting and assessing regression and classification models"
+  },
+  "10.1021/acs.jcim.4c00049": {
+    "type": "journal-article",
+    "container": "Journal of Chemical Information and Modeling",
+    "volume": "64",
+    "issue": "5",
+    "page": "1560-1567",
+    "title": "Combining IC\n                    <sub>50</sub>\n                    or\n                    <i>K</i>\n                    <sub>\n                      <i>i</i>\n                    </sub>\n                    Values from Different Sources Is a Source of Significant Noise"
+  },
+  "10.1038/s41416-019-0573-8": {
+    "type": "journal-article",
+    "container": "British Journal of Cancer",
+    "volume": "121",
+    "issue": "9",
+    "page": "725-737",
+    "title": "Resistance mechanisms to osimertinib in EGFR-mutated non-small cell lung cancer"
+  },
+  "10.1021/ci500081m": {
+    "type": "journal-article",
+    "container": "Journal of Chemical Information and Modeling",
+    "volume": "54",
+    "issue": "6",
+    "page": "1717-1736",
+    "title": "Comparative Assessment of Scoring Functions on an Updated Benchmark: 2. Evaluation Methods and General Results"
+  },
+  "10.1016/s0169-409x(00)00129-0": {
+    "type": "journal-article",
+    "container": "Advanced Drug Delivery Reviews",
+    "volume": "46",
+    "issue": "1-3",
+    "page": "3-26",
+    "title": "Experimental and computational approaches to estimate solubility and permeability in drug discovery and development settings 1PII of original article: S0169-409X(96)00423-1. The article was originally published in Advanced Drug Delivery Reviews 23 (1997) 3–25. 1"
+  },
+  "10.1021/acs.jcim.4c00072": {
+    "type": "journal-article",
+    "container": "Journal of Chemical Information and Modeling",
+    "volume": "64",
+    "issue": "14",
+    "page": "5413-5426",
+    "title": "Docking Score ML: Target-Specific Machine Learning Models Improving Docking-Based Virtual Screening in 155 Targets"
+  },
+  "10.1038/s42256-019-0138-9": {
+    "type": "journal-article",
+    "container": "Nature Machine Intelligence",
+    "volume": "2",
+    "issue": "1",
+    "page": "56-67",
+    "title": "From local explanations to global understanding with explainable AI for trees"
+  },
+  "10.1038/s43588-025-00777-x": {
+    "type": "journal-article",
+    "container": "Nature Computational Science",
+    "volume": "5",
+    "issue": "4",
+    "page": "301-312",
+    "title": "Rapid traversal of vast chemical space using machine learning-guided docking screens"
+  },
+  "10.1056/NEJMoa040938": {
+    "type": "journal-article",
+    "container": "New England Journal of Medicine",
+    "volume": "350",
+    "issue": "21",
+    "page": "2129-2139",
+    "title": "Activating Mutations in the Epidermal Growth Factor Receptor Underlying Responsiveness of Non–Small-Cell Lung Cancer to Gefitinib"
+  },
+  "10.1038/s41598-025-22126-8": {
+    "type": "journal-article",
+    "container": "Scientific Reports",
+    "volume": "15",
+    "issue": "1",
+    "page": "38236",
+    "title": "DeepEGFR a graph neural network for bioactivity classification of EGFR inhibitors"
+  },
+  "10.1021/ci300338w": {
+    "type": "journal-article",
+    "container": "Journal of Chemical Information and Modeling",
+    "volume": "52",
+    "issue": "10",
+    "page": "2570-2578",
+    "title": "Does Rational Selection of Training and Test Sets Improve the Outcome of QSAR Modeling?"
+  },
+  "10.1016/0005-2795(75)90109-9": {
+    "type": "journal-article",
+    "container": "Biochimica et Biophysica Acta (BBA) - Protein Structure",
+    "volume": "405",
+    "issue": "2",
+    "page": "442-451",
+    "title": "Comparison of the predicted and observed secondary structure of T4 phage lysozyme"
+  },
+  "10.1039/c8sc00148k": {
+    "type": "journal-article",
+    "container": "Chemical Science",
+    "volume": "9",
+    "issue": "24",
+    "page": "5441-5451",
+    "title": "Large-scale comparison of machine learning methods for drug target prediction on ChEMBL"
+  },
+  "10.25080/majora-92bf1922-00a": {
+    "type": "proceedings-article",
+    "container": "Proceedings of the Python in Science Conference",
+    "volume": null,
+    "issue": null,
+    "page": "56-61",
+    "title": "Data Structures for Statistical Computing in Python"
+  },
+  "10.1093/nar/gky1075": {
+    "type": "journal-article",
+    "container": "Nucleic Acids Research",
+    "volume": "47",
+    "issue": "D1",
+    "page": "D930-D940",
+    "title": "ChEMBL: towards direct deposition of bioassay data"
+  },
+  "10.1073/pnas.1814279116": {
+    "type": "journal-article",
+    "container": "Proceedings of the National Academy of Sciences",
+    "volume": "116",
+    "issue": "14",
+    "page": "6818-6827",
+    "title": "Defining a new nomenclature for the structures of active and inactive kinases"
+  },
+  "10.1056/NEJMoa0810699": {
+    "type": "journal-article",
+    "container": "New England Journal of Medicine",
+    "volume": "361",
+    "issue": "10",
+    "page": "947-957",
+    "title": "Gefitinib or Carboplatin–Paclitaxel in Pulmonary Adenocarcinoma"
+  },
+  "10.12688/f1000research.29032.2": {
+    "type": "journal-article",
+    "container": "F1000Research",
+    "volume": "10",
+    "issue": null,
+    "page": "33",
+    "title": "Sustainable data analysis with Snakemake"
+  },
+  "10.1186/s13321-018-0258-y": {
+    "type": "journal-article",
+    "container": "Journal of Cheminformatics",
+    "volume": "10",
+    "issue": "1",
+    "page": "4",
+    "title": "Mordred: a molecular descriptor calculator"
+  },
+  "10.1002/jcc.21256": {
+    "type": "journal-article",
+    "container": "Journal of Computational Chemistry",
+    "volume": "30",
+    "issue": "16",
+    "page": "2785-2791",
+    "title": "AutoDock4 and AutoDockTools4: Automated docking with selective receptor flexibility"
+  },
+  "10.1039/d0cs00098a": {
+    "type": "journal-article",
+    "container": "Chemical Society Reviews",
+    "volume": "49",
+    "issue": "11",
+    "page": "3525-3564",
+    "title": "QSAR without borders"
+  },
+  "10.1021/jm300687e": {
+    "type": "journal-article",
+    "container": "Journal of Medicinal Chemistry",
+    "volume": "55",
+    "issue": "14",
+    "page": "6582-6594",
+    "title": "Directory of Useful Decoys, Enhanced (DUD-E): Better Ligands and Decoys for Better Benchmarking"
+  },
+  "10.1023/a:1024068626366": {
+    "type": "journal-article",
+    "container": "Machine Learning",
+    "volume": "52",
+    "issue": "3",
+    "page": "239-281",
+    "title": "Inference for the Generalization Error"
+  },
+  "10.1177/026119290503300209": {
+    "type": "journal-article",
+    "container": "Alternatives to Laboratory Animals",
+    "volume": "33",
+    "issue": "2",
+    "page": "155-173",
+    "title": "Current Status of Methods for Defining the Applicability Domain of (Quantitative) Structure-Activity Relationships"
+  },
+  "10.1021/ci00054a008": {
+    "type": "journal-article",
+    "container": "Journal of Chemical Information and Computer Sciences",
+    "volume": "27",
+    "issue": "2",
+    "page": "82-85",
+    "title": "Topological torsion: a new molecular descriptor for SAR applications. Comparison with other descriptors"
+  },
+  "10.1787/9789264085442-en": {
+    "type": "monograph",
+    "container": "OECD Series on Testing and Assessment",
+    "volume": null,
+    "issue": null,
+    "page": null,
+    "title": "Guidance Document on the Validation of (Quantitative) Structure-Activity Relationship [(Q)SAR] Models"
+  },
+  "10.1126/science.1099314": {
+    "type": "journal-article",
+    "container": "Science",
+    "volume": "304",
+    "issue": "5676",
+    "page": "1497-1500",
+    "title": "<i>EGFR</i>\n                    Mutations in Lung Cancer: Correlation with Clinical Response to Gefitinib Therapy"
+  },
+  "10.1021/acs.jctc.5b01221": {
+    "type": "journal-article",
+    "container": "Journal of Chemical Theory and Computation",
+    "volume": "12",
+    "issue": "4",
+    "page": "2066-2078",
+    "title": "Molecular Dynamics Analysis of Binding of Kinase Inhibitors to WT EGFR and the T790M Mutant"
+  },
+  "10.1080/07391102.2020.1734092": {
+    "type": "journal-article",
+    "container": "Journal of Biomolecular Structure and Dynamics",
+    "volume": "39",
+    "issue": "4",
+    "page": "1491-1505",
+    "title": "<i>In silico</i> search of triple mutant T790M/C797S allosteric inhibitors to conquer acquired resistance problem in non-small cell lung cancer (NSCLC): a combined approach of structure-based virtual screening and molecular dynamics simulation"
+  },
+  "10.1002/jcc.26779": {
+    "type": "journal-article",
+    "container": "Journal of Computational Chemistry",
+    "volume": "43",
+    "issue": "3",
+    "page": "160-169",
+    "title": "Improving\n                    <scp>ligand‐ranking</scp>\n                    of\n                    <scp>AutoDock</scp>\n                    Vina by changing the empirical parameters"
+  },
+  "10.1056/NEJMoa1913662": {
+    "type": "journal-article",
+    "container": "New England Journal of Medicine",
+    "volume": "382",
+    "issue": "1",
+    "page": "41-50",
+    "title": "Overall Survival with Osimertinib in Untreated,\n                    <i>EGFR</i>\n                    -Mutated Advanced NSCLC"
+  },
+  "10.1021/acs.jcim.1c00511": {
+    "type": "journal-article",
+    "container": "Journal of Chemical Information and Modeling",
+    "volume": "61",
+    "issue": "11",
+    "page": "5362-5376",
+    "title": "Improving Structure-Based Virtual Screening with Ensemble Docking and Machine Learning"
+  },
+  "10.1021/acs.jcim.5b00654": {
+    "type": "journal-article",
+    "container": "Journal of Chemical Information and Modeling",
+    "volume": "55",
+    "issue": "12",
+    "page": "2562-2574",
+    "title": "Better Informed Distance Geometry: Using What We Know To Improve Conformation Generation"
+  },
+  "10.1007/s10822-019-00274-0": {
+    "type": "journal-article",
+    "container": "Journal of Computer-Aided Molecular Design",
+    "volume": "34",
+    "issue": "7",
+    "page": "717-730",
+    "title": "Validating the validation: reanalyzing a large-scale comparison of deep learning and machine learning models for bioactivity prediction"
+  },
+  "10.1021/ci100050t": {
+    "type": "journal-article",
+    "container": "Journal of Chemical Information and Modeling",
+    "volume": "50",
+    "issue": "5",
+    "page": "742-754",
+    "title": "Extended-Connectivity Fingerprints"
+  },
+  "10.1186/s13321-019-0336-9": {
+    "type": "journal-article",
+    "container": "Journal of Cheminformatics",
+    "volume": "11",
+    "issue": "1",
+    "page": "14",
+    "title": "Dimorphite-DL: an open-source program for enumerating the ionization states of drug-like small molecules"
+  },
+  "10.1016/j.phrs.2018.11.014": {
+    "type": "journal-article",
+    "container": "Pharmacological Research",
+    "volume": "139",
+    "issue": null,
+    "page": "395-411",
+    "title": "Small molecule inhibitors targeting the EGFR/ErbB family of protein-tyrosine kinases in human cancers"
+  },
+  "10.1016/j.phrs.2021.105660": {
+    "type": "journal-article",
+    "container": "Pharmacological Research",
+    "volume": "169",
+    "issue": null,
+    "page": "105660",
+    "title": "Hydrophobic and polar interactions of FDA-approved small molecule protein kinase inhibitors with their target enzymes"
+  },
+  "10.1038/s42256-022-00580-7": {
+    "type": "journal-article",
+    "container": "Nature Machine Intelligence",
+    "volume": "4",
+    "issue": "12",
+    "page": "1256-1264",
+    "title": "Large-scale chemical language representations capture molecular structure and properties"
+  },
+  "10.1016/j.chemolab.2015.04.013": {
+    "type": "journal-article",
+    "container": "Chemometrics and Intelligent Laboratory Systems",
+    "volume": "145",
+    "issue": null,
+    "page": "22-29",
+    "title": "On a simple approach for determining applicability domain of QSAR models"
+  },
+  "10.3390/molecules17054791": {
+    "type": "journal-article",
+    "container": "Molecules",
+    "volume": "17",
+    "issue": "5",
+    "page": "4791-4810",
+    "title": "Comparison of Different Approaches to Define the Applicability Domain of QSAR Models"
+  },
+  "10.1371/journal.pone.0118432": {
+    "type": "journal-article",
+    "container": "PLOS ONE",
+    "volume": "10",
+    "issue": "3",
+    "page": "e0118432",
+    "title": "The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets"
+  },
+  "10.1021/acs.jctc.0c01006": {
+    "type": "journal-article",
+    "container": "Journal of Chemical Theory and Computation",
+    "volume": "17",
+    "issue": "2",
+    "page": "1060-1073",
+    "title": "Accelerating A\n                    <scp>uto</scp>\n                    D\n                    <scp>ock</scp>\n                    4 with GPUs and Gradient-Based Local Search"
+  },
+  "10.1021/acs.jcim.5c02271": {
+    "type": "journal-article",
+    "container": "Journal of Chemical Information and Modeling",
+    "volume": "65",
+    "issue": "24",
+    "page": "13045-13050",
+    "title": "Meeko: Molecule Parametrization and Software Interoperability for Docking and Beyond"
+  },
+  "10.1007/s10822-019-00249-1": {
+    "type": "journal-article",
+    "container": "Journal of Computer-Aided Molecular Design",
+    "volume": "34",
+    "issue": "2",
+    "page": "163-177",
+    "title": "D3R Grand Challenge 4: ligand similarity and MM-GBSA-based pose prediction and affinity ranking for BACE-1 inhibitors"
+  },
+  "10.1186/1758-2946-4-27": {
+    "type": "journal-article",
+    "container": "Journal of Cheminformatics",
+    "volume": "4",
+    "issue": "1",
+    "page": "27",
+    "title": "USRCAT: real-time ultrafast shape recognition with pharmacophoric constraints"
+  },
+  "10.1063/1.5019779": {
+    "type": "journal-article",
+    "container": "The Journal of Chemical Physics",
+    "volume": "148",
+    "issue": "24",
+    "page": "241722",
+    "title": "SchNet – A deep learning architecture for molecules and materials"
+  },
+  "10.1021/ci049782w": {
+    "type": "journal-article",
+    "container": "Journal of Chemical Information and Computer Sciences",
+    "volume": "44",
+    "issue": "6",
+    "page": "1912-1928",
+    "title": "Similarity to Molecules in the Training Set Is a Good Discriminator for Prediction Accuracy in QSAR"
+  },
+  "10.1021/ci300004n": {
+    "type": "journal-article",
+    "container": "Journal of Chemical Information and Modeling",
+    "volume": "52",
+    "issue": "3",
+    "page": "814-823",
+    "title": "Three Useful Dimensions for Domain Applicability in QSAR Models Using Random Forest"
+  },
+  "10.1021/ci400482e": {
+    "type": "journal-article",
+    "container": "Journal of Chemical Information and Modeling",
+    "volume": "53",
+    "issue": "11",
+    "page": "2837-2850",
+    "title": "Using Random Forest To Model the Domain Applicability of Another Random Forest Model"
+  },
+  "10.1021/ci400084k": {
+    "type": "journal-article",
+    "container": "Journal of Chemical Information and Modeling",
+    "volume": "53",
+    "issue": "4",
+    "page": "783-790",
+    "title": "Time-Split Cross-Validation as a Method for Estimating the Goodness of Prospective Prediction."
+  },
+  "10.1021/acs.jcim.8b00712": {
+    "type": "journal-article",
+    "container": "Journal of Chemical Information and Modeling",
+    "volume": "59",
+    "issue": "3",
+    "page": "947-961",
+    "title": "In Need of Bias Control: Evaluating Chemical Data for Machine Learning in Structure-Based Virtual Screening"
+  },
+  "10.1186/s13062-015-0046-9": {
+    "type": "journal-article",
+    "container": "Biology Direct",
+    "volume": "10",
+    "issue": "1",
+    "page": "10",
+    "title": "QSAR based model for discriminating EGFR inhibitors and non-inhibitors using Random forest"
+  },
+  "10.1021/ml300327z": {
+    "type": "journal-article",
+    "container": "ACS Medicinal Chemistry Letters",
+    "volume": "4",
+    "issue": "2",
+    "page": "201-205",
+    "title": "Structure-Based Approach for the Discovery of Pyrrolo[3,2-<i>d</i>]pyrimidine-Based EGFR T790M/L858R Mutant Inhibitors"
+  },
+  "10.1056/NEJMoa1713137": {
+    "type": "journal-article",
+    "container": "New England Journal of Medicine",
+    "volume": "378",
+    "issue": "2",
+    "page": "113-125",
+    "title": "Osimertinib in Untreated\n                    <i>EGFR</i>\n                    -Mutated Advanced Non–Small-Cell Lung Cancer"
+  },
+  "10.1074/jbc.M207135200": {
+    "type": "journal-article",
+    "container": "Journal of Biological Chemistry",
+    "volume": "277",
+    "issue": "48",
+    "page": "46265-46272",
+    "title": "Structure of the Epidermal Growth Factor Receptor Kinase Domain Alone and in Complex with a 4-Anilinoquinazoline Inhibitor"
+  },
+  "10.1021/acs.jcim.8b00545": {
+    "type": "journal-article",
+    "container": "Journal of Chemical Information and Modeling",
+    "volume": "59",
+    "issue": "2",
+    "page": "895-913",
+    "title": "Comparative Assessment of Scoring Functions: The CASF-2016 Update"
+  },
+  "10.1021/acs.jcim.4c00747": {
+    "type": "journal-article",
+    "container": "Journal of Chemical Information and Modeling",
+    "volume": "64",
+    "issue": "16",
+    "page": "6259-6280",
+    "title": "Transformers for Molecular Property Prediction: Lessons Learned from the Past Five Years"
+  },
+  "10.1093/bioinformatics/btae416": {
+    "type": "journal-article",
+    "container": "Bioinformatics",
+    "volume": "40",
+    "issue": "7",
+    "page": "btae416",
+    "title": "ADMET-AI: a machine learning ADMET platform for evaluation of large-scale chemical libraries"
+  },
+  "10.21105/joss.01169": {
+    "type": "journal-article",
+    "container": "Journal of Open Source Software",
+    "volume": "4",
+    "issue": "36",
+    "page": "1169",
+    "title": "scikit-posthocs: Pairwise multiple comparison tests in Python"
+  },
+  "10.1038/nm.3854": {
+    "type": "journal-article",
+    "container": "Nature Medicine",
+    "volume": "21",
+    "issue": "6",
+    "page": "560-562",
+    "title": "Acquired EGFR C797S mutation mediates resistance to AZD9291 in non–small cell lung cancer harboring EGFR T790M"
+  },
+  "10.1021/ci400099q": {
+    "type": "journal-article",
+    "container": "Journal of Chemical Information and Modeling",
+    "volume": "53",
+    "issue": "10",
+    "page": "2499-2505",
+    "title": "Estimating Error Rates in Bioactivity Databases"
+  },
+  "10.1080/17568919.2025.2545166": {
+    "type": "journal-article",
+    "container": "Future Medicinal Chemistry",
+    "volume": "17",
+    "issue": "15",
+    "page": "1815-1826",
+    "title": "The role of descriptors extracted from ligand-target interaction to improve conventional QSAR model performance in the realm of angiogenesis receptor modulation to fight cancer"
+  },
+  "10.1186/s13321-014-0037-3": {
+    "type": "journal-article",
+    "container": "Journal of Cheminformatics",
+    "volume": "6",
+    "issue": "1",
+    "page": "37",
+    "title": "Bringing the MMFF force field to the RDKit: implementation and validation"
+  },
+  "10.1021/acs.jcim.0c00155": {
+    "type": "journal-article",
+    "container": "Journal of Chemical Information and Modeling",
+    "volume": "60",
+    "issue": "9",
+    "page": "4263-4273",
+    "title": "LIT-PCBA: An Unbiased Data Set for Machine Learning and Virtual Screening"
+  },
+  "10.1002/qsar.200390007": {
+    "type": "journal-article",
+    "container": "QSAR &amp; Combinatorial Science",
+    "volume": "22",
+    "issue": "1",
+    "page": "69-77",
+    "title": "The Importance of Being Earnest: Validation is the Absolute Essential for Successful Application and Interpretation of QSPR Models"
+  },
+  "10.1002/minf.201000061": {
+    "type": "journal-article",
+    "container": "Molecular Informatics",
+    "volume": "29",
+    "issue": "6-7",
+    "page": "476-488",
+    "title": "Best Practices for QSAR Model Development, Validation, and Exploitation"
+  },
+  "10.1002/jcc.21334": {
+    "type": "journal-article",
+    "container": "Journal of Computational Chemistry",
+    "volume": "31",
+    "issue": "2",
+    "page": "455-461",
+    "title": "AutoDock Vina: Improving the speed and accuracy of docking with a new scoring function, efficient optimization, and multithreading"
+  },
+  "10.1021/ci600426e": {
+    "type": "journal-article",
+    "container": "Journal of Chemical Information and Modeling",
+    "volume": "47",
+    "issue": "2",
+    "page": "488-508",
+    "title": "Evaluating Virtual Screening Methods:  Good and Bad Metrics for the “Early Recognition” Problem"
+  },
+  "10.1371/journal.pone.0224365": {
+    "type": "journal-article",
+    "container": "PLOS ONE",
+    "volume": "14",
+    "issue": "11",
+    "page": "e0224365",
+    "title": "Machine learning algorithm validation with a limited sample size"
+  },
+  "10.1021/acs.jcim.2c01073": {
+    "type": "journal-article",
+    "container": "Journal of Chemical Information and Modeling",
+    "volume": "62",
+    "issue": "23",
+    "page": "5938-5951",
+    "title": "Exposing the Limitations of Molecular Machine Learning with Activity Cliffs"
+  },
+  "10.1186/1471-2105-7-91": {
+    "type": "journal-article",
+    "container": "BMC Bioinformatics",
+    "volume": "7",
+    "issue": "1",
+    "page": "91",
+    "title": "Bias in error estimation when using cross-validation for model selection"
+  },
+  "10.1021/jm020017n": {
+    "type": "journal-article",
+    "container": "Journal of Medicinal Chemistry",
+    "volume": "45",
+    "issue": "12",
+    "page": "2615-2623",
+    "title": "Molecular Properties That Influence the Oral Bioavailability of Drug Candidates"
+  },
+  "10.1038/s41592-019-0686-2": {
+    "type": "journal-article",
+    "container": "Nature Methods",
+    "volume": "17",
+    "issue": "3",
+    "page": "261-272",
+    "title": "SciPy 1.0: fundamental algorithms for scientific computing in Python"
+  },
+  "10.1021/ci2001549": {
+    "type": "journal-article",
+    "container": "Journal of Chemical Information and Modeling",
+    "volume": "51",
+    "issue": "10",
+    "page": "2650-2665",
+    "title": "DEKOIS: Demanding Evaluation Kits for Objective <i>in Silico</i> Screening — A Versatile Tool for Benchmarking Docking Programs and Scoring Functions"
+  },
+  "10.1016/j.eswa.2021.115222": {
+    "type": "journal-article",
+    "container": "Expert Systems with Applications",
+    "volume": "182",
+    "issue": null,
+    "page": "115222",
+    "title": "Nested cross-validation when selecting classifiers is overzealous for most practical applications"
+  },
+  "10.1021/acs.jcim.7b00403": {
+    "type": "journal-article",
+    "container": "Journal of Chemical Information and Modeling",
+    "volume": "58",
+    "issue": "5",
+    "page": "916-932",
+    "title": "Most Ligand-Based Classification Benchmarks Reward Memorization Rather than Generalization"
+  },
+  "10.1007/s11684-016-0488-1": {
+    "type": "journal-article",
+    "container": "Frontiers of Medicine",
+    "volume": "10",
+    "issue": "4",
+    "page": "383-388",
+    "title": "Mechanisms of resistance to third-generation EGFR tyrosine kinase inhibitors"
+  },
+  "10.1039/c6cp01555g": {
+    "type": "journal-article",
+    "container": "Physical Chemistry Chemical Physics",
+    "volume": "18",
+    "issue": "18",
+    "page": "12964-12975",
+    "title": "Comprehensive evaluation of ten docking programs on a diverse set of protein–ligand complexes: the prediction accuracy of sampling power and scoring power"
+  },
+  "10.1021/acs.jcim.0c00025": {
+    "type": "journal-article",
+    "container": "Journal of Chemical Information and Modeling",
+    "volume": "60",
+    "issue": "4",
+    "page": "2044-2058",
+    "title": "Improving Conformer Generation for Small Rings and Macrocycles Based on Distance Geometry and Experimental Torsional-Angle Preferences"
+  },
+  "10.1021/jm050362n": {
+    "type": "journal-article",
+    "container": "Journal of Medicinal Chemistry",
+    "volume": "49",
+    "issue": "20",
+    "page": "5912-5931",
+    "title": "A Critical Assessment of Docking Programs and Scoring Functions"
+  },
+  "10.1016/j.jmgm.2008.01.002": {
+    "type": "journal-article",
+    "container": "Journal of Molecular Graphics and Modelling",
+    "volume": "26",
+    "issue": "8",
+    "page": "1315-1326",
+    "title": "The importance of the domain of applicability in QSAR modeling"
+  },
+  "10.2307/3001968": {
+    "type": "journal-article",
+    "container": "Biometrics Bulletin",
+    "volume": "1",
+    "issue": "6",
+    "page": "80",
+    "title": "Individual Comparisons by Ranking Methods"
+  },
+  "10.1158/0008-5472.CAN-04-1168": {
+    "type": "journal-article",
+    "container": "Cancer Research",
+    "volume": "64",
+    "issue": "18",
+    "page": "6652-6659",
+    "title": "A Unique Structure for Epidermal Growth Factor Receptor Bound to GW572016 (Lapatinib)"
+  },
+  "10.1016/S1470-2045(17)30608-3": {
+    "type": "journal-article",
+    "container": "The Lancet Oncology",
+    "volume": "18",
+    "issue": "11",
+    "page": "1454-1466",
+    "title": "Dacomitinib versus gefitinib as first-line treatment for patients with EGFR-mutation-positive non-small-cell lung cancer (ARCHER 1050): a randomised, open-label, phase 3 trial"
+  },
+  "10.1039/c7sc02664a": {
+    "type": "journal-article",
+    "container": "Chemical Science",
+    "volume": "9",
+    "issue": "2",
+    "page": "513-530",
+    "title": "MoleculeNet: a benchmark for molecular machine learning"
+  },
+  "10.1021/acs.jmedchem.9b00959": {
+    "type": "journal-article",
+    "container": "Journal of Medicinal Chemistry",
+    "volume": "63",
+    "issue": "16",
+    "page": "8749-8760",
+    "title": "Pushing the Boundaries of Molecular Representation for Drug Discovery with the Graph Attention Mechanism"
+  },
+  "10.1021/acs.jcim.9b00237": {
+    "type": "journal-article",
+    "container": "Journal of Chemical Information and Modeling",
+    "volume": "59",
+    "issue": "8",
+    "page": "3370-3388",
+    "title": "Analyzing Learned Molecular Representations for Property Prediction"
+  },
+  "10.1007/s10822-019-00201-3": {
+    "type": "journal-article",
+    "container": "Journal of Computer-Aided Molecular Design",
+    "volume": "33",
+    "issue": "5",
+    "page": "487-496",
+    "title": "Evaluating the performance of MM/PBSA for binding affinity prediction using class A GPCR crystal structures"
+  },
+  "10.1016/j.ccr.2006.12.017": {
+    "type": "journal-article",
+    "container": "Cancer Cell",
+    "volume": "11",
+    "issue": "3",
+    "page": "217-227",
+    "title": "Structures of Lung Cancer-Derived EGFR Mutants and Inhibitor Complexes: Mechanism of Activation and Insights into Differential Inhibitor Sensitivity"
+  },
+  "10.1073/pnas.0709662105": {
+    "type": "journal-article",
+    "container": "Proceedings of the National Academy of Sciences",
+    "volume": "105",
+    "issue": "6",
+    "page": "2070-2075",
+    "title": "The T790M mutation in EGFR kinase causes drug resistance by increasing the affinity for ATP"
+  },
+  "10.1021/acs.jcim.1c00692": {
+    "type": "journal-article",
+    "container": "Journal of Chemical Information and Modeling",
+    "volume": "61",
+    "issue": "10",
+    "page": "4913-4923",
+    "title": "QSAR Modeling Based on Conformation Ensembles Using a Multi-Instance Learning Approach"
+  },
+  "10.1093/nar/gkad1004": {
+    "type": "journal-article",
+    "container": "Nucleic Acids Research",
+    "volume": "52",
+    "issue": "D1",
+    "page": "D1180-D1192",
+    "title": "The ChEMBL Database in 2023: a drug discovery platform spanning multiple bioactivity data types and time periods"
+  },
+  "10.1016/j.cell.2006.05.013": {
+    "type": "journal-article",
+    "container": "Cell",
+    "volume": "125",
+    "issue": "6",
+    "page": "1137-1149",
+    "title": "An Allosteric Mechanism for Activation of the Kinase Domain of Epidermal Growth Factor Receptor"
+  }
+}

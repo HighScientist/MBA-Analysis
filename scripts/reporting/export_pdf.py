@@ -237,6 +237,21 @@ def main() -> int:
                 falhas += 1
 
     if args.only != "tex":
+        generico = Path(cfg.reporting["tcc_generic"]["output"])
+        if generico.is_file():
+            saida = generico.with_name(f"{generico.stem}_docx.pdf")
+            limite_generico = int(cfg.reporting["tcc_generic"]["max_pages"])
+            if export_docx(generico, saida):
+                paginas = count_pages(saida)
+                print(f"\n=== PDF do .docx (template genérico): {saida} ===")
+                print(f"  {paginas} de {limite_generico} páginas | gerado pelo Microsoft Word")
+                if paginas > limite_generico:
+                    print(f"  ACIMA DO LIMITE do Manual ({limite_generico} páginas).")
+                    falhas += 1
+            else:
+                falhas += 1
+
+    if args.only != "tex":
         artigo = Path(cfg.reporting["article"]["output"])
         if artigo.is_file():
             saida = artigo.with_suffix(".pdf")

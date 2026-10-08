@@ -20,7 +20,8 @@ editar código. Semente global `42`, propagada por `egfr_qsar.utils.seeds`.
 O caminho da biblioteca externa de triagem vem de variável de ambiente:
 
 ```bash
-export EGFR_SCREENING_CSV=/caminho/para/alchemia_database_diversity_sets_screenings.csv
+export EGFR_SCREENING_CSV=/caminho/para/biblioteca_externa.csv
+export EGFR_SCREENING_ID_COL=nome_da_coluna_de_identificador
 ```
 
 O valor saiu do arquivo versionado por dois motivos: o caminho absoluto publicava o nome de

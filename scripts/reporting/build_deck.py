@@ -34,8 +34,8 @@ logger = get_logger(__name__)
 AUTHOR = "Aryel José Alves Bezerra"
 ADVISOR = "Orientador: Edilson José Rodrigues"
 TITLE = (
-    "Representações moleculares e algoritmos supervisionados na predição de bioatividade "
-    "e de energia de ligação em inibidores de EGFR"
+    "Representações moleculares e algoritmos para predizer a inibição do receptor do "
+    "fator de crescimento epidérmico"
 )
 
 
@@ -54,20 +54,19 @@ def build(deck: Deck, context: ResultsContext) -> None:
             "potência em repositórios públicos.",
             "Modelar esses dados exige duas escolhas cujo efeito raramente é medido de "
             "forma controlada:",
-            "- a representação molecular — composição, topologia, geometria, subestrutura;",
-            "- o algoritmo — linear, árvores, redes que aprendem a representação.",
+            "- a representação molecular: composição, topologia, geometria, subestrutura;",
+            "- o algoritmo: linear, árvores, redes que aprendem a representação.",
         ],
     )
 
     deck.bullets(
-        "A lacuna que este trabalho ataca",
+        "A lacuna",
         [
             "A grade cruzada de representações e algoritmos não é nova.",
-            "O que falta nos trabalhos recuperados:",
+            "Os trabalhos recuperados não trazem:",
             "- validação cruzada aninhada, sem a qual se reporta o melhor hiperparâmetro "
             "medido nos mesmos dados que o escolheram;",
-            "- as duas partições reportadas lado a lado, como resultado e não como "
-            "escolha de protocolo;",
+            "- as duas partições lado a lado, como resultado e não como escolha de " "protocolo;",
             "- referência trivial no mesmo eixo de comparação.",
         ],
     )
@@ -80,8 +79,8 @@ def build(deck: Deck, context: ResultsContext) -> None:
             "Quantificar quanto do desempenho aparente vem de interpolação dentro de "
             "séries de análogos.",
             "Aplicar os modelos a uma triagem prospectiva com domínio declarado.",
-            "Finalidade de uso: aprendizado supervisionado — classificação de atividade e "
-            "regressão de pIC50 e de ΔG.",
+            "Finalidade de uso: aprendizado supervisionado, com classificação de atividade "
+            "e regressão de pIC50 e de ΔG.",
         ],
     )
 
@@ -114,18 +113,16 @@ def build(deck: Deck, context: ResultsContext) -> None:
         [
             "Validação cruzada aninhada: cinco partições externas separam a seleção de "
             "hiperparâmetros da estimativa de erro.",
-            "Orçamento de busca idêntico para todos os algoritmos — condição para a "
-            "comparação ser justa.",
+            "Orçamento de busca idêntico entre os algoritmos clássicos.",
             "Duas referências triviais em pé de igualdade: preditor maioritário e vizinho "
             "mais próximo.",
-            "No esquema por esqueleto, o agrupamento vale nos dois laços, não só no "
-            "externo.",
+            "No esquema por esqueleto, o agrupamento vale nos dois laços, não só no " "externo.",
         ],
     )
 
     tabela = context.docking_rmsd_table()
     if tabela is not None:
-        deck.table("Ancoragem: nada entra sem passar no gate", tabela)
+        deck.table("Ancoragem: validação do protocolo por reancoragem", tabela)
 
     figura = context.figure_any(
         "desempenho__classification__scaffold", "representacoes__classification__scaffold"
@@ -155,10 +152,11 @@ def build(deck: Deck, context: ResultsContext) -> None:
             [
                 "A melhor combinação clássica venceu em todos os recortes em que os dois "
                 "eixos rodaram.",
-                "Quem lidera o eixo profundo é o perceptron sobre fingerprint — a "
-                "arquitetura que menos aprende representação.",
+                "O perceptron sobre fingerprint lidera o eixo profundo, a arquitetura que "
+                "menos aprende representação.",
                 "Rede de filtros contínuos e transformador pré-treinado ficaram por último.",
-                "Consistente com a literatura para conjuntos desta ordem de tamanho.",
+                "As redes usaram hiperparâmetros de referência, sem busca.",
+                "O resultado é consistente com a literatura para conjuntos deste tamanho.",
             ],
         )
 
@@ -167,32 +165,32 @@ def build(deck: Deck, context: ResultsContext) -> None:
         deck.figure(
             "A energia de ancoragem é muito mais predizível que a potência",
             figura,
-            "O escore de ancoragem é determinístico; a potência medida carrega o ruído "
+            "O escore de ancoragem é determinístico, e a potência medida carrega o ruído "
             "entre ensaios. A diferença estima o teto que o ruído de rótulo impõe. Os três "
-            "receptores são alvos separados, mas não independentes entre si.",
+            "receptores são alvos separados, mas não independentes.",
         )
 
     figura = context.figure("incremento_ancoragem")
     if figura:
         deck.figure(
-            "Mas ela não acrescenta informação",
+            "A energia de ancoragem não acrescenta informação",
             figura,
-            "Invertido o papel do ΔG, de resposta para atributo, o ganho mediano em R² é "
-            "negativo. Dias de GPU para ganho nulo na predição de potência.",
+            "Com o ΔG como atributo, e não como resposta, o ganho mediano em R² na "
+            "predição de potência é negativo.",
         )
 
     deck.bullets(
         "O que os testes podem e não podem afirmar",
         [
-            "O pós-hoc de Nemenyi separa os extremos, não o pódio: a faixa de "
-            "indistinguíveis ainda contém referências triviais.",
+            "O pós-hoc de Nemenyi separa os extremos, mas não as primeiras colocações: a "
+            "faixa de indistinguíveis ainda contém referências triviais.",
             "Com cinco partições, o menor valor-p corrigido alcançável nos contrastes é "
-            "0,125 — acima de 0,05 por construção.",
-            "Limitação aritmética declarada, não corrigível sem mudar o delineamento.",
+            "0,125, acima de 0,05.",
+            "Essa limitação é aritmética e só mudaria com outro delineamento.",
             "A inferência dirigida repousa onde há poder:",
-            "- embaralhamento de rótulos: em todos os braços o observado superou as 100 "
-            "permutações;",
-            "- contraste entre esquemas de partição, com centenas de pares.",
+            "- embaralhamento de rótulos: em todos os braços o escore observado superou "
+            "as 100 permutações;",
+            "- contraste entre esquemas de partição, pareado entre combinações.",
         ],
     )
 
@@ -202,7 +200,7 @@ def build(deck: Deck, context: ResultsContext) -> None:
             "Interpretabilidade",
             figura,
             "Atribuição de Shapley sobre o modelo de melhor desempenho de cada alvo. Os "
-            "valores explicam o modelo, não a natureza.",
+            "valores explicam o modelo, e não a natureza.",
         )
 
     # O funil inteiro tem dezesseis linhas e vive no TCC; aqui entram as que decidem.
@@ -212,39 +210,35 @@ def build(deck: Deck, context: ResultsContext) -> None:
 
     marcadores = [
         "Novidade química e domínio de aplicabilidade são antagônicos por construção.",
-        "O catálogo de Brenk sinaliza todos os inibidores aprovados do alvo — os "
-        "covalentes, pelo próprio farmacóforo.",
+        "O catálogo de Brenk sinaliza todos os inibidores aprovados do alvo, e os "
+        "covalentes pelo próprio farmacóforo.",
     ]
     if context.has_candidate_docking():
-        marcadores.append(
-            "Os candidatos priorizados foram ancorados sob o protocolo validado."
-        )
-        marcadores.append(
-            "- Modelo e ancoragem concordam no sinal e pouco na magnitude: ordenar por um "
-            "não é ordenar pelo outro."
-        )
-    deck.bullets("O que a triagem ensinou", marcadores)
+        marcadores.append("Os candidatos priorizados foram ancorados sob o protocolo validado.")
+        marcadores.append("- O modelo e a ancoragem concordam pouco na ordenação dos candidatos.")
+    deck.bullets("Resultados da triagem", marcadores)
 
     deck.bullets(
         "Limitações",
         [
             "O alvo agrega ensaios contra receptor selvagem e mutantes.",
-            "Ruído de rótulo impõe piso ao erro de qualquer regressão.",
+            "O ruído de rótulo impõe um piso ao erro de qualquer regressão.",
             "Descritores 3D partem de um único confôrmero de menor energia no vácuo.",
-            "Ancoragem com receptor rígido e um protômero por composto.",
-            "A partição por esqueleto também é otimista: leia-se como teto.",
+            "A ancoragem usa receptor rígido e um protômero por composto.",
+            "Estereoisômeros ficaram como compostos distintos. A partição por esqueleto é "
+            "otimista, e seus valores são um teto.",
+            "Os modelos de Shapley e da triagem usaram hiperparâmetros-padrão.",
         ],
     )
 
     deck.bullets(
         "Conclusão",
         [
-            "Representação e esquema de partição têm efeitos de magnitude comparável — e "
-            "só o primeiro costuma ser reportado.",
+            "Representação e esquema de partição têm efeitos de magnitude comparável, e "
+            "só a representação costuma ser reportada.",
             "Referências triviais e domínio de aplicabilidade declarado separam ganho real "
             "de ganho aparente.",
-            "A energia de ancoragem é predizível, mas redundante com os descritores do "
-            "ligante: medir antes de pagar.",
+            "A energia de ancoragem é predizível, mas redundante com os descritores do " "ligante.",
             "O pipeline é reprodutível, auditável e transferível para outros alvos.",
         ],
     )

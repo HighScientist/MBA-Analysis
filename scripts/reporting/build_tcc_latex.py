@@ -101,7 +101,7 @@ def main() -> int:
 
     print(f"\n=== TCC em LaTeX gerado: {caminho} ===")
     print(
-        f"  figuras: {document.figure_count} | tabelas: {document.table_count} | "
+        f"  figuras: {document.total_figure_count} | tabelas: {document.total_table_count} | "
         f"listagens: {document.listing_count} | referências: {n_referencias}"
     )
     print("\n--- prontidão ---")

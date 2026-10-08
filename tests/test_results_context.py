@@ -287,7 +287,7 @@ def test_brenk_count_falls_back_to_the_controls_table(
 
     sentence = context.brenk_sentence()
 
-    assert "todos os 3" in sentence
+    assert "todos os três" in sentence
     assert "erlotinibe" in sentence
 
 

@@ -25,6 +25,8 @@ Resumo das regras que o módulo garante (itens 15 e 16 do manual):
 
 from __future__ import annotations
 
+import re
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -43,8 +45,11 @@ __all__ = [
     "MARGIN_CM",
     "INDENT_CM",
     "TccDocument",
+    "format_date_pt",
     "format_number",
+    "infer_numeric_columns",
     "spell_number",
+    "split_latin_runs",
 ]
 
 FONT_NAME = "Arial"
@@ -76,6 +81,37 @@ _SPELLED = (
     "dez",
 )
 
+#: Formas femininas dos únicos dois numerais que variam em gênero.
+_SPELLED_FEMININE = {1: "uma", 2: "duas"}
+
+#: Meses abreviados em três letras, com exceção de maio, que vai por extenso (item 15,
+#: Tabela 6 do manual).
+_MONTHS_PT = (
+    "jan.",
+    "fev.",
+    "mar.",
+    "abr.",
+    "maio",
+    "jun.",
+    "jul.",
+    "ago.",
+    "set.",
+    "out.",
+    "nov.",
+    "dez.",
+)
+
+#: Expressões em latim, que o manual manda destacar em itálico (item 15, Tabela 6).
+LATIN_TERMS = ("Homo sapiens", "a priori")
+
+_LATIN_PATTERN = re.compile("(" + "|".join(re.escape(t) for t in LATIN_TERMS) + ")")
+
+#: Célula que contém apenas um número formatado: sinal, milhar com ponto, decimal com
+#: vírgula, desvio ("±") e potência de dez ("× 10⁻³").
+_NUMERIC_CELL = re.compile(
+    r"^[−-]?\d+(?:[.,]\d+)*(?:\s*±\s*\d[\d.,]*)?(?:\s*×\s*10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)?$"
+)
+
 
 def format_number(value: float, decimals: int = 2) -> str:
     """Formata um número com vírgula decimal e ponto de milhar.
@@ -98,7 +134,9 @@ def format_number(value: float, decimals: int = 2) -> str:
     return text.replace(",", " ").replace(".", ",").replace(" ", ".")
 
 
-def spell_number(value: int, *, followed_by_unit: bool = False) -> str:
+def spell_number(
+    value: int, *, followed_by_unit: bool = False, feminine: bool = False
+) -> str:
     """Grafa por extenso os números de zero a dez, quando a norma exige.
 
     Parameters
@@ -107,6 +145,8 @@ def spell_number(value: int, *, followed_by_unit: bool = False) -> str:
         Número inteiro.
     followed_by_unit : bool, optional
         Se ``True``, o número é seguido de unidade e permanece em algarismo.
+    feminine : bool, optional
+        Se ``True``, concorda em gênero feminino com o substantivo (``uma``, ``duas``).
 
     Returns
     -------
@@ -115,7 +155,88 @@ def spell_number(value: int, *, followed_by_unit: bool = False) -> str:
     """
     if followed_by_unit or not 0 <= value <= 10:
         return format_number(value, decimals=0)
+    if feminine and value in _SPELLED_FEMININE:
+        return _SPELLED_FEMININE[value]
     return _SPELLED[value]
+
+
+def format_date_pt(value: str | date) -> str:
+    """Escreve uma data na forma ``dia mês ano`` do manual (item 15, Tabela 6).
+
+    Os meses saem abreviados em três letras, exceto maio, que fica por extenso, e o dia
+    leva dois dígitos: ``2026-09-10`` vira ``10 set. 2026`` e ``2026-05-01``, ``01 maio
+    2026``.
+
+    Parameters
+    ----------
+    value : str | date
+        Data em ISO 8601 (``AAAA-MM-DD``) ou objeto ``date``.
+
+    Returns
+    -------
+    str
+        Data no padrão do manual. Se o texto não for uma data ISO, volta inalterado.
+    """
+    parsed: date
+    if isinstance(value, str):
+        try:
+            parsed = date.fromisoformat(value.strip()[:10])
+        except ValueError:
+            return value
+    else:
+        parsed = value
+    return f"{parsed.day:02d} {_MONTHS_PT[parsed.month - 1]} {parsed.year}"
+
+
+def infer_numeric_columns(frame: Any, explicit: set[str] | None = None) -> set[str]:  # noqa: ANN401
+    """Colunas cujo conteúdo é inteiramente numérico, para alinhar à direita.
+
+    As tabelas chegam com os valores já formatados como texto (``"0,942"``,
+    ``"6.634"``), de modo que a inferência por ``dtype`` não enxerga nenhuma coluna
+    numérica. A checagem é feita célula a célula: uma coluna só conta como numérica se
+    toda célula preenchida for um número, com desvio ou potência de dez opcionais.
+
+    Parameters
+    ----------
+    frame : pandas.DataFrame
+        Tabela a inspecionar.
+    explicit : set[str] | None, optional
+        Colunas que o chamador já declarou numéricas; entram na união.
+
+    Returns
+    -------
+    set[str]
+        Nomes das colunas numéricas.
+    """
+    import pandas as pd
+
+    found: set[str] = set(explicit or set())
+    found |= set(frame.select_dtypes(include=["number"]).columns)
+    for name in frame.columns:
+        values = [str(v).strip() for v in frame[name] if not pd.isna(v) and str(v).strip()]
+        if values and all(_NUMERIC_CELL.match(v) for v in values):
+            found.add(name)
+    return found
+
+
+def split_latin_runs(text: str) -> list[tuple[str, bool]]:
+    """Separa o texto em trechos, marcando os que são expressões latinas.
+
+    Parameters
+    ----------
+    text : str
+        Texto corrido.
+
+    Returns
+    -------
+    list[tuple[str, bool]]
+        Pares ``(trecho, em_itálico)``. A concatenação dos trechos reproduz o texto.
+    """
+    pieces: list[tuple[str, bool]] = []
+    for position, part in enumerate(_LATIN_PATTERN.split(text)):
+        if part:
+            pieces.append((part, position % 2 == 1))
+    return pieces
 
 
 def _set_cell_border(cell: Any, **kwargs: Any) -> None:  # noqa: ANN401
@@ -159,17 +280,29 @@ class TccDocument:
         year: int,
         logo: str | Path | None = None,
         resolver: Any = None,  # noqa: ANN401
+        author: str | None = None,
+        title: str | None = None,
     ) -> None:
         self.document = Document()
         self.course = course
         self.year = year
         self.logo = Path(logo) if logo else None
+        self.author = author
+        self.title = title
+        # Em modo mudo, toda escrita de conteúdo é descartada. Serve para gerar uma versão
+        # condensada do mesmo documento sem duplicar o texto: os contadores de figura e de
+        # tabela só avançam quando algo é de fato inserido, e a numeração segue coerente.
+        self._muted = False
+        #: Fator aplicado à largura de toda figura; a versão condensada usa menos de 1.
+        self.figure_scale = 1.0
         # Resolvedor de citações. Quando presente, todo texto passa por ele antes de ir
         # para o documento, o que garante que nenhuma citação escrita à mão escape da
         # verificação de integridade contra a bibliografia.
         self.resolver = resolver
         self._figure_count = 0
         self._table_count = 0
+        self._figure_total = 0
+        self._table_total = 0
         self._listings = 0
         self._configure_page()
         self._configure_styles()
@@ -255,6 +388,8 @@ class TccDocument:
         space_after: float = 0.0,
     ) -> Any:  # noqa: ANN401
         """Cria um parágrafo já com a formatação normativa aplicada."""
+        if self._muted:
+            return None
         if self.resolver is not None and "[[" in text:
             text = self.resolver.resolve(text)
         paragraph = self.document.add_paragraph()
@@ -262,12 +397,18 @@ class TccDocument:
         paragraph.paragraph_format.first_line_indent = Cm(indent) if indent else None
         paragraph.paragraph_format.line_spacing = spacing
         paragraph.paragraph_format.space_after = Pt(space_after)
-        run = paragraph.add_run(text)
-        run.bold = bold
-        run.italic = italic
-        run.font.name = FONT_NAME
-        run.font.size = Pt(size)
+        # Expressões em latim saem em itálico (Tabela 6 do manual); o resto, no estilo pedido.
+        for trecho, latim in split_latin_runs(text) or [("", False)]:
+            run = paragraph.add_run(trecho)
+            run.bold = bold
+            run.italic = italic or latim
+            run.font.name = FONT_NAME
+            run.font.size = Pt(size)
         return paragraph
+
+    def mute(self, on: bool = True) -> None:
+        """Liga ou desliga o modo mudo, que descarta o conteúdo escrito enquanto ativo."""
+        self._muted = on
 
     def title_page_field(
         self,
@@ -283,7 +424,14 @@ class TccDocument:
         )
 
     def section(self, title: str) -> None:
-        """Escreve um título de seção: negrito, à esquerda, sem recuo e sem numeração."""
+        """Escreve um título de seção: negrito, à esquerda, sem recuo e sem numeração.
+
+        Ao abrir um Apêndice ou um Anexo, a numeração de figuras e tabelas recomeça em
+        1 (item 16.9 do manual), de modo que cada apêndice tem a sua própria sequência.
+        """
+        if title.startswith(("Apêndice ", "Anexo ")):
+            self._figure_count = 0
+            self._table_count = 0
         self._paragraph("", indent=0.0, spacing=LINE_SPACING_COMPACT)
         self._paragraph(
             title,
@@ -341,6 +489,13 @@ class TccDocument:
             )
         self._paragraph(resolved, indent=0.0, spacing=LINE_SPACING_COMPACT)
 
+    def keywords(self, label: str, text: str) -> None:
+        """Escreve as palavras-chave: rótulo em negrito, termos em texto corrido (16.2)."""
+        paragraph = self._paragraph(label, bold=True, align=3, indent=0.0, spacing=1.0)
+        run = paragraph.add_run(f" {text}")
+        run.font.name = FONT_NAME
+        run.font.size = Pt(FONT_SIZE_PT)
+
     def code_listing(self, caption: str, code: str, *, size: int = 8) -> None:
         """Escreve uma listagem de código, com legenda acima.
 
@@ -363,6 +518,8 @@ class TccDocument:
         size : int, optional
             Corpo da fonte monoespaçada.
         """
+        if self._muted:
+            return
         self._paragraph("", indent=0.0, spacing=LINE_SPACING_COMPACT)
         self._paragraph(
             caption,
@@ -403,6 +560,8 @@ class TccDocument:
 
     def page_break(self) -> None:
         """Insere uma quebra de página."""
+        if self._muted:
+            return
         self.document.add_page_break()
 
     # -- figuras e tabelas --------------------------------------------------------
@@ -445,15 +604,18 @@ class TccDocument:
         FileNotFoundError
             Se o arquivo da imagem não existir.
         """
+        if self._muted:
+            return self._figure_count
         path = Path(image_path)
         if not path.is_file():
             raise FileNotFoundError(f"Figura não encontrada: {path}")
 
         self._figure_count += 1
+        self._figure_total += 1
         paragraph = self.document.add_paragraph()
         paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
         paragraph.paragraph_format.line_spacing = LINE_SPACING_COMPACT
-        paragraph.add_run().add_picture(str(path), width=Cm(width_cm))
+        paragraph.add_run().add_picture(str(path), width=Cm(width_cm * self.figure_scale))
 
         self._paragraph(
             f"Figura {self._figure_count}. {caption}",
@@ -504,8 +666,8 @@ class TccDocument:
         note : str | None, optional
             Nota de rodapé da tabela.
         numeric_columns : set[str] | None, optional
-            Colunas cujo conteúdo deve alinhar à direita. Se ``None``, infere pelas
-            colunas numéricas do DataFrame.
+            Colunas cujo conteúdo deve alinhar à direita. Entram na união com as colunas
+            que a inferência reconhece como numéricas pelo conteúdo das células.
 
         Returns
         -------
@@ -514,7 +676,10 @@ class TccDocument:
         """
         import pandas as pd
 
+        if self._muted:
+            return self._table_count
         self._table_count += 1
+        self._table_total += 1
         self._paragraph(
             f"Tabela {self._table_count}. {caption}",
             align=WD_ALIGN_PARAGRAPH.LEFT,
@@ -522,8 +687,7 @@ class TccDocument:
             spacing=LINE_SPACING_COMPACT,
         )
 
-        if numeric_columns is None:
-            numeric_columns = set(frame.select_dtypes(include=["number"]).columns)
+        numeric_columns = infer_numeric_columns(frame, numeric_columns)
 
         table = self.document.add_table(rows=len(frame) + 1, cols=len(frame.columns))
         table.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -584,19 +748,41 @@ class TccDocument:
                 run.bold = False  # o manual proíbe realce em negrito nas tabelas
                 run.font.color.rgb = RGBColor(0, 0, 0)
 
+    def _apply_properties(self) -> None:
+        """Substitui os metadados padrão do python-docx pelos do trabalho."""
+        props = self.document.core_properties
+        now = datetime.now()
+        props.author = self.author or ""
+        props.last_modified_by = self.author or ""
+        props.title = self.title or ""
+        props.comments = ""
+        props.created = now
+        props.modified = now
+
     def save(self, path: str | Path) -> Path:
         """Grava o documento."""
         target = Path(path)
         target.parent.mkdir(parents=True, exist_ok=True)
+        self._apply_properties()
         self.document.save(str(target))
         return target
 
     @property
     def figure_count(self) -> int:
-        """Número de figuras inseridas até agora."""
+        """Número da última figura da seção corrente (recomeça em cada apêndice)."""
         return self._figure_count
 
     @property
     def table_count(self) -> int:
-        """Número de tabelas inseridas até agora."""
+        """Número da última tabela da seção corrente (recomeça em cada apêndice)."""
         return self._table_count
+
+    @property
+    def total_figure_count(self) -> int:
+        """Figuras inseridas no documento inteiro, apêndices incluídos."""
+        return self._figure_total
+
+    @property
+    def total_table_count(self) -> int:
+        """Tabelas inseridas no documento inteiro, apêndices incluídos."""
+        return self._table_total

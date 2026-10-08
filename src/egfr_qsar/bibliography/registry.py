@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import difflib
 import json
+import os
 import re
 import time
 import urllib.error
@@ -57,7 +58,10 @@ _DOI_PATTERN = re.compile(r"^10\.\d{4,9}/\S+$")
 _ABSENT_DOI: frozenset[str] = frozenset(
     {"n/a", "sem", "-", "—", "–", "none", "nao", "não", "", "?"}
 )
-_USER_AGENT = "egfr-qsar-tcc/1.0 (mailto:aryel.bezerra@onkos.com.br)"
+# O e-mail de contato da política de uso educado do Crossref vem do ambiente, e não do
+# código versionado; sem ele, a requisição segue anônima.
+_MAILTO = os.environ.get("CROSSREF_MAILTO")
+_USER_AGENT = "egfr-qsar-tcc/1.0" + (f" (mailto:{_MAILTO})" if _MAILTO else "")
 
 #: Similaridade mínima entre o título declarado e o título do registro externo para
 #: considerar que são a mesma obra. Abaixo disso a entrada vira ``conflict``.

@@ -1,0 +1,8 @@
+# Texto sempre em LF no repositório, qualquer que seja o sistema de quem edita.
+* text=auto eol=lf
+*.ipynb text eol=lf
+*.png binary
+*.pdf binary
+*.docx binary
+*.pptx binary
+*.parquet binary
